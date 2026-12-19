@@ -1,0 +1,39 @@
+'StmtPriceV2.max_add_min_via_bridge' does not depend on any axioms
+'StmtPriceV2.equiv_cond' does not depend on any axioms
+'StmtPriceV2.equiv_fwd_back5' does not depend on any axioms
+'StmtPriceV2.equiv_rate_back' does not depend on any axioms
+BILL StmtPriceV2.maxN_add_minN axioms=[] ctors=8 types=7 defs=34 thms=10 recs=2 quot=0
+BILL StmtPriceV2.max_succ_succ' axioms=[] ctors=19 types=16 defs=70 thms=25 recs=8 quot=0
+BILL StmtPriceV2.min_succ_succ' axioms=[] ctors=19 types=16 defs=70 thms=25 recs=8 quot=0
+BILL StmtPriceV2.maxN_eq_max axioms=[] ctors=19 types=16 defs=77 thms=27 recs=8 quot=0
+BILL StmtPriceV2.minN_eq_min axioms=[] ctors=19 types=16 defs=77 thms=27 recs=8 quot=0
+BILL StmtPriceV2.max_add_min_via_bridge axioms=[] ctors=20 types=17 defs=94 thms=39 recs=8 quot=0
+BILL StmtPriceV2.maxN_eq_max_funext axioms=[Quot.sound] ctors=19 types=16 defs=79 thms=29 recs=8 quot=3
+BILL StmtPriceV2.valQ_divMul axioms=[] ctors=22 types=16 defs=74 thms=10 recs=7 quot=0
+BILL StmtPriceV2.s1c axioms=[] ctors=24 types=18 defs=91 thms=26 recs=7 quot=0
+BILL StmtPriceV2.s2c axioms=[] ctors=21 types=14 defs=68 thms=18 recs=4 quot=0
+BILL StmtPriceV2.equiv_cond axioms=[] ctors=45 types=29 defs=229 thms=74 recs=15 quot=0
+BILL StmtPriceV2.s2u axioms=[] ctors=21 types=13 defs=66 thms=18 recs=4 quot=0
+BILL StmtPriceV2.not_s1u axioms=[] ctors=26 types=20 defs=96 thms=14 recs=8 quot=0
+BILL StmtPriceV2.not_equiv_uncond axioms=[] ctors=31 types=22 defs=121 thms=32 recs=9 quot=0
+BILL StmtPriceV2.endOnly_agrees_on_ok axioms=[] ctors=44 types=28 defs=224 thms=72 recs=15 quot=0
+BILL StmtPriceV2.endOnly_hidden_answers axioms=[] ctors=26 types=17 defs=88 thms=13 recs=7 quot=0
+BILL StmtPriceV2.not_endonly_eq_valQ axioms=[] ctors=27 types=18 defs=104 thms=19 recs=8 quot=0
+BILL StmtPriceV2.fwd_x2_r axioms=[] ctors=34 types=24 defs=200 thms=63 recs=11 quot=0
+BILL StmtPriceV2.fwd_x5_r axioms=[] ctors=34 types=24 defs=204 thms=80 recs=11 quot=0
+BILL StmtPriceV2.s_fwd5 axioms=[] ctors=34 types=24 defs=205 thms=81 recs=11 quot=0
+BILL StmtPriceV2.s_back5 axioms=[] ctors=34 types=24 defs=215 thms=87 recs=11 quot=0
+BILL StmtPriceV2.equiv_fwd_back5 axioms=[] ctors=35 types=25 defs=215 thms=88 recs=11 quot=0
+BILL StmtPriceV2.x5_anchor_fwd axioms=[] ctors=34 types=24 defs=210 thms=85 recs=11 quot=0
+BILL StmtPriceV2.x5_anchor_back axioms=[] ctors=34 types=24 defs=220 thms=91 recs=11 quot=0
+BILL StmtPriceV2.s_rate axioms=[] ctors=43 types=28 defs=223 thms=79 recs=13 quot=0
+BILL StmtPriceV2.s_back axioms=[] ctors=47 types=29 defs=261 thms=95 recs=16 quot=0
+BILL StmtPriceV2.equiv_rate_back axioms=[] ctors=48 types=30 defs=261 thms=96 recs=16 quot=0
+BILL StmtPriceV2.not_s_rate_uncond axioms=[] ctors=31 types=22 defs=109 thms=16 recs=9 quot=0
+BILL StmtPriceV2.not_s_back_uncond axioms=[] ctors=34 types=22 defs=113 thms=16 recs=10 quot=0
+BILL StmtPriceV2.equiv_uncond_vacuous axioms=[] ctors=36 types=24 defs=121 thms=19 recs=10 quot=0
+BILL PLC.GD.backQ_rateQ axioms=[] ctors=47 types=29 defs=255 thms=87 recs=15 quot=0
+BILL PLC.GD.example_rate axioms=[] ctors=27 types=18 defs=102 thms=8 recs=8 quot=0
+BILL PLC.GD.example_back axioms=[] ctors=30 types=18 defs=106 thms=8 recs=9 quot=0
+BILL PLC.G.x5_rate_forward axioms=[] ctors=19 types=15 defs=79 thms=8 recs=6 quot=0
+BILL PLC.G.x5_rate_backward axioms=[] ctors=18 types=14 defs=78 thms=8 recs=6 quot=0

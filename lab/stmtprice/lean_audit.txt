@@ -1,0 +1,6 @@
+'StmtPrice.equiv_graph_reading' does not depend on any axioms
+'StmtPrice.plant_not_equiv' does not depend on any axioms
+BILL StmtPrice.s_graph axioms=[] ctors=19 types=15 defs=87 thms=24 recs=5 quot=0
+BILL StmtPrice.s_reading axioms=[] ctors=12 types=11 defs=53 thms=19 recs=2 quot=0
+BILL StmtPrice.equiv_graph_reading axioms=[] ctors=20 types=16 defs=88 thms=26 recs=5 quot=0
+BILL StmtPrice.plant_not_equiv axioms=[] ctors=15 types=14 defs=64 thms=11 recs=5 quot=0

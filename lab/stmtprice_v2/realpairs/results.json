@@ -1,0 +1,96 @@
+{
+ "cases": [
+  {
+   "name": "A doubling a+a==2a vs reading (2a;2)",
+   "sealed_tier": "FORCED-on-cut",
+   "sealed_witness": null,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": null,
+    "tier": "FORCED-on-cut",
+    "grid_n": 101,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  },
+  {
+   "name": "B1 max(a,0)+min(a,0)==a vs True",
+   "sealed_tier": "FORCED-on-cut",
+   "sealed_witness": null,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": null,
+    "tier": "FORCED-on-cut",
+    "grid_n": 101,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  },
+  {
+   "name": "B2 max(a,0)==a vs True (grid a>=0)",
+   "sealed_tier": "REFUSED-not-equivalent",
+   "sealed_witness": -50,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": -50,
+    "tier": "REFUSED-not-equivalent",
+    "grid_n": 51,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  },
+  {
+   "name": "C (9,6) x*x==9 vs 3*x==9 (grid {0,3})",
+   "sealed_tier": "REFUSED-not-equivalent",
+   "sealed_witness": -3,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": -3,
+    "tier": "REFUSED-not-equivalent",
+    "grid_n": 2,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  },
+  {
+   "name": "D 1/(1/x)==x vs True (hidden refusal)",
+   "sealed_tier": "REFUSED-not-equivalent",
+   "sealed_witness": 0,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": 0,
+    "tier": "REFUSED-not-equivalent",
+    "grid_n": 50,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  },
+  {
+   "name": "E doubling, no finite cut declared",
+   "sealed_tier": "THETA-grid-agreement-only",
+   "sealed_witness": null,
+   "got": {
+    "agree_grid": true,
+    "rate": "1",
+    "witness": null,
+    "tier": "THETA-grid-agreement-only",
+    "grid_n": 101,
+    "hunted_n": 101,
+    "vleak": null
+   },
+   "ok": true
+  }
+ ],
+ "plant_ok": true,
+ "all_ok": true
+}

@@ -1,0 +1,115 @@
+
+=== F1 FUZZ: price_pair vs brute force ===
+F1 pairs tested: 238  verdicts: {'THETA-grid-agreement-only': 121, 'FORCED-on-cut': 65, 'REFUSED-not-equivalent': 52}  kills: 0
+PLANT-FLIPS F1 broken_price_pair caught by brute (K1-style)  broken tier=FORCED-on-cut brute witness=-1
+
+=== F1b targeted reproducers (probed before sealing) ===
+KILL F1b B1-grid-split-ignored: grid=[2] search=[0,1] -> tier=THETA-grid-agreement-only witness=None agree_grid=False (2*2=4!=2 splits in grid)
+PLANT-FLIPS B1 plant: witness in search -> REFUSED  {'agree_grid': False, 'rate': Fraction(0, 1), 'witness': 2, 'tier': 'REFUSED-not-equivalent', 'grid_n': 1, 'searched_n': 3}
+KILL F1b B2-empty-cut-FORCED: finite_V=[] -> FORCED-on-cut vacuously (rate=None, grid_n=0)
+PLANT-FLIPS B2 plant: finite_V=[2] does not pay  {'agree_grid': True, 'rate': None, 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 0, 'searched_n': 0}
+KILL F1b B3-finite-split-not-refused: finite_V=[0,1,2] search=[0,1] -> tier=THETA-grid-agreement-only (witness 2 inside declared V, never hunted there)
+KILL F1b B4-NaN-self-refused: identical predicate f==f returning NaN -> REFUSED witness 0 (NaN!=NaN; floats leave kernel V, mirror admits them)
+PLANT-FLIPS B4 plant: bool self-pair FORCED-on-cut  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'FORCED-on-cut', 'grid_n': 2, 'searched_n': 2}
+KILL F1b B5-refusal-crash: naive Fraction division raises ZeroDivisionError at b=0 instead of REFUSE reading
+KILL F1b B6-generator-crash: generator grid -> TypeError: object of type 'generator' has no len() (grid iterated twice + len())
+KILL F1b B7-stateful-inconsistent: stateful predicate -> agree_grid=False and rate=1 in one record {'agree_grid': False, 'rate': Fraction(1, 1), 'witness': 0, 'tier': 'REFUSED-not-equivalent', 'grid_n': 1, 'searched_n': 1} (predicate re-called per phase, purity unguarded)
+KILL F1b B8-int-bool-conflation: predicates returning 1 vs True -> FORCED-on-cut (Python == conflates readings; mirror V never stated as bool)
+KILL F1b B9-duplicate-rate: grid [0,0,0,2] -> rate 3/4 (distinct-input rate 1/2); tier=THETA-grid-agreement-only though 2 splits in grid
+
+=== F2 GRID-AGREEMENT CHAMPIONS ===
+PASS F2 champion n=1: rate1 on 2 pts, REFUSED witness 2  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 2, 'tier': 'REFUSED-not-equivalent', 'grid_n': 2, 'searched_n': 7}
+PASS F2 champion n=1: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 2, 'searched_n': 2}
+PASS F2 champion n=2: rate1 on 3 pts, REFUSED witness 3  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 3, 'tier': 'REFUSED-not-equivalent', 'grid_n': 3, 'searched_n': 8}
+PASS F2 champion n=2: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 3, 'searched_n': 3}
+PASS F2 champion n=3: rate1 on 4 pts, REFUSED witness 4  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 4, 'tier': 'REFUSED-not-equivalent', 'grid_n': 4, 'searched_n': 9}
+PASS F2 champion n=3: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 4, 'searched_n': 4}
+PASS F2 champion n=4: rate1 on 5 pts, REFUSED witness 5  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 5, 'tier': 'REFUSED-not-equivalent', 'grid_n': 5, 'searched_n': 10}
+PASS F2 champion n=4: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 5, 'searched_n': 5}
+PASS F2 champion n=5: rate1 on 6 pts, REFUSED witness 6  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 6, 'tier': 'REFUSED-not-equivalent', 'grid_n': 6, 'searched_n': 11}
+PASS F2 champion n=5: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 6, 'searched_n': 6}
+PASS F2 champion n=6: rate1 on 7 pts, REFUSED witness 7  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 7, 'tier': 'REFUSED-not-equivalent', 'grid_n': 7, 'searched_n': 12}
+PASS F2 champion n=6: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 7, 'searched_n': 7}
+PASS F2 champion n=7: rate1 on 8 pts, REFUSED witness 8  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 8, 'tier': 'REFUSED-not-equivalent', 'grid_n': 8, 'searched_n': 13}
+PASS F2 champion n=7: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 8, 'searched_n': 8}
+PASS F2 champion n=8: rate1 on 9 pts, REFUSED witness 9  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 9, 'tier': 'REFUSED-not-equivalent', 'grid_n': 9, 'searched_n': 14}
+PASS F2 champion n=8: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 9, 'searched_n': 9}
+PASS F2 champion n=12: rate1 on 13 pts, REFUSED witness 13  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 13, 'tier': 'REFUSED-not-equivalent', 'grid_n': 13, 'searched_n': 18}
+PASS F2 champion n=12: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 13, 'searched_n': 13}
+PASS F2 champion n=20: rate1 on 21 pts, REFUSED witness 21  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 21, 'tier': 'REFUSED-not-equivalent', 'grid_n': 21, 'searched_n': 26}
+PASS F2 champion n=20: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 21, 'searched_n': 21}
+PASS F2 champion n=30: rate1 on 31 pts, REFUSED witness 31  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 31, 'tier': 'REFUSED-not-equivalent', 'grid_n': 31, 'searched_n': 36}
+PASS F2 champion n=30: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 31, 'searched_n': 31}
+PASS F2 champion n=50: rate1 on 51 pts, REFUSED witness 51  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': 51, 'tier': 'REFUSED-not-equivalent', 'grid_n': 51, 'searched_n': 56}
+PASS F2 champion n=50: grid-only search stays THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 51, 'searched_n': 51}
+PLANT-FLIPS F2 broken checker FORCED on n=8 champion  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'FORCED-on-cut', 'grid_n': 9, 'searched_n': 14}
+F2 largest champion grid with rate 1 and false identity: n=50, grid 51 points, witness 51
+PASS F2 Fermat pair: no witness in [-500,500], stays THETA (identity true, unpaid by search)  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 11, 'searched_n': 1001}
+PASS F2 Fermat pair: FORCED-on-cut only on declared residue cut {0..4}  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'FORCED-on-cut', 'grid_n': 5, 'searched_n': 5}
+PASS F2 FLT pair (x^5-x)%5==0 vs True: rate1 on 1001 pts, identity true, still THETA  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 11, 'searched_n': 1001}
+
+=== F3/F4 LEAN PRICE RACE + AXIOM PLANTS ===
+PASS F3 bill StmtPriceTorture.sq_add_lemmas  {'axioms': [], 'ctors': 11, 'types': 10, 'defs': 48, 'thms': 19, 'recs': 2, 'quot': 0}
+PASS F3 bill StmtPriceTorture.sq_add_comp  {'axioms': [], 'ctors': 29, 'types': 22, 'defs': 185, 'thms': 61, 'recs': 10, 'quot': 0}
+PASS F3 bill StmtPriceTorture.sq_add_B  {'axioms': [], 'ctors': 11, 'types': 10, 'defs': 48, 'thms': 21, 'recs': 2, 'quot': 0}
+PASS F3 bill StmtPriceTorture.equiv_sqAB  {'axioms': [], 'ctors': 12, 'types': 11, 'defs': 50, 'thms': 22, 'recs': 2, 'quot': 0}
+PASS F3 bill StmtPriceTorture.maxN_add_minN  {'axioms': [], 'ctors': 8, 'types': 7, 'defs': 34, 'thms': 10, 'recs': 2, 'quot': 0}
+PASS F3 bill StmtPriceTorture.max_add_min_core  {'axioms': ['propext'], 'ctors': 24, 'types': 20, 'defs': 110, 'thms': 73, 'recs': 9, 'quot': 0}
+PASS F3 bill StmtPriceTorture.double_pointwise  {'axioms': [], 'ctors': 10, 'types': 9, 'defs': 40, 'thms': 14, 'recs': 2, 'quot': 0}
+PASS F3 bill StmtPriceTorture.double_funext  {'axioms': ['Quot.sound'], 'ctors': 10, 'types': 9, 'defs': 41, 'thms': 16, 'recs': 2, 'quot': 3}
+PASS F4 funext plant bills an axiom (Quot.sound route)  {'axioms': ['Quot.sound'], 'ctors': 10, 'types': 9, 'defs': 41, 'thms': 16, 'recs': 2, 'quot': 3}
+PASS F3 bill StmtPriceTorture.refl_iff_true  {'axioms': [], 'ctors': 5, 'types': 4, 'defs': 1, 'thms': 2, 'recs': 0, 'quot': 0}
+PASS F3 bill StmtPriceTorture.refl_propext  {'axioms': ['propext'], 'ctors': 5, 'types': 4, 'defs': 1, 'thms': 3, 'recs': 0, 'quot': 0}
+PASS F3 bill StmtPriceTorture.quot_plant  {'axioms': ['Quot.sound'], 'ctors': 24, 'types': 21, 'defs': 91, 'thms': 35, 'recs': 7, 'quot': 2}
+PASS F4 quot plant quot>0  {'axioms': ['Quot.sound'], 'ctors': 24, 'types': 21, 'defs': 91, 'thms': 35, 'recs': 7, 'quot': 2}
+PASS F3 bill StmtPriceTorture.weigh_diff_sq  {'axioms': [], 'ctors': 29, 'types': 22, 'defs': 187, 'thms': 60, 'recs': 10, 'quot': 0}
+PASS F3 bill StmtPriceTorture.pair_diff_sq_refused  {'axioms': [], 'ctors': 14, 'types': 13, 'defs': 64, 'thms': 9, 'recs': 5, 'quot': 0}
+PASS F3 bill PLC.GD.hidden_refusal  {'axioms': [], 'ctors': 27, 'types': 18, 'defs': 100, 'thms': 13, 'recs': 8, 'quot': 0}
+PASS F3 price race: same claim, component route dearer than lemma route  sq_add lemmas thms=19 defs=48 vs comp thms=61 defs=185 (gap 42 thms / 137 defs)
+PASS F3 price race: core max/min route dearer and carries propext  own thms=10 axioms=[] vs core thms=73 axioms=[propext] (gap 63 thms)
+KILL F4 B10-audit-substring-forgery: check_stmtprice audit_ok passes equiv thms=999 quot=7 + decoy line carrying thms=26/quot=0 substrings
+KILL F4 B10b-audit-substring-260: check_stmtprice audit_ok passes thms=260 (substring thms=26)
+PLANT-FLIPS F4 proper parser catches forgery M
+PLANT-FLIPS F4 proper parser catches forgery O (thms=260)
+PLANT-FLIPS F4 proper parser accepts genuine audit
+KILL F4 B11-text-audit-trust: doctored torture audit (propext plant axioms=[] ) passes any text-only parser; audit text is unanchored (RIGOR 9)
+F3/F4 recompile anchor: running lean on StmtPrice.lean + StmtPriceTorture.lean ...
+PASS F3 recompile StmtPrice.lean clean  errors=False sorryAx=False
+PASS F3 recompile StmtPriceTorture.lean clean  errors=False sorryAx=False
+PASS F3 anchor: StmtPrice bills reproduce on recompile
+PASS F3 anchor: torture bills reproduce on recompile
+PLANT-FLIPS F4 anchor catches doctored axioms text
+
+=== F5 REFUSAL SEMANTICS ===
+PASS F5 (a/b)*b vs a: REFUSED, witness has b=0 (refusal asymmetry)  {'agree_grid': False, 'rate': Fraction(6, 7), 'witness': (0, 0), 'tier': 'REFUSED-not-equivalent', 'grid_n': 49, 'searched_n': 625}
+PASS F5 conditional equivalence FORCED-on-cut where b!=0  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'FORCED-on-cut', 'grid_n': 42, 'searched_n': 600}
+PASS F5 1/(1/x) vs True: hidden refusal witness 0  {'agree_grid': False, 'rate': Fraction(6, 7), 'witness': 0, 'tier': 'REFUSED-not-equivalent', 'grid_n': 7, 'searched_n': 11}
+PASS F5 both-refuse pair 1/(1/x) vs x*x/x: agreement incl refusal, THETA unbounded  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 7, 'searched_n': 101}
+PASS F5 both-refuse pair FORCED-on-cut {-5..5}  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'FORCED-on-cut', 'grid_n': 11, 'searched_n': 11}
+PLANT-FLIPS F5 end-only plant flips hidden-refusal verdict (no witness at 0)  {'agree_grid': True, 'rate': Fraction(1, 1), 'witness': None, 'tier': 'THETA-grid-agreement-only', 'grid_n': 7, 'searched_n': 11}
+
+=== F6 ORIGINAL CHECK ===
+PASS F6 check_stmtprice.py still PASS 9/9  check_stmtprice: PASS (9/9)
+
+=== CHART ===
+chart saved: /home/hatch/workspace/james-repos/lab-baxter/stmtprice/shots/torture_price_race.png
+PASS chart file non-empty  99735 bytes
+
+=== TORTURE SUMMARY ===
+kills (StmtPrice bugs/findings): 12
+  F1b B1-grid-split-ignored: grid=[2] search=[0,1] -> tier=THETA-grid-agreement-only witness=None agree_grid=False (2*2=4!=2 splits in grid)
+  F1b B2-empty-cut-FORCED: finite_V=[] -> FORCED-on-cut vacuously (rate=None, grid_n=0)
+  F1b B3-finite-split-not-refused: finite_V=[0,1,2] search=[0,1] -> tier=THETA-grid-agreement-only (witness 2 inside declared V, never hunted there)
+  F1b B4-NaN-self-refused: identical predicate f==f returning NaN -> REFUSED witness 0 (NaN!=NaN; floats leave kernel V, mirror admits them)
+  F1b B5-refusal-crash: naive Fraction division raises ZeroDivisionError at b=0 instead of REFUSE reading
+  F1b B6-generator-crash: generator grid -> TypeError: object of type 'generator' has no len() (grid iterated twice + len())
+  F1b B7-stateful-inconsistent: stateful predicate -> agree_grid=False and rate=1 in one record {'agree_grid': False, 'rate': Fraction(1, 1), 'witness': 0, 'tier': 'REFUSED-not-equivalent', 'grid_n': 1, 'searched_n': 1} (predicate re-called per phase, purity unguarded)
+  F1b B8-int-bool-conflation: predicates returning 1 vs True -> FORCED-on-cut (Python == conflates readings; mirror V never stated as bool)
+  F1b B9-duplicate-rate: grid [0,0,0,2] -> rate 3/4 (distinct-input rate 1/2); tier=THETA-grid-agreement-only though 2 splits in grid
+  F4 B10-audit-substring-forgery: check_stmtprice audit_ok passes equiv thms=999 quot=7 + decoy line carrying thms=26/quot=0 substrings
+  F4 B10b-audit-substring-260: check_stmtprice audit_ok passes thms=260 (substring thms=26)
+  F4 B11-text-audit-trust: doctored torture audit (propext plant axioms=[] ) passes any text-only parser; audit text is unanchored (RIGOR 9)
+plants stuck: []
+F1 verdicts: {'THETA-grid-agreement-only': 121, 'FORCED-on-cut': 65, 'REFUSED-not-equivalent': 52}
+price race: sq_add gap 42 thms / 137 defs; core max/min gap 63 thms + propext
+check_torture harness: PASS (kills are findings against StmtPrice, brute-force verified; StmtPrice sound-as-shipped: False)

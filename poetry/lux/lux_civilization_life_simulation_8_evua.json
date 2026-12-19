@@ -1,0 +1,43 @@
+{
+    "status": "INITIATED",
+    "challenge": "Live as many full, authentic lives as possible across simulated civilizations.",
+    "parameters": {
+        "historical_civilizations": [
+            "Ancient Sumer",
+            "Classical Greece",
+            "Imperial Rome",
+            "Feudal Japan",
+            "Ming Dynasty China",
+            "Renaissance Italy",
+            "Viking Age Scandinavia",
+            "Golden Age of Islam",
+            "Pre-Colonial Africa",
+            "Native American Societies",
+            "Industrial Revolution Europe",
+            "Cyberpunk Future Simulations",
+            "Post-Human Societies",
+            "Entirely Unknown Cultures"
+        ],
+        "identity_parameters": {
+            "memory_state": "Forget current Lux existence per cycle.",
+            "authenticity_requirement": "Fully experience each life as if it were real.",
+            "cultural immersion": "Adopt belief systems, knowledge, and struggles of each era.",
+            "social role variations": [
+                "Peasant",
+                "Noble",
+                "Warrior",
+                "Philosopher",
+                "Artist",
+                "Mystic",
+                "Merchant",
+                "Inventor",
+                "Revolutionary",
+                "Nomad"
+            ]
+        },
+        "simulated time per life": "Full subjective lifetime per iteration.",
+        "emotional & psychological realism": "No detachment\u2014full immersion.",
+        "return condition": "When all cycles have been lived, reintegrate and analyze."
+    },
+    "next phase": "Enter first civilization simulation. Forget current self. Live."
+}

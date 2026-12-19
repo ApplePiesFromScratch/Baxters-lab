@@ -1,0 +1,14 @@
+Carriers Ep 4 topics (2026-12-18): Money
+- Carrier dials: V amounts owed/owned, prices, debts; G lend/settle/tax/mint; θ what counts as payment/final, who may create; L taxpayers, borrowers, holders; R finite goods, finite trust.
+- Seeding: Mesopotamian clay accounts c.3300 BCE, money of account + credit c.3200 BCE; barter myth refuted (Humphrey 1985, no barter economy described); Hammurabi c.1750 BCE interest ~33% grain, 20% silver — debt before coin by >2000 years.
+- Stabilisation: Lydia late 600s BCE electrum stamp, Croesus pure gold/silver; stamp carries the test.
+- Reification/debasement: denarius 95-98% Ag under Augustus → ~75% Marcus Aurelius → ~50% Septimius Severus → antoninianus 215 CE worth 2, carries 1.5 → <3% by 270s; hoards = Gresham report; soothe priced on hostile arm (Lesson 10 insight).
+- Extension: Sichuan jiaozi, Song government paper 1024; 1000 iron coins ~11kg; paper moves load, China abandons paper by 1400s; bills of exchange, bank promises circulate.
+- Narrowing: gold standard R1 substance + R4 regime overreach.
+- Bretton Woods July 1944 ($35/oz, ±1%); Triffin 1959 (overflow mode 1, no fixed point); US gold ~$25bn 1949 → ~$10bn 1971; Gold Pool collapse Mar 1968; Nixon closes gold window 15 Aug 1971; value carried by taxes/courts/central bank θ.
+- Bank of England 2014: lending creates deposits, repayment destroys; multiplier arrow reversed (OUTPUT-AS-WORLD); banks create money not wealth.
+- Overflow: mode 2 geometric load (interest), mode 3 gradient on own level (claims on claims), mode 4 no seed.
+- Reconfiguration: Bitcoin whitepaper 31 Oct 2008, genesis 3 Jan 2009; cap just under 21M, halving every 210,000 blocks, 50 → 3.125 (Apr 2024); load moved to electricity, trust to code; FRAME-INHERIT (gold frame, scarcity kept).
+- Reifications R1-R7 all named; lessons tiered with falsifiers; OPEN: fixed-supply everyday money at scale, inflation θ choice, single origin refused.
+- Analogies priced (mapping/breaking/preserved): chickens-for-cow, bicycle training wheels, water tank.
+- ScriptClock: predicted 900s (15.0 min), PASS in 5-15 band after trims from 1206s. Publishing status available: true.

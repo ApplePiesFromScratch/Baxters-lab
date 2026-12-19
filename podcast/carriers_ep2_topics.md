@@ -1,0 +1,15 @@
+Carriers Ep 2 topics (2026-12-16): The Gene
+- Carrier dials: V heritable distinctions (sequence, expression states, marks, conformations), G copy/recombine/transcribe/splice/translate/regulate/transpose/repair, θ fidelity/selection/splicing/annotation thresholds, L cell pays machinery, organism pays mutational load, transposons free-ride, R proofreading/silencing/selection.
+- Mendel 1866 factors, rediscovery 1900, Boveri-Sutton 1902-03; Johannsen 1909 gene as deliberately substance-free counting unit.
+- Morgan mapping → bead-on-string reification; Beadle-Tatum 1941 one gene-one enzyme too narrow.
+- McClintock transposons: 1950 PNAS, 1951 symposium silence/hostility, Nobel 1983 — frame refused carrier's report for decades.
+- Watson-Crick 1953, Crick central dogma 1958 (1970 restatement allows RNA→DNA; slogan vs claim priced separately); code 64 codons/20 amino acids.
+- Jacob-Monod operon 1961: regulatory genes, second class the enzyme model could not represent.
+- Reverse transcriptase 1970 (Baltimore; Temin-Mizutani). Split genes 1977 (Sharp/Roberts labs), introns ~8 per gene, transcript ~4x mature mRNA; alternative splicing: one locus, many proteins.
+- C-value paradox: onion ~5x human DNA, lungfish ~40x; Ohno junk DNA 1972; genome size tracks transposon history. Onion test as falsifier.
+- ENCODE 2012: 80.4% biochemical activity (transcription 62%) vs <10% conserved — "function" is a θ choice; two cuts, agreement ≠ identity.
+- Gene count collapse: ~100,000 expected → 30-35k (2001) → 20-25k (19,599 confirmed); complexity in G (regulation/splicing), not V count.
+- Prions (Prusiner 1982, Nobel 1997): conformation carries heritable distinctions; V wider than sequence.
+- Reifications R1 substance, R4 regime overreach, R6 level collapse, R7 path erasure; overflow modes 3 (gradient on own level), 2 (geometric load), 1 (no fixed point).
+- Lessons tiered with falsifiers; OPEN: functional fraction under selected-effect cut, transgenerational epigenetic effect sizes, single gene definition (suspected refused).
+- Analogies priced: beads on string, recipe book, library with librarians (breaks: librarians encoded in the books), onion test.

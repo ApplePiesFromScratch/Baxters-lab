@@ -1,0 +1,8 @@
+Paradox Treasures Ep 2 topics (2026-12-17)
+
+- Whisper paradox (Ep 1 mirror): whispered vowels carry identity with no pitch, no periodic source — only noise shaped by vocal-tract resonances. Noun under test: "voice"/"vowel" froze the source's pitch reading; the filter pattern's load was never priced.
+- Honest construction from the system's own alphabet: sources {pulse train 110 Hz, white noise} x filters {ah (730,1090,2440), ee (270,2290,3010), oo (300,870,2240)}; output = filter(source); (noise, ah) enacts the noun's negation inside the rules.
+- Instrument: Baxters-lab/soundlab/paradox/whisper_vowel/ (seal 9379311, amendment e7d6d94, check re-reads shipped WAV 447606 frames). C1 EMPIRICAL: periodicity voiced 0.981, whispered -0.023..0.100, pitch-search peaks 0.112-0.258. C2a EMPIRICAL: formant classifier 3/3 both cuts, ratios 0.769-1.061; source-swap flips pitch not vowel; wrong-vowel plant refused (0.602 > 0.50).
+- Mechanisms from misses: B2 envelope-correlation margin FAIL (ah 0.073, oo 0.066 vs sealed 0.10) — correlation reads shared spectral bulk, peaks carry the distinction. Flat-noise plant read "ah" (0.305): position-only reader cannot refuse; prominence 3.43 vs 0.17 log units prices the missing carrier. Detune plant: band edge at 900 Hz manufactured a vowel — name your cuts.
+- Analogy: tuned bottles (mapping: resonance=formant, breath=source; breaking: tract reshapes, source/filter interact; preserved: identity lives in resonance pattern).
+- C3 OPEN: listener hears same vowels whispered — James's ears decide on whisper_vowel.wav. ScriptClock predicted 14.1 min (PASS, 5-15 band). Publishing status available true.

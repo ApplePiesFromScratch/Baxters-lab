@@ -1,0 +1,20 @@
+StmtPriceTorture.lean:109:27: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BILL StmtPriceTorture.sq_add_lemmas axioms=[] ctors=11 types=10 defs=48 thms=19 recs=2 quot=0
+BILL StmtPriceTorture.sq_add_comp axioms=[] ctors=29 types=22 defs=185 thms=61 recs=10 quot=0
+BILL StmtPriceTorture.sq_add_B axioms=[] ctors=11 types=10 defs=48 thms=21 recs=2 quot=0
+BILL StmtPriceTorture.equiv_sqAB axioms=[] ctors=12 types=11 defs=50 thms=22 recs=2 quot=0
+BILL StmtPriceTorture.maxN_add_minN axioms=[] ctors=8 types=7 defs=34 thms=10 recs=2 quot=0
+BILL StmtPriceTorture.max_add_min_core axioms=[propext] ctors=24 types=20 defs=110 thms=73 recs=9 quot=0
+BILL StmtPriceTorture.double_pointwise axioms=[] ctors=10 types=9 defs=40 thms=14 recs=2 quot=0
+BILL StmtPriceTorture.double_funext axioms=[Quot.sound] ctors=10 types=9 defs=41 thms=16 recs=2 quot=3
+BILL StmtPriceTorture.refl_iff_true axioms=[] ctors=5 types=4 defs=1 thms=2 recs=0 quot=0
+BILL StmtPriceTorture.refl_propext axioms=[propext] ctors=5 types=4 defs=1 thms=3 recs=0 quot=0
+BILL StmtPriceTorture.quot_plant axioms=[Quot.sound] ctors=24 types=21 defs=91 thms=35 recs=7 quot=2
+BILL StmtPriceTorture.weigh_diff_sq axioms=[] ctors=29 types=22 defs=187 thms=60 recs=10 quot=0
+BILL StmtPriceTorture.pair_diff_sq_refused axioms=[] ctors=14 types=13 defs=64 thms=9 recs=5 quot=0
+BILL PLC.GD.hidden_refusal axioms=[] ctors=27 types=18 defs=100 thms=13 recs=8 quot=0

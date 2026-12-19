@@ -1,0 +1,186 @@
+{
+ "S1 ordering": {
+  "pass": true,
+  "detail": {
+   "speeds": [
+    0.3567,
+    0.3523,
+    0.3102,
+    0.2825,
+    0.2436
+   ],
+   "h": [
+    0.67,
+    0.68,
+    1.06,
+    1.49,
+    2.29
+   ]
+  }
+ },
+ "S1 plant load-free": {
+  "pass": true,
+  "detail": {
+   "speeds": [
+    0.4577,
+    0.4412,
+    0.4458,
+    0.4466,
+    0.4457
+   ],
+   "spread_sub": 0.0123
+  }
+ },
+ "S1 plant rate-weight": {
+  "pass": true,
+  "detail": {
+   "speeds": [
+    0.1687,
+    0.1685,
+    0.1675,
+    0.1654,
+    -0.1968
+   ]
+  }
+ },
+ "S1 plant shuffle": {
+  "pass": true,
+  "detail": {
+   "speeds": [
+    0.3336,
+    0.3073,
+    0.2791,
+    0.281,
+    0.3193
+   ]
+  }
+ },
+ "S2 interface excess monotone": {
+  "pass": true,
+  "detail": {
+   "excess": [
+    -0.013,
+    0.131,
+    0.382,
+    0.756,
+    0.941
+   ],
+   "drag_total": [
+    0.072,
+    0.252,
+    0.463,
+    1.0,
+    2.283
+   ]
+  }
+ },
+ "S2 matched plant": {
+  "pass": true,
+  "detail": {
+   "excess0": -0.0132,
+   "excess2": 0.9414
+  }
+ },
+ "S2 reflection reading (labelled comparison)": {
+  "measured_amp_ratio": [
+   0.229,
+   0.245,
+   0.347,
+   0.3,
+   0.324
+  ],
+  "classical_(G2-G1)/(G2+G1)": [
+   0.0,
+   0.111,
+   0.2,
+   0.333,
+   0.5
+  ]
+ },
+ "S2 standing mismatch": {
+  "pass": true,
+  "detail": {
+   "late_drag_rate_m0": 0.0009,
+   "m1": 0.8657
+  }
+ },
+ "S3 threshold exists": {
+  "pass": true,
+  "detail": {
+   "thd_vent": [
+    0.05,
+    0.118,
+    0.013,
+    0.036,
+    0.057,
+    0.178,
+    0.133,
+    0.092,
+    0.201,
+    0.258
+   ],
+   "A*_vent": 8
+  }
+ },
+ "S3 novent plant": {
+  "pass": true,
+  "detail": {
+   "thd_novent": [
+    0.082,
+    0.16,
+    0.279,
+    0.356,
+    0.419,
+    0.518,
+    0.552,
+    0.473,
+    0.733,
+    0.833
+   ],
+   "A*_novent": 1
+  }
+ },
+ "S3 loadfree plant": {
+  "pass": true,
+  "detail": {
+   "thd_free": [
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011,
+    0.011
+   ]
+  }
+ },
+ "S4 whirlpool": {
+  "pass": true,
+  "detail": {
+   "centre_mean": 4.537,
+   "centre_min": 3.003,
+   "centre_max": 6.39,
+   "ring_mean": 3.154,
+   "flux_mean": 0.156,
+   "pulses": 47,
+   "hmax": 5.605
+  }
+ },
+ "S4 novent plant": {
+  "pass": true,
+  "detail": {
+   "centre_max": 775.8,
+   "ring_mean": 7.36
+  }
+ },
+ "Exact twin S1 ordering sign": {
+  "pass": true,
+  "detail": {
+   "front_low_rate": 39,
+   "front_high_rate": 38
+  }
+ }
+}

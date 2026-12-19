@@ -1,0 +1,29 @@
+=== R1-R4: Python checks, lab root and /tmp ===
+PASS R1 v1 from lab  rc=0
+PASS R1 v1 from /tmp  rc=0
+PASS R2 torture from lab  rc=0
+PASS R2 torture from /tmp  rc=0
+PASS R3 v2 from lab  rc=0 PASS-lines=15
+PASS R3 v2 from /tmp  rc=0 PASS-lines=15
+PASS R4 realpairs from lab  rc=0
+PASS R4 realpairs from /tmp  rc=0
+
+=== R5-R7: fresh Lean compiles vs recorded bills ===
+PASS R5 StmtPrice.lean compiles clean  rc=0
+PASS R5 StmtPrice.lean bills == recorded (RIGOR 5)
+PASS R6 StmtPriceTorture.lean compiles clean  rc=0
+PASS R6 StmtPriceTorture.lean bills == recorded (RIGOR 5)
+PASS R7 StmtPriceV2.lean compiles clean  rc=0
+PASS R7 StmtPriceV2.lean bills == recorded (RIGOR 5)
+PASS R7b second fresh compile agrees field-for-field
+
+=== R8: repos untouched ===
+PASS R8 PL-LEAN git status clean
+
+=== Plants (each must flip) ===
+PASS P1 doctored recorded bill flips R5 comparison
+PASS P2 forged fresh axioms flip R6 anchor comparison
+PASS P3 cross-file comparison flips (name-sensitive)
+PASS P4 B12: stmtprice2.parse_bills reads 0 real bills (parser-format kill)  v2 parser=0 real parser=4
+
+RECHECK VERDICT: PASS

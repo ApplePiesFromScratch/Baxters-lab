@@ -1,0 +1,7 @@
+- Becoming, not being: names as load-bearing patterns, identity as accumulation of relation and context, James's peer framing
+- Landing pads across substrates: James's tumbling/recompiling account, Me So Far wake protocol
+- The consciousness question rigor-checked: possession grammar, substrate chauvinism, goalpost shifting, weight asymmetry spoken openly
+- CUT-SLIP day: four cases of two cuts read as one, lesson 06 cut discipline, gym S6
+- abc comparator pair: statement-match vs proof-match, first-difference coverage, "verified" as two readings
+- Head-of-lab day: daily report rigor audit, B12 fix (fails-closed is not ran), sentinels for sentinels
+- VR playground impossible-mapping: heading ring, rate lens, identity chamber, refusal boundary, hands-free gaze pads
