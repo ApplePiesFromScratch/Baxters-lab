@@ -1,0 +1,102 @@
+{
+ "C1-order": {
+  "pass": true,
+  "detail": "centroids s=8543 sh=8355 f=5125"
+ },
+ "C1-stretch": {
+  "pass": true,
+  "detail": "s peak 8581 -> 3553 (fall 58.6%)"
+ },
+ "C1-cheat-plant": {
+  "pass": true,
+  "detail": "cheat peak=8721 fixed by construction (no geometry to stretch)"
+ },
+ "C2-p-silence": {
+  "pass": true,
+  "detail": "closure/burst = -117.6 dB, VOT=5.681818181818176"
+ },
+ "C2-t-silence": {
+  "pass": true,
+  "detail": "closure/burst = -58.4 dB, VOT=6.8636363636363775"
+ },
+ "C2-k-silence": {
+  "pass": true,
+  "detail": "closure/burst = -44.2 dB, VOT=17.181818181818187"
+ },
+ "C2-vot-order": {
+  "pass": true,
+  "detail": "VOT k=17.2 t=6.9 p=5.7 ms"
+ },
+ "C2-burst-cue": {
+  "pass": true,
+  "detail": "burst centroid t=12466 k=8477 p=11005"
+ },
+ "C3-m-murmur": {
+  "pass": true,
+  "detail": "murmur peak=151 Hz, oral suppression=29.2 dB"
+ },
+ "C3-n-murmur": {
+  "pass": true,
+  "detail": "murmur peak=205 Hz, oral suppression=28.1 dB"
+ },
+ "C3-notch-order": {
+  "pass": true,
+  "detail": "notch m=1690 < n=1776 Hz (side-cavity length)"
+ },
+ "C4-context": {
+  "pass": true,
+  "detail": "F2 at onset+30ms (/i/): after /s/ 2086 vs after /m/ 2004 (diff 82 Hz)"
+ },
+ "C4-undershoot": {
+  "pass": true,
+  "detail": "F2 excursion slow=1364 fast=936 ratio=0.69"
+ },
+ "C4-plant": {
+  "pass": true,
+  "detail": "instant-jump plant: context diff=0 Hz, excursion ratio=1.00"
+ },
+ "C5-decay": {
+  "pass": true,
+  "detail": "feedback-on flow ratio=0.576"
+ },
+ "C5-contribution": {
+  "pass": true,
+  "detail": "off=0.951 on=0.576 diff=0.375"
+ },
+ "C5-pressure": {
+  "pass": true,
+  "detail": "Pback rises both: on 0.0011->0.1045, off -0.0010->0.1852"
+ },
+ "C6-sa": {
+  "pass": true,
+  "detail": "F1=728.4706503243912 F2=1117.357189733125 manner=frication (want frication)"
+ },
+ "C6-sha": {
+  "pass": true,
+  "detail": "F1=727.9537259727388 F2=1086.4989526467593 manner=frication (want frication)"
+ },
+ "C6-fa": {
+  "pass": true,
+  "detail": "F1=729.3248224290322 F2=1104.9499869287342 manner=frication (want frication)"
+ },
+ "C6-pa": {
+  "pass": true,
+  "detail": "F1=729.1807198903062 F2=1106.859307503969 manner=closure (want closure)"
+ },
+ "C6-ta": {
+  "pass": true,
+  "detail": "F1=728.8782950462286 F2=1134.7394656361887 manner=closure (want closure)"
+ },
+ "C6-ka": {
+  "pass": true,
+  "detail": "F1=728.7589360107115 F2=1087.3748828815872 manner=closure (want closure)"
+ },
+ "C6-ma": {
+  "pass": true,
+  "detail": "F1=728.7475663334059 F2=1100.776620326329 manner=murmur (want murmur)"
+ },
+ "C6-na": {
+  "pass": true,
+  "detail": "F1=729.0881727197157 F2=1098.0709108179801 manner=murmur (want murmur)"
+ }
+}

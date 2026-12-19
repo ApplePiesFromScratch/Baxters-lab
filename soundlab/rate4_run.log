@@ -1,0 +1,7 @@
+FLOW: gauge_flow=0.642 wave_spec=-0.419 wave_corr=0.013 f0=165.1 src=1 places=[(1072, 107, 0.58), (1868, 104, 0.09), (1369, 107, 0.56), (3252, 170, 0.7), (2056, 217, 0.15)]
+SHAPE: gauge_flow=0.553 wave_spec=0.755 wave_corr=0.007 f0=87.6 src=0 places=[(3600, 146, 0.6), (1398, 56, 1.07), (973, 308, 0.26), (730, 71, 0.6), (532, 80, 0.45)]
+plant gauge-change: gauge_flow=0.765 (target self-agreement 1.000)
+B1 flow wave_spec>=0.9: FAIL (-0.419)
+B2 shape twin: wave>=0.9 & flow 0.15 below: FAIL (wave 0.755, flow gap 0.089)
+B3 gauge plant moves >=0.2: PASS (0.765)
+tracks written

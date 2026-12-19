@@ -1,0 +1,75 @@
+{
+  "sr": 44100,
+  "segments": [
+    {
+      "label": "full_110",
+      "f0": 110.0,
+      "kind": "full",
+      "start": 0,
+      "end": 48510
+    },
+    {
+      "label": "missing_110",
+      "f0": 110.0,
+      "kind": "missing",
+      "start": 59535,
+      "end": 108045
+    },
+    {
+      "label": "missing_110",
+      "f0": 110.0,
+      "kind": "missing",
+      "start": 119070,
+      "end": 167580
+    },
+    {
+      "label": "missing_130.81",
+      "f0": 130.81,
+      "kind": "missing",
+      "start": 178605,
+      "end": 227115
+    },
+    {
+      "label": "missing_164.81",
+      "f0": 164.81,
+      "kind": "missing",
+      "start": 238140,
+      "end": 286650
+    },
+    {
+      "label": "missing_220",
+      "f0": 220.0,
+      "kind": "missing",
+      "start": 297675,
+      "end": 346185
+    },
+    {
+      "label": "full_110",
+      "f0": 110.0,
+      "kind": "full",
+      "start": 357210,
+      "end": 405720
+    },
+    {
+      "label": "full_130.81",
+      "f0": 130.81,
+      "kind": "full",
+      "start": 416745,
+      "end": 465255
+    },
+    {
+      "label": "full_164.81",
+      "f0": 164.81,
+      "kind": "full",
+      "start": 476280,
+      "end": 524790
+    },
+    {
+      "label": "full_220",
+      "f0": 220.0,
+      "kind": "full",
+      "start": 535815,
+      "end": 584325
+    }
+  ]
+}

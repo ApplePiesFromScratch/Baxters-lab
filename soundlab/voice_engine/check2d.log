@@ -1,0 +1,43 @@
+  s: centroid=8543 peak=8581
+  sh: centroid=8355 peak=2272
+  f: centroid=5125 peak=2218
+PASS C1-order | centroids s=8543 sh=8355 f=5125
+PASS C1-stretch | s peak 8581 -> 3553 (fall 58.6%)
+PASS C1-cheat-plant | cheat peak=8721 fixed by construction (no geometry to stretch)
+  z: centroid=8556 (voiced fricative rendered)
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 441, using nperseg = 441
+  warnings.warn('nperseg = {0:d} is greater than input length '
+PASS C2-p-silence | closure/burst = -117.6 dB, VOT=5.681818181818176
+PASS C2-t-silence | closure/burst = -58.4 dB, VOT=6.8636363636363775
+PASS C2-k-silence | closure/burst = -44.2 dB, VOT=17.181818181818187
+PASS C2-vot-order | VOT k=17.2 t=6.9 p=5.7 ms
+PASS C2-burst-cue | burst centroid t=12466 k=8477 p=11005
+  ba rendered, VOT=5.750000000000005
+  da rendered, VOT=5.693181818181819
+  ga rendered, VOT=5.545454545454548
+PASS C3-m-murmur | murmur peak=151 Hz, oral suppression=29.2 dB
+  m notch=1690 Hz
+PASS C3-n-murmur | murmur peak=205 Hz, oral suppression=28.1 dB
+  n notch=1776 Hz
+PASS C3-notch-order | notch m=1690 < n=1776 Hz (side-cavity length)
+PASS C4-context | F2 at onset+30ms (/i/): after /s/ 2086 vs after /m/ 2004 (diff 82 Hz)
+PASS C4-undershoot | F2 excursion slow=1364 fast=936 ratio=0.69
+PASS C4-plant | instant-jump plant: context diff=0 Hz, excursion ratio=1.00
+  fb=True flow decay ratio=0.576 Pback (0.0010606003549705036, 0.10452051747935533)
+  fb=False flow decay ratio=0.951 Pback (-0.0010331391443721112, 0.18518891063976964)
+PASS C5-decay | feedback-on flow ratio=0.576
+PASS C5-contribution | off=0.951 on=0.576 diff=0.375
+PASS C5-pressure | Pback rises both: on 0.0011->0.1045, off -0.0010->0.1852
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 3087, using nperseg = 3087
+  warnings.warn('nperseg = {0:d} is greater than input length '
+PASS C6-sa | F1=728.4706503243912 F2=1117.357189733125 manner=frication (want frication)
+PASS C6-sha | F1=727.9537259727388 F2=1086.4989526467593 manner=frication (want frication)
+PASS C6-fa | F1=729.3248224290322 F2=1104.9499869287342 manner=frication (want frication)
+PASS C6-pa | F1=729.1807198903062 F2=1106.859307503969 manner=closure (want closure)
+PASS C6-ta | F1=728.8782950462286 F2=1134.7394656361887 manner=closure (want closure)
+PASS C6-ka | F1=728.7589360107115 F2=1087.3748828815872 manner=closure (want closure)
+PASS C6-ma | F1=728.7475663334059 F2=1100.776620326329 manner=murmur (want murmur)
+PASS C6-na | F1=729.0881727197157 F2=1098.0709108179801 manner=murmur (want murmur)
+word /sama/ rendered
+ALL PASS
+EXIT=0

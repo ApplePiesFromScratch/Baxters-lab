@@ -1,0 +1,132 @@
+sentinel FFT-vs-Goertzel corr=1.0000 (need >=0.99)
+anchor FLOW_REF re-read: flow=0.952 G1=0.952 G2=0.951 (need 0.952/0.952/0.951 +-0.001)
+=== factored form-only twin hunt (selection: final G1 spectrum only) ===
+whole-G1 evolution seed 7: G1=0.658
+whole-G1 evolution seed 21: G1=0.377
+whole-G1 evolution seed 42: G1=0.651
+  start evol7: G1=0.658
+    evol7 r0 place 0: G1=0.677 f0=110.0 place=(575.44, 56.4, 1.0, 0.14, 0.3)
+    evol7 r0 place 1: G1=0.678 f0=110.0 place=(3250.04, 121.34, 1.0, 0.25, 0.56)
+    evol7 r0 place 2: G1=0.680 f0=110.0 place=(2455.44, 242.28, 1.0, 0.19, 0.26)
+    evol7 r0 place 3: G1=0.701 f0=110.0 place=(1132.21, 147.19, 1.0, 0.25, 0.3)
+    evol7 r0 place 4: G1=0.709 f0=110.0 place=(738.45, 146.37, 1.0, 0.21, 0.45)
+    evol7 r1 place 0: G1=0.709 f0=110.0 place=(575.44, 56.4, 1.0, 0.14, 0.3)
+    evol7 r1 place 1: G1=0.712 f0=110.0 place=(3179.87, 99.21, 1.0, 0.26, 0.41)
+    evol7 r1 place 2: G1=0.713 f0=110.0 place=(2501.51, 263.64, 1.0, 0.21, 0.31)
+    evol7 r1 place 3: G1=0.720 f0=110.0 place=(1101.73, 109.59, 1.0, 0.29, 0.55)
+    evol7 r1 place 4: G1=0.730 f0=110.0 place=(746.98, 136.64, 1.0, 0.21, 0.3)
+    evol7 r2 place 0: G1=0.730 f0=110.0 place=(575.44, 56.4, 1.0, 0.14, 0.3)
+    evol7 r2 place 1: G1=0.731 f0=110.0 place=(3109.61, 84.26, 1.0, 0.31, 0.5)
+    evol7 r2 place 2: G1=0.731 f0=110.0 place=(2516.84, 271.44, 1.0, 0.17, 0.31)
+    evol7 r2 place 3: G1=0.731 f0=110.0 place=(1100.9, 109.19, 1.0, 0.32, 0.65)
+    evol7 r2 place 4: G1=0.732 f0=110.0 place=(747.62, 136.18, 1.0, 0.18, 0.21)
+  start evol7 hunted: G1=0.732
+  start evol21: G1=0.377
+    evol21 r0 place 0: G1=0.416 f0=192.5 place=(2928.02, 66.28, 1.0, 0.35, 0.25)
+    evol21 r0 place 1: G1=0.425 f0=192.5 place=(1905.1, 248.15, 1.0, 0.25, 0.33)
+    evol21 r0 place 2: G1=0.426 f0=192.5 place=(3313.74, 92.05, 1.0, 0.35, 0.7)
+    evol21 r0 place 3: G1=0.435 f0=192.5 place=(938.49, 55.36, 1.0, 0.14, 0.53)
+    evol21 r0 place 4: G1=0.438 f0=192.5 place=(640.64, 173.3, 1.0, 0.0, 0.4)
+    evol21 r1 place 0: G1=0.439 f0=192.5 place=(2928.02, 67.62, 1.0, 0.35, 0.25)
+    evol21 r1 place 1: G1=0.439 f0=192.5 place=(1961.82, 227.48, 1.0, 0.17, 0.3)
+    evol21 r1 place 2: G1=0.440 f0=192.5 place=(3314.06, 89.27, 1.0, 0.35, 0.7)
+    evol21 r1 place 3: G1=0.441 f0=192.5 place=(937.01, 57.79, 1.0, 0.1, 0.53)
+    evol21 r1 place 4: G1=0.441 f0=192.5 place=(638.16, 159.45, 1.0, 0.04, 0.45)
+    evol21 r2 place 0: G1=0.441 f0=192.5 place=(2928.02, 67.62, 1.0, 0.35, 0.25)
+    evol21 r2 place 1: G1=0.442 f0=192.5 place=(1906.7, 243.68, 1.0, 0.12, 0.35)
+    evol21 r2 place 2: G1=0.442 f0=192.5 place=(3314.06, 87.5, 1.0, 0.35, 0.7)
+    evol21 r2 place 3: G1=0.442 f0=192.5 place=(935.73, 58.73, 1.0, 0.08, 0.52)
+    evol21 r2 place 4: G1=0.443 f0=192.5 place=(635.42, 148.87, 1.0, 0.01, 0.63)
+  start evol21 hunted: G1=0.443
+  start evol42: G1=0.651
+    evol42 r0 place 0: G1=0.657 f0=110.0 place=(680.89, 35.26, 1.0, 0.06, 0.45)
+    evol42 r0 place 1: G1=0.659 f0=110.0 place=(466.53, 183.71, 1.0, 0.28, 0.53)
+    evol42 r0 place 2: G1=0.675 f0=110.0 place=(1015.44, 174.38, 1.0, 0.0, 0.7)
+    evol42 r0 place 3: G1=0.691 f0=110.0 place=(3296.72, 40.98, 1.0, 0.08, 0.1)
+    evol42 r0 place 4: G1=0.710 f0=110.0 place=(2042.75, 320.0, 1.0, 0.15, 0.32)
+    evol42 r1 place 0: G1=0.711 f0=110.0 place=(680.89, 38.2, 1.0, 0.06, 0.45)
+    evol42 r1 place 1: G1=0.714 f0=110.0 place=(478.38, 169.92, 1.0, 0.25, 0.51)
+    evol42 r1 place 2: G1=0.716 f0=110.0 place=(1021.87, 167.88, 1.0, 0.0, 0.7)
+    evol42 r1 place 3: G1=0.723 f0=110.0 place=(3169.03, 30.0, 1.0, 0.19, 0.01)
+    evol42 r1 place 4: G1=0.723 f0=110.0 place=(2045.82, 320.0, 1.0, 0.09, 0.36)
+    evol42 r2 place 0: G1=0.724 f0=110.0 place=(679.53, 38.58, 1.0, 0.06, 0.45)
+    evol42 r2 place 1: G1=0.725 f0=110.0 place=(475.79, 169.27, 1.0, 0.16, 0.66)
+    evol42 r2 place 2: G1=0.727 f0=110.0 place=(1029.35, 164.41, 1.0, 0.0, 0.7)
+    evol42 r2 place 3: G1=0.729 f0=110.0 place=(3149.8, 30.0, 1.0, 0.21, 0.04)
+    evol42 r2 place 4: G1=0.730 f0=110.0 place=(2056.98, 320.0, 1.0, 0.13, 0.35)
+  start evol42 hunted: G1=0.730
+  start rand101: G1=0.034
+    rand101 r0 place 0: G1=0.168 f0=164.3 place=(756.4, 263.1, 1.0, 0.0, 0.0)
+    rand101 r0 place 1: G1=0.291 f0=164.3 place=(1526.22, 320.0, 1.0, 0.04, 0.55)
+    rand101 r0 place 2: G1=0.299 f0=164.3 place=(2988.26, 288.93, 1.0, 0.35, 0.4)
+    rand101 r0 place 3: G1=0.309 f0=164.3 place=(798.01, 57.74, 1.0, 0.35, 0.23)
+    rand101 r0 place 4: G1=0.312 f0=164.3 place=(2166.27, 256.32, 1.0, 0.35, 0.33)
+    rand101 r1 place 0: G1=0.401 f0=183.5 place=(758.17, 138.36, 1.0, 0.0, 0.0)
+    rand101 r1 place 1: G1=0.403 f0=183.5 place=(1389.19, 206.6, 1.0, 0.26, 0.32)
+    rand101 r1 place 2: G1=0.403 f0=183.5 place=(2999.36, 297.97, 1.0, 0.35, 0.55)
+    rand101 r1 place 3: G1=0.407 f0=183.5 place=(739.97, 65.3, 1.0, 0.35, 0.07)
+    rand101 r1 place 4: G1=0.410 f0=183.5 place=(2249.58, 320.0, 1.0, 0.35, 0.68)
+    rand101 r2 place 0: G1=0.413 f0=183.5 place=(789.11, 111.04, 1.0, 0.0, 0.0)
+    rand101 r2 place 1: G1=0.415 f0=183.5 place=(1350.08, 241.32, 1.0, 0.32, 0.58)
+    rand101 r2 place 2: G1=0.415 f0=183.5 place=(2964.3, 278.84, 1.0, 0.35, 0.7)
+    rand101 r2 place 3: G1=0.418 f0=183.5 place=(732.4, 65.27, 1.0, 0.35, 0.0)
+    rand101 r2 place 4: G1=0.418 f0=183.5 place=(2249.03, 319.97, 1.0, 0.35, 0.7)
+  start rand101 hunted: G1=0.418
+  start rand202: G1=0.008
+    rand202 r0 place 0: G1=0.215 f0=192.6 place=(2721.19, 130.03, 1.0, 0.14, 0.49)
+    rand202 r0 place 1: G1=0.321 f0=192.6 place=(3415.64, 55.26, 1.0, 0.35, 0.17)
+    rand202 r0 place 2: G1=0.338 f0=192.6 place=(1665.17, 250.66, 1.0, 0.29, 0.24)
+    rand202 r0 place 3: G1=0.343 f0=192.6 place=(2848.5, 152.55, 1.0, 0.21, 0.34)
+    rand202 r0 place 4: G1=0.344 f0=192.6 place=(607.58, 120.75, 1.0, 0.22, 0.47)
+    rand202 r1 place 0: G1=0.344 f0=192.6 place=(2721.19, 130.03, 1.0, 0.14, 0.49)
+    rand202 r1 place 1: G1=0.344 f0=192.6 place=(3408.56, 54.12, 1.0, 0.33, 0.17)
+    rand202 r1 place 2: G1=0.345 f0=192.6 place=(1482.94, 279.15, 1.0, 0.22, 0.44)
+    rand202 r1 place 3: G1=0.345 f0=192.6 place=(2802.07, 152.51, 1.0, 0.2, 0.41)
+    rand202 r1 place 4: G1=0.346 f0=192.6 place=(612.34, 119.35, 1.0, 0.16, 0.43)
+    rand202 r2 place 0: G1=0.346 f0=192.6 place=(2721.19, 130.03, 1.0, 0.14, 0.49)
+    rand202 r2 place 1: G1=0.347 f0=192.6 place=(3403.52, 50.94, 1.0, 0.32, 0.17)
+    rand202 r2 place 2: G1=0.348 f0=192.6 place=(1343.25, 320.0, 1.0, 0.06, 0.61)
+    rand202 r2 place 3: G1=0.348 f0=192.6 place=(2802.07, 152.51, 1.0, 0.2, 0.41)
+    rand202 r2 place 4: G1=0.350 f0=192.6 place=(616.1, 108.18, 1.0, 0.16, 0.45)
+  start rand202 hunted: G1=0.350
+  start v10shape: G1=0.812
+    v10shape r0 place 0: G1=0.812 f0=110.0 place=(1072.69, 105.65, 1.0, 0.09, 0.16)
+    v10shape r0 place 1: G1=0.820 f0=110.0 place=(2470.19, 211.57, 1.0, 0.31, 0.22)
+    v10shape r0 place 2: G1=0.823 f0=110.0 place=(774.23, 60.3, 1.0, 0.1, 0.7)
+    v10shape r0 place 3: G1=0.830 f0=110.0 place=(3023.9, 167.88, 1.0, 0.31, 0.44)
+    v10shape r0 place 4: G1=0.842 f0=110.0 place=(501.46, 73.78, 1.0, 0.04, 0.04)
+    v10shape r1 place 0: G1=0.845 f0=110.0 place=(1072.69, 101.5, 1.0, 0.0, 0.16)
+    v10shape r1 place 1: G1=0.846 f0=110.0 place=(2502.73, 213.01, 1.0, 0.31, 0.1)
+    v10shape r1 place 2: G1=0.846 f0=110.0 place=(774.28, 56.22, 1.0, 0.11, 0.7)
+    v10shape r1 place 3: G1=0.850 f0=110.0 place=(3143.09, 222.81, 1.0, 0.3, 0.43)
+    v10shape r1 place 4: G1=0.854 f0=110.0 place=(495.88, 77.95, 1.0, 0.04, 0.03)
+    v10shape r2 place 0: G1=0.854 f0=110.0 place=(1072.69, 100.49, 1.0, 0.0, 0.15)
+    v10shape r2 place 1: G1=0.854 f0=110.0 place=(2514.32, 215.08, 1.0, 0.3, 0.07)
+    v10shape r2 place 2: G1=0.857 f0=110.0 place=(774.07, 58.11, 1.0, 0.34, 0.7)
+    v10shape r2 place 3: G1=0.857 f0=110.0 place=(3163.33, 233.58, 1.0, 0.35, 0.33)
+    v10shape r2 place 4: G1=0.857 f0=110.0 place=(495.32, 78.28, 1.0, 0.14, 0.05)
+  start v10shape hunted: G1=0.857
+  whole-refine start G1=0.857
+  whole-refine scale=0.08: G1=0.857 f0=110.0
+  whole-refine scale=0.04: G1=0.857 f0=110.0
+  whole-refine scale=0.02: G1=0.857 f0=110.0
+  whole-refine scale=0.01: G1=0.857 f0=110.0
+  whole-refine scale=0.005: G1=0.857 f0=110.0
+TWIN frozen: G1=0.857 f0=110.0 places=[(1073, 100, 1.0, 0.0, 0.15), (2514, 215, 1.0, 0.3, 0.07), (774, 58, 1.0, 0.35, 0.7), (3163, 234, 1.0, 0.35, 0.33), (495, 78, 1.0, 0.14, 0.05)]
+TWIN full precision: f0=109.99942261027859 places=[(1072.6897199477896, 100.49448549584274, 1.0, 0.0, 0.152110900475371), (2514.316861624639, 215.08138652221376, 1.0, 0.29603377879967835, 0.07434336461613561), (774.0686495495133, 58.10949533217899, 1.0, 0.35, 0.7), (3163.3295335298594, 233.57622796135738, 1.0, 0.35, 0.3259974769475587), (495.32181961786, 78.27813901959486, 1.0, 0.1402534423336208, 0.05382821289159196)]
+TWIN readings (post-freeze procedures): flow=0.512 G1wave=0.857 G2wave=0.629
+gaps vs FLOW_REF: G2 gap=0.322 (bar >=0.10), flow gap=0.440 (bar >=0.15)
+per-place readings (G1/G2 place scores, v10 procedure):
+  place 0: twin G1=0.369 G2=0.383 | flowref G1=0.952 G2=0.956 | twin place=(1072.69, 100.49, 1.0, 0.0, 0.15) target=(730, 80, 1.0, 0.2, 0.3)
+  place 1: twin G1=0.192 G2=0.166 | flowref G1=0.954 G2=0.954 | twin place=(2514.32, 215.08, 1.0, 0.3, 0.07) target=(1090, 90, 0.8, 0.15, 0.2)
+  place 2: twin G1=0.776 G2=0.606 | flowref G1=0.952 G2=0.952 | twin place=(774.07, 58.11, 1.0, 0.35, 0.7) target=(2440, 120, 0.5, 0.25, 0.4)
+  place 3: twin G1=0.729 G2=0.460 | flowref G1=0.957 G2=0.944 | twin place=(3163.33, 233.58, 1.0, 0.35, 0.33) target=(3200, 200, 0.2, 0.1, 0.15)
+  place 4: twin G1=0.854 G2=0.587 | flowref G1=0.950 G2=0.950 | twin place=(495.32, 78.28, 1.0, 0.14, 0.05) target=(500, 150, 0.3, 0.18, 0.25)
+plant (p1) witness g1_score(TARGET)=1.000000 (need >=0.999999)
+plant (p2) refusal g1_score(permuted TARGET)=0.8515 (need <0.999)
+plant (p3) twin order g1_score(permuted twin)=0.5302 (need <= twin G1 - 0.02 = 0.8372)
+plant (p4) leakage g1_score(twin) with G2 zeroed=0.857188 vs twin G1=0.857188 (need bit-identical)
+B2 shape twin breaks: FAIL (twin G1 0.857, G2 gap 0.322, flow gap 0.440)
+PLANTS (p1-p4): PASS
+executed: {'propagate': 180859, 'refused_theta': 267, 'flow_reads': 3}
+twin config + tracks written

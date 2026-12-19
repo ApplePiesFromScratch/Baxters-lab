@@ -1,0 +1,1149 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.58,
+   "text": " Let's have a look at one of the most common eras in mathematics. It is done by everyone. It's a category error",
+   "words": [
+    {
+     "word": " Let's",
+     "start": 0.0,
+     "end": 0.56,
+     "prob": 0.953
+    },
+    {
+     "word": " have",
+     "start": 0.56,
+     "end": 0.62,
+     "prob": 0.914
+    },
+    {
+     "word": " a",
+     "start": 0.62,
+     "end": 0.7,
+     "prob": 0.998
+    },
+    {
+     "word": " look",
+     "start": 0.7,
+     "end": 0.8,
+     "prob": 0.998
+    },
+    {
+     "word": " at",
+     "start": 0.8,
+     "end": 0.92,
+     "prob": 0.999
+    },
+    {
+     "word": " one",
+     "start": 0.92,
+     "end": 1.0,
+     "prob": 0.996
+    },
+    {
+     "word": " of",
+     "start": 1.0,
+     "end": 1.0,
+     "prob": 0.999
+    },
+    {
+     "word": " the",
+     "start": 1.0,
+     "end": 1.14,
+     "prob": 0.999
+    },
+    {
+     "word": " most",
+     "start": 1.14,
+     "end": 1.3,
+     "prob": 0.999
+    },
+    {
+     "word": " common",
+     "start": 1.3,
+     "end": 1.7,
+     "prob": 0.998
+    },
+    {
+     "word": " eras",
+     "start": 1.7,
+     "end": 2.32,
+     "prob": 0.633
+    },
+    {
+     "word": " in",
+     "start": 2.32,
+     "end": 2.48,
+     "prob": 0.867
+    },
+    {
+     "word": " mathematics.",
+     "start": 2.48,
+     "end": 2.96,
+     "prob": 0.983
+    },
+    {
+     "word": " It",
+     "start": 2.96,
+     "end": 3.4,
+     "prob": 0.995
+    },
+    {
+     "word": " is",
+     "start": 3.4,
+     "end": 3.68,
+     "prob": 0.998
+    },
+    {
+     "word": " done",
+     "start": 3.68,
+     "end": 3.88,
+     "prob": 0.997
+    },
+    {
+     "word": " by",
+     "start": 3.88,
+     "end": 4.14,
+     "prob": 0.999
+    },
+    {
+     "word": " everyone.",
+     "start": 4.14,
+     "end": 4.58,
+     "prob": 0.986
+    },
+    {
+     "word": " It's",
+     "start": 4.7,
+     "end": 4.74,
+     "prob": 0.989
+    },
+    {
+     "word": " a",
+     "start": 4.74,
+     "end": 4.8,
+     "prob": 0.999
+    },
+    {
+     "word": " category",
+     "start": 4.8,
+     "end": 5.18,
+     "prob": 0.801
+    },
+    {
+     "word": " error",
+     "start": 5.18,
+     "end": 5.58,
+     "prob": 0.436
+    }
+   ]
+  },
+  {
+   "start": 5.58,
+   "end": 9.0,
+   "text": " So it's a conflation of types and everyone does this",
+   "words": [
+    {
+     "word": " So",
+     "start": 5.58,
+     "end": 5.76,
+     "prob": 0.068
+    },
+    {
+     "word": " it's",
+     "start": 5.76,
+     "end": 5.86,
+     "prob": 0.987
+    },
+    {
+     "word": " a",
+     "start": 5.86,
+     "end": 5.92,
+     "prob": 0.997
+    },
+    {
+     "word": " conflation",
+     "start": 5.92,
+     "end": 6.34,
+     "prob": 0.865
+    },
+    {
+     "word": " of",
+     "start": 6.34,
+     "end": 6.56,
+     "prob": 0.998
+    },
+    {
+     "word": " types",
+     "start": 6.56,
+     "end": 6.92,
+     "prob": 0.994
+    },
+    {
+     "word": " and",
+     "start": 6.92,
+     "end": 7.94,
+     "prob": 0.84
+    },
+    {
+     "word": " everyone",
+     "start": 7.94,
+     "end": 8.42,
+     "prob": 0.875
+    },
+    {
+     "word": " does",
+     "start": 8.42,
+     "end": 8.76,
+     "prob": 0.998
+    },
+    {
+     "word": " this",
+     "start": 8.76,
+     "end": 9.0,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "start": 9.0,
+   "end": 15.36,
+   "text": " I don't care if you have a PhD your professor did this does this and probably teaches it by accident at some points",
+   "words": [
+    {
+     "word": " I",
+     "start": 9.0,
+     "end": 9.22,
+     "prob": 0.736
+    },
+    {
+     "word": " don't",
+     "start": 9.22,
+     "end": 9.34,
+     "prob": 0.996
+    },
+    {
+     "word": " care",
+     "start": 9.34,
+     "end": 9.56,
+     "prob": 0.953
+    },
+    {
+     "word": " if",
+     "start": 9.56,
+     "end": 9.76,
+     "prob": 0.974
+    },
+    {
+     "word": " you",
+     "start": 9.76,
+     "end": 9.84,
+     "prob": 0.999
+    },
+    {
+     "word": " have",
+     "start": 9.84,
+     "end": 9.98,
+     "prob": 0.995
+    },
+    {
+     "word": " a",
+     "start": 9.98,
+     "end": 10.08,
+     "prob": 0.997
+    },
+    {
+     "word": " PhD",
+     "start": 10.08,
+     "end": 10.56,
+     "prob": 0.742
+    },
+    {
+     "word": " your",
+     "start": 10.56,
+     "end": 10.94,
+     "prob": 0.677
+    },
+    {
+     "word": " professor",
+     "start": 10.94,
+     "end": 11.38,
+     "prob": 0.764
+    },
+    {
+     "word": " did",
+     "start": 11.38,
+     "end": 11.88,
+     "prob": 0.907
+    },
+    {
+     "word": " this",
+     "start": 11.88,
+     "end": 12.26,
+     "prob": 0.994
+    },
+    {
+     "word": " does",
+     "start": 12.26,
+     "end": 12.58,
+     "prob": 0.898
+    },
+    {
+     "word": " this",
+     "start": 12.58,
+     "end": 12.86,
+     "prob": 0.995
+    },
+    {
+     "word": " and",
+     "start": 12.86,
+     "end": 13.02,
+     "prob": 0.992
+    },
+    {
+     "word": " probably",
+     "start": 13.02,
+     "end": 13.28,
+     "prob": 0.997
+    },
+    {
+     "word": " teaches",
+     "start": 13.28,
+     "end": 13.68,
+     "prob": 0.969
+    },
+    {
+     "word": " it",
+     "start": 13.68,
+     "end": 13.86,
+     "prob": 0.994
+    },
+    {
+     "word": " by",
+     "start": 13.86,
+     "end": 14.02,
+     "prob": 0.989
+    },
+    {
+     "word": " accident",
+     "start": 14.02,
+     "end": 14.38,
+     "prob": 0.981
+    },
+    {
+     "word": " at",
+     "start": 14.38,
+     "end": 14.64,
+     "prob": 0.971
+    },
+    {
+     "word": " some",
+     "start": 14.64,
+     "end": 14.76,
+     "prob": 0.999
+    },
+    {
+     "word": " points",
+     "start": 14.76,
+     "end": 15.36,
+     "prob": 0.961
+    }
+   ]
+  },
+  {
+   "start": 15.36,
+   "end": 20.14,
+   "text": " Einstein did this Ed Witten does this and Terence Tau also does this so",
+   "words": [
+    {
+     "word": " Einstein",
+     "start": 15.36,
+     "end": 16.16,
+     "prob": 0.908
+    },
+    {
+     "word": " did",
+     "start": 16.16,
+     "end": 16.58,
+     "prob": 0.974
+    },
+    {
+     "word": " this",
+     "start": 16.58,
+     "end": 16.98,
+     "prob": 0.998
+    },
+    {
+     "word": " Ed",
+     "start": 16.98,
+     "end": 17.22,
+     "prob": 0.938
+    },
+    {
+     "word": " Witten",
+     "start": 17.22,
+     "end": 17.46,
+     "prob": 0.609
+    },
+    {
+     "word": " does",
+     "start": 17.46,
+     "end": 17.78,
+     "prob": 0.949
+    },
+    {
+     "word": " this",
+     "start": 17.78,
+     "end": 18.04,
+     "prob": 0.998
+    },
+    {
+     "word": " and",
+     "start": 18.04,
+     "end": 18.24,
+     "prob": 0.904
+    },
+    {
+     "word": " Terence",
+     "start": 18.24,
+     "end": 18.58,
+     "prob": 0.665
+    },
+    {
+     "word": " Tau",
+     "start": 18.58,
+     "end": 18.86,
+     "prob": 0.446
+    },
+    {
+     "word": " also",
+     "start": 18.86,
+     "end": 19.32,
+     "prob": 0.969
+    },
+    {
+     "word": " does",
+     "start": 19.32,
+     "end": 19.62,
+     "prob": 0.994
+    },
+    {
+     "word": " this",
+     "start": 19.62,
+     "end": 19.9,
+     "prob": 0.998
+    },
+    {
+     "word": " so",
+     "start": 19.9,
+     "end": 20.14,
+     "prob": 0.86
+    }
+   ]
+  },
+  {
+   "start": 20.14,
+   "end": 25.18,
+   "text": " Don't feel bad about it. I do it and I'm pointing it out. So here we go",
+   "words": [
+    {
+     "word": " Don't",
+     "start": 20.14,
+     "end": 21.04,
+     "prob": 0.886
+    },
+    {
+     "word": " feel",
+     "start": 21.04,
+     "end": 21.22,
+     "prob": 0.999
+    },
+    {
+     "word": " bad",
+     "start": 21.22,
+     "end": 21.5,
+     "prob": 0.997
+    },
+    {
+     "word": " about",
+     "start": 21.5,
+     "end": 21.74,
+     "prob": 0.999
+    },
+    {
+     "word": " it.",
+     "start": 21.74,
+     "end": 21.9,
+     "prob": 0.998
+    },
+    {
+     "word": " I",
+     "start": 22.1,
+     "end": 22.12,
+     "prob": 0.999
+    },
+    {
+     "word": " do",
+     "start": 22.12,
+     "end": 22.36,
+     "prob": 0.997
+    },
+    {
+     "word": " it",
+     "start": 22.36,
+     "end": 22.5,
+     "prob": 0.956
+    },
+    {
+     "word": " and",
+     "start": 22.5,
+     "end": 22.62,
+     "prob": 0.532
+    },
+    {
+     "word": " I'm",
+     "start": 22.62,
+     "end": 22.92,
+     "prob": 0.99
+    },
+    {
+     "word": " pointing",
+     "start": 22.92,
+     "end": 23.3,
+     "prob": 0.993
+    },
+    {
+     "word": " it",
+     "start": 23.3,
+     "end": 23.52,
+     "prob": 0.997
+    },
+    {
+     "word": " out.",
+     "start": 23.52,
+     "end": 23.78,
+     "prob": 0.999
+    },
+    {
+     "word": " So",
+     "start": 23.96,
+     "end": 24.48,
+     "prob": 0.991
+    },
+    {
+     "word": " here",
+     "start": 24.48,
+     "end": 24.8,
+     "prob": 0.983
+    },
+    {
+     "word": " we",
+     "start": 24.8,
+     "end": 24.88,
+     "prob": 0.966
+    },
+    {
+     "word": " go",
+     "start": 24.88,
+     "end": 25.18,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "start": 25.18,
+   "end": 31.94,
+   "text": " This is the era. It is a conflation of ratios of reconfiguration under constraint with static states",
+   "words": [
+    {
+     "word": " This",
+     "start": 25.18,
+     "end": 26.14,
+     "prob": 0.168
+    },
+    {
+     "word": " is",
+     "start": 26.14,
+     "end": 26.32,
+     "prob": 0.976
+    },
+    {
+     "word": " the",
+     "start": 26.32,
+     "end": 26.5,
+     "prob": 0.96
+    },
+    {
+     "word": " era.",
+     "start": 26.5,
+     "end": 26.78,
+     "prob": 0.462
+    },
+    {
+     "word": " It",
+     "start": 27.26,
+     "end": 27.46,
+     "prob": 0.974
+    },
+    {
+     "word": " is",
+     "start": 27.46,
+     "end": 27.54,
+     "prob": 0.952
+    },
+    {
+     "word": " a",
+     "start": 27.54,
+     "end": 27.66,
+     "prob": 0.99
+    },
+    {
+     "word": " conflation",
+     "start": 27.66,
+     "end": 28.12,
+     "prob": 0.931
+    },
+    {
+     "word": " of",
+     "start": 28.12,
+     "end": 28.44,
+     "prob": 0.98
+    },
+    {
+     "word": " ratios",
+     "start": 28.44,
+     "end": 28.88,
+     "prob": 0.972
+    },
+    {
+     "word": " of",
+     "start": 28.88,
+     "end": 29.14,
+     "prob": 0.978
+    },
+    {
+     "word": " reconfiguration",
+     "start": 29.14,
+     "end": 30.04,
+     "prob": 0.748
+    },
+    {
+     "word": " under",
+     "start": 30.04,
+     "end": 30.3,
+     "prob": 0.945
+    },
+    {
+     "word": " constraint",
+     "start": 30.3,
+     "end": 30.72,
+     "prob": 0.94
+    },
+    {
+     "word": " with",
+     "start": 30.72,
+     "end": 31.28,
+     "prob": 0.764
+    },
+    {
+     "word": " static",
+     "start": 31.28,
+     "end": 31.58,
+     "prob": 0.985
+    },
+    {
+     "word": " states",
+     "start": 31.58,
+     "end": 31.94,
+     "prob": 0.893
+    }
+   ]
+  },
+  {
+   "start": 31.94,
+   "end": 38.54,
+   "text": " And I've put a speedometer and odometer here so we can see how they actually actually function differently and why they're so different",
+   "words": [
+    {
+     "word": " And",
+     "start": 31.94,
+     "end": 32.22,
+     "prob": 0.006
+    },
+    {
+     "word": " I've",
+     "start": 32.22,
+     "end": 32.34,
+     "prob": 0.942
+    },
+    {
+     "word": " put",
+     "start": 32.34,
+     "end": 32.44,
+     "prob": 0.998
+    },
+    {
+     "word": " a",
+     "start": 32.44,
+     "end": 32.56,
+     "prob": 0.992
+    },
+    {
+     "word": " speedometer",
+     "start": 32.56,
+     "end": 32.98,
+     "prob": 0.711
+    },
+    {
+     "word": " and",
+     "start": 32.98,
+     "end": 33.22,
+     "prob": 0.63
+    },
+    {
+     "word": " odometer",
+     "start": 33.22,
+     "end": 33.68,
+     "prob": 0.785
+    },
+    {
+     "word": " here",
+     "start": 33.68,
+     "end": 33.92,
+     "prob": 0.983
+    },
+    {
+     "word": " so",
+     "start": 33.92,
+     "end": 34.06,
+     "prob": 0.881
+    },
+    {
+     "word": " we",
+     "start": 34.06,
+     "end": 34.18,
+     "prob": 0.992
+    },
+    {
+     "word": " can",
+     "start": 34.18,
+     "end": 34.28,
+     "prob": 0.998
+    },
+    {
+     "word": " see",
+     "start": 34.28,
+     "end": 34.48,
+     "prob": 0.999
+    },
+    {
+     "word": " how",
+     "start": 34.48,
+     "end": 34.62,
+     "prob": 0.995
+    },
+    {
+     "word": " they",
+     "start": 34.62,
+     "end": 34.76,
+     "prob": 0.978
+    },
+    {
+     "word": " actually",
+     "start": 34.76,
+     "end": 35.06,
+     "prob": 0.966
+    },
+    {
+     "word": " actually",
+     "start": 35.06,
+     "end": 35.5,
+     "prob": 0.454
+    },
+    {
+     "word": " function",
+     "start": 35.5,
+     "end": 35.96,
+     "prob": 0.947
+    },
+    {
+     "word": " differently",
+     "start": 35.96,
+     "end": 36.66,
+     "prob": 0.98
+    },
+    {
+     "word": " and",
+     "start": 36.66,
+     "end": 37.32,
+     "prob": 0.57
+    },
+    {
+     "word": " why",
+     "start": 37.32,
+     "end": 37.74,
+     "prob": 0.881
+    },
+    {
+     "word": " they're",
+     "start": 37.74,
+     "end": 38.04,
+     "prob": 0.652
+    },
+    {
+     "word": " so",
+     "start": 38.04,
+     "end": 38.22,
+     "prob": 0.998
+    },
+    {
+     "word": " different",
+     "start": 38.22,
+     "end": 38.54,
+     "prob": 0.995
+    }
+   ]
+  },
+  {
+   "start": 38.54,
+   "end": 43.18,
+   "text": " So the numbers over here don't mean the same as the numbers over here. They're different channels",
+   "words": [
+    {
+     "word": " So",
+     "start": 38.54,
+     "end": 38.76,
+     "prob": 0.215
+    },
+    {
+     "word": " the",
+     "start": 38.76,
+     "end": 38.88,
+     "prob": 0.993
+    },
+    {
+     "word": " numbers",
+     "start": 38.88,
+     "end": 39.16,
+     "prob": 0.989
+    },
+    {
+     "word": " over",
+     "start": 39.16,
+     "end": 39.5,
+     "prob": 0.998
+    },
+    {
+     "word": " here",
+     "start": 39.5,
+     "end": 39.68,
+     "prob": 0.999
+    },
+    {
+     "word": " don't",
+     "start": 39.68,
+     "end": 40.08,
+     "prob": 0.88
+    },
+    {
+     "word": " mean",
+     "start": 40.08,
+     "end": 40.24,
+     "prob": 0.999
+    },
+    {
+     "word": " the",
+     "start": 40.24,
+     "end": 40.36,
+     "prob": 0.998
+    },
+    {
+     "word": " same",
+     "start": 40.36,
+     "end": 40.6,
+     "prob": 1.0
+    },
+    {
+     "word": " as",
+     "start": 40.6,
+     "end": 40.78,
+     "prob": 0.968
+    },
+    {
+     "word": " the",
+     "start": 40.78,
+     "end": 40.88,
+     "prob": 0.999
+    },
+    {
+     "word": " numbers",
+     "start": 40.88,
+     "end": 41.08,
+     "prob": 0.997
+    },
+    {
+     "word": " over",
+     "start": 41.08,
+     "end": 41.4,
+     "prob": 0.995
+    },
+    {
+     "word": " here.",
+     "start": 41.4,
+     "end": 41.64,
+     "prob": 0.998
+    },
+    {
+     "word": " They're",
+     "start": 41.74,
+     "end": 42.18,
+     "prob": 0.943
+    },
+    {
+     "word": " different",
+     "start": 42.18,
+     "end": 42.6,
+     "prob": 0.998
+    },
+    {
+     "word": " channels",
+     "start": 42.6,
+     "end": 43.18,
+     "prob": 0.995
+    }
+   ]
+  },
+  {
+   "start": 43.18,
+   "end": 52.56,
+   "text": " And now personally I treat this as a first order channel most people do a math that only has this and they derive this from that",
+   "words": [
+    {
+     "word": " And",
+     "start": 43.18,
+     "end": 43.84,
+     "prob": 0.13
+    },
+    {
+     "word": " now",
+     "start": 43.84,
+     "end": 43.96,
+     "prob": 0.869
+    },
+    {
+     "word": " personally",
+     "start": 43.96,
+     "end": 44.3,
+     "prob": 0.97
+    },
+    {
+     "word": " I",
+     "start": 44.3,
+     "end": 44.54,
+     "prob": 0.574
+    },
+    {
+     "word": " treat",
+     "start": 44.54,
+     "end": 44.78,
+     "prob": 0.998
+    },
+    {
+     "word": " this",
+     "start": 44.78,
+     "end": 45.04,
+     "prob": 0.998
+    },
+    {
+     "word": " as",
+     "start": 45.04,
+     "end": 45.3,
+     "prob": 0.998
+    },
+    {
+     "word": " a",
+     "start": 45.3,
+     "end": 45.42,
+     "prob": 0.994
+    },
+    {
+     "word": " first",
+     "start": 45.42,
+     "end": 45.64,
+     "prob": 0.991
+    },
+    {
+     "word": " order",
+     "start": 45.64,
+     "end": 46.16,
+     "prob": 0.717
+    },
+    {
+     "word": " channel",
+     "start": 46.16,
+     "end": 46.92,
+     "prob": 0.945
+    },
+    {
+     "word": " most",
+     "start": 46.92,
+     "end": 47.66,
+     "prob": 0.367
+    },
+    {
+     "word": " people",
+     "start": 47.66,
+     "end": 48.08,
+     "prob": 0.997
+    },
+    {
+     "word": " do",
+     "start": 48.08,
+     "end": 48.5,
+     "prob": 0.932
+    },
+    {
+     "word": " a",
+     "start": 48.5,
+     "end": 48.62,
+     "prob": 0.99
+    },
+    {
+     "word": " math",
+     "start": 48.62,
+     "end": 48.82,
+     "prob": 0.974
+    },
+    {
+     "word": " that",
+     "start": 48.82,
+     "end": 49.08,
+     "prob": 0.971
+    },
+    {
+     "word": " only",
+     "start": 49.08,
+     "end": 49.42,
+     "prob": 0.997
+    },
+    {
+     "word": " has",
+     "start": 49.42,
+     "end": 49.7,
+     "prob": 0.999
+    },
+    {
+     "word": " this",
+     "start": 49.7,
+     "end": 49.94,
+     "prob": 0.997
+    },
+    {
+     "word": " and",
+     "start": 49.94,
+     "end": 50.34,
+     "prob": 0.937
+    },
+    {
+     "word": " they",
+     "start": 50.34,
+     "end": 50.5,
+     "prob": 0.991
+    },
+    {
+     "word": " derive",
+     "start": 50.5,
+     "end": 51.04,
+     "prob": 0.941
+    },
+    {
+     "word": " this",
+     "start": 51.04,
+     "end": 51.56,
+     "prob": 0.989
+    },
+    {
+     "word": " from",
+     "start": 51.56,
+     "end": 52.1,
+     "prob": 0.991
+    },
+    {
+     "word": " that",
+     "start": 52.1,
+     "end": 52.56,
+     "prob": 0.954
+    }
+   ]
+  },
+  {
+   "start": 52.56,
+   "end": 57.92,
+   "text": " And independent variables, but these are two different times fundamentally",
+   "words": [
+    {
+     "word": " And",
+     "start": 52.56,
+     "end": 53.4,
+     "prob": 0.107
+    },
+    {
+     "word": " independent",
+     "start": 53.4,
+     "end": 53.9,
+     "prob": 0.958
+    },
+    {
+     "word": " variables,",
+     "start": 53.9,
+     "end": 54.34,
+     "prob": 0.997
+    },
+    {
+     "word": " but",
+     "start": 54.64,
+     "end": 55.0,
+     "prob": 0.992
+    },
+    {
+     "word": " these",
+     "start": 55.0,
+     "end": 55.2,
+     "prob": 0.996
+    },
+    {
+     "word": " are",
+     "start": 55.2,
+     "end": 55.36,
+     "prob": 0.998
+    },
+    {
+     "word": " two",
+     "start": 55.36,
+     "end": 55.8,
+     "prob": 0.973
+    },
+    {
+     "word": " different",
+     "start": 55.8,
+     "end": 56.6,
+     "prob": 0.997
+    },
+    {
+     "word": " times",
+     "start": 56.6,
+     "end": 57.3,
+     "prob": 0.689
+    },
+    {
+     "word": " fundamentally",
+     "start": 57.3,
+     "end": 57.92,
+     "prob": 0.756
+    }
+   ]
+  }
+ ]
+}

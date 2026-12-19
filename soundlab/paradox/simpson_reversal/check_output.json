@@ -1,0 +1,40 @@
+{
+ "rows_read": 4,
+ "rates": {
+  "A_mild": "4/5",
+  "A_severe": "1/5",
+  "B_mild": "9/10",
+  "B_severe": "3/10"
+ },
+ "pooled": {
+  "A": "41/55",
+  "B": "39/110"
+ },
+ "pooled_decimal": {
+  "A": 0.7454545454545455,
+  "B": 0.35454545454545455
+ },
+ "shares": {
+  "A_mild": "10/11",
+  "A_severe": "1/11",
+  "B_mild": "1/11",
+  "B_severe": "10/11"
+ },
+ "standardized": {
+  "A": "1/2",
+  "B": "3/5"
+ },
+ "crossover_B_severe_share": "17/66",
+ "crossover_decimal": 0.25757575757575757,
+ "B1": true,
+ "B2": true,
+ "identity_exact": true,
+ "plants": {
+  "a_equalize_flips": true,
+  "b_labelswap_flips": true,
+  "c_loadsweep_flips": true,
+  "d_rename_invariant": true
+ },
+ "B3": true,
+ "B4_routes_agree": true
+}

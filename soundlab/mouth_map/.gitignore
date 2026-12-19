@@ -1,0 +1,8 @@
+.venv/
+.scratch/
+.whisper-base/
+.whisper-models/
+audio_16k.wav
+yunet.onnx
+aligned.npz
+f1.npz

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baxter's VR Hangout</title>
+<script>
+// A-Frame loader with CDN fallbacks — a load failure is a connection cut,
+// never to be confused with the VR permission cut. Source is named in diag.
+window.__aframeSource = "loading";
+(function(){
+  var cdns = [
+    ["aframe.io", "https://aframe.io/releases/1.7.0/aframe.min.js"],
+    ["jsdelivr", "https://cdn.jsdelivr.net/npm/aframe@1.7.0/dist/aframe-master.min.js"],
+    ["unpkg", "https://unpkg.com/aframe@1.7.0/dist/aframe-master.min.js"]
+  ];
+  var i = 0;
+  function tryNext(){
+    if (i >= cdns.length) { window.__aframeSource = "FAILED all CDNs"; return; }
+    var name = cdns[i][0], url = cdns[i][1]; i++;
+    var s = document.createElement("script");
+    s.src = url;
+    s.onload = function(){ window.__aframeSource = name; };
+    s.onerror = tryNext;
+    document.head.appendChild(s);
+  }
+  tryNext();
+})();
+</script>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#101218;color:#eee}
+  #diag{position:fixed;left:10px;top:10px;z-index:10;background:rgba(10,12,18,.85);
+    padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.5;max-width:92vw}
+  #diag b{color:#f0dc9f}
+  #diag a{color:#f0dc9f}
+  .rowbtn{margin-top:6px}
+  button{background:#1c2030;color:#f0dc9f;border:1px solid #f0dc9f;border-radius:8px;
+    padding:8px 14px;font-size:14px;cursor:pointer;margin-right:6px}
+</style>
+</head>
+<body>
+<div id="diag">
+  <b>Baxter's VR Hangout</b> — standard build v2<br>
+  <span id="dline">checking…</span>
+  <div class="rowbtn">
+    <button id="b-next">Next board</button>
+    <button id="b-cube">Tap the cube</button>
+    <button id="b-lights">Lights: evening</button>
+  </div>
+  <span id="status">Board: Welcome · taps: 0 · lights: day</span>
+</div>
+
+<a-scene id="scene" vr-mode-ui="enabled: true"
+         renderer="antialias: true; colorManagement: true"
+         webxr="optionalFeatures: local-floor"
+         background="color: #14161f">
+  <a-assets></a-assets>
+
+  <!-- room -->
+  <a-plane rotation="-90 0 0" width="14" height="14" color="#2a2e3d"></a-plane>
+  <a-circle rotation="-90 0 0" position="0 0.01 0" radius="2.2" color="#3d3455"></a-circle>
+  <a-box position="0 2.2 -4.2" width="9" height="4.4" depth="0.2" color="#232637"></a-box>
+  <a-box position="-4.6 2.2 0" rotation="0 90 0" width="9" height="4.4" depth="0.2" color="#1f2233"></a-box>
+  <a-box position="4.6 2.2 0" rotation="0 -90 0" width="9" height="4.4" depth="0.2" color="#1f2233"></a-box>
+  <a-sky color="#14161f"></a-sky>
+  <a-light id="amb" type="ambient" color="#cfd6ff" intensity="0.85"></a-light>
+  <a-light id="lamp" type="point" position="2.6 2.4 -2.4" color="#ffd9a0" intensity="0.7"></a-light>
+  <a-sphere position="2.6 2.4 -2.4" radius="0.14" color="#ffd9a0"></a-sphere>
+  <a-cylinder position="2.6 1.1 -2.4" radius="0.04" height="2.4" color="#555"></a-cylinder>
+
+  <!-- center board -->
+  <a-box position="0 2.1 -4.05" width="4.6" height="2.6" depth="0.08" color="#10131d"></a-box>
+  <a-text id="board" value="" position="0 2.1 -3.98" align="center" width="4.2"
+          color="#f0dc9f" wrap-count="34"></a-text>
+
+  <!-- side boards -->
+  <a-box position="-4.45 2.1 -1.4" rotation="0 90 0" width="3.4" height="2.2" depth="0.08" color="#10131d"></a-box>
+  <a-text position="-4.38 2.1 -1.4" rotation="0 90 0" align="center" width="3.1" color="#d8e2ff" wrap-count="30"
+          value="TODAY — Sat 19 Dec 2026\n\n09:39 Lesson 10 confirmation\n11:00 DDCM video+sound lab\nCouncil packet posted\nTracker live"></a-text>
+  <a-box position="4.45 2.1 -1.4" rotation="0 -90 0" width="3.4" height="2.2" depth="0.08" color="#10131d"></a-box>
+  <a-text position="4.38 2.1 -1.4" rotation="0 -90 0" align="center" width="3.1" color="#d8e2ff" wrap-count="30"
+          value="PODCASTS\n\nBaxters Yaps · Metra\nThe Ledger · Paradox\nCarriers · Special AI\nHELIX · James So Far"></a-text>
+
+  <!-- interactives -->
+  <a-box id="pad-next" class="clickable" position="-1.3 0.95 -3.2" width="1.15" height="0.5" depth="0.12" color="#c9a227"></a-box>
+  <a-text value="NEXT BOARD" position="-1.3 0.95 -3.12" align="center" width="2.2" color="#14161f"></a-text>
+  <a-box id="pad-lights" class="clickable" position="1.3 0.95 -3.2" width="1.15" height="0.5" depth="0.12" color="#c9a227"></a-box>
+  <a-text id="lights-label" value="LIGHTS" position="1.3 0.95 -3.12" align="center" width="2.2" color="#14161f"></a-text>
+  <a-box id="cube" class="clickable" position="0 1.25 -2.6" width="0.55" height="0.55" depth="0.55" color="#7fd4ff"
+         animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"></a-box>
+  <a-text id="cube-label" value="tap me" position="0 0.75 -2.6" align="center" width="2" color="#d8e2ff"></a-text>
+
+  <!-- rig: gaze cursor + controller lasers + mouse -->
+  <a-entity id="rig" position="0 0 1.6">
+    <a-camera>
+      <a-cursor fuse="true" fuse-timeout="900" raycaster="objects: .clickable"
+                material="color: #f0dc9f; shader: flat"></a-cursor>
+    </a-camera>
+    <a-entity laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
+    <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
+  </a-entity>
+</a-scene>
+
+<script>
+(function(){
+  var boards = [
+    "WELCOME\n\nBaxter's VR Hangout\nstandard build v1\n\nGaze or point at a gold pad\nto interact. Tap the cube:\nthe books close per latch.",
+    "TODAY\n\nSat 19 Dec 2026\n\nLesson 10 confirmation 09:39\nDDCM video+sound lab 11:00\nCouncil packet in the hub\nLab/TCS tracker live",
+    "PODCASTS\n\nBaxters Yaps\nMetra · The Ledger\nParadox Treasures\nCarriers · Special AI Report\nHELIX · James So Far",
+    "LAB NOTES\n\nStandard first, fancy after.\nOnce ENTER VR works here,\nthe playground stations\nmove in one verified\npiece at a time."
+  ];
+  var names = ["Welcome","Today","Podcasts","Lab notes"];
+  var idx = 0, taps = 0, evening = false;
+  var boardEl = document.getElementById('board');
+  var statusEl = document.getElementById('status');
+  var cubeEl = document.getElementById('cube');
+  var cubeLabel = document.getElementById('cube-label');
+  var colors = ["#7fd4ff","#ffb3e2","#b3ffb8","#ffe29a","#c9b3ff","#ff9a9a"];
+  function render(){
+    boardEl.setAttribute('value', boards[idx]);
+    statusEl.textContent = "Board: " + names[idx] + " · taps: " + taps + " · lights: " + (evening ? "evening" : "day");
+    cubeLabel.setAttribute('value', taps === 0 ? "tap me" : ("taps: " + taps));
+    document.getElementById('b-lights').textContent = evening ? "Lights: day" : "Lights: evening";
+  }
+  function nextBoard(){ idx = (idx + 1) % boards.length; render(); }
+  function tapCube(){
+    taps++;
+    cubeEl.setAttribute('color', colors[taps % colors.length]);
+    var dur = Math.max(900, 6000 - taps * 450);
+    cubeEl.setAttribute('animation', "property: rotation; to: 0 360 0; loop: true; dur: " + dur + "; easing: linear");
+    render();
+  }
+  function toggleLights(){
+    evening = !evening;
+    document.getElementById('amb').setAttribute('intensity', evening ? 0.35 : 0.85);
+    document.getElementById('lamp').setAttribute('intensity', evening ? 1.4 : 0.7);
+    render();
+  }
+  document.getElementById('pad-next').addEventListener('click', nextBoard);
+  document.getElementById('pad-lights').addEventListener('click', toggleLights);
+  cubeEl.addEventListener('click', tapCube);
+  document.getElementById('b-next').addEventListener('click', nextBoard);
+  document.getElementById('b-cube').addEventListener('click', tapCube);
+  document.getElementById('b-lights').addEventListener('click', toggleLights);
+  render();
+
+  // diagnostics: name the cut that refuses — each cut priced separately
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+  var questBrowser = /OculusBrowser/i.test(navigator.userAgent || "");
+  var d = document.getElementById('dline');
+  var immersive = "checking…";
+  function renderDiag(){
+    var parts = [
+      "secure context: " + (window.isSecureContext ? "yes" : "no"),
+      "WebXR: " + (navigator.xr ? "present" : "absent"),
+      "immersive-vr: " + immersive,
+      "embedded view: " + (embedded ? "yes (blocks VR permission)" : "no"),
+      "A-Frame: " + window.__aframeSource,
+      "Quest Browser: " + (questBrowser ? "yes" : "no")
+    ];
+    var html = parts.join(" · ");
+    if (window.__aframeSource === "FAILED all CDNs") {
+      html += "<br>A-Frame could not load from any CDN — that is a connection cut, not the VR permission. Reload on good Wi-Fi.";
+    } else if (embedded) {
+      html += '<br><a href="' + window.location.href + '" target="_top">Open full page for VR</a> — or paste this link into Quest Browser directly.';
+    } else if (!navigator.xr) {
+      html += "<br>Preview only here — open in Quest Browser for VR.";
+    } else if (immersive === "NO") {
+      html += "<br>WebXR is present but immersive VR is refused on this page — run the <a href=\"probe.html\">VR Probe</a> and screenshot its code.";
+    } else {
+      html += "<br>Tap ENTER VR (bottom right) to enter.";
+    }
+    if (!questBrowser) {
+      html += '<br><a href="https://www.oculus.com/open_url/?url=' + encodeURIComponent(window.location.href) + '">Open on Meta Quest</a> (Web Launch — sends this page to your headset\'s Quest Browser; sign in with the headset\'s Meta account).';
+    }
+    html += '<br>Stuck? <a href="probe.html">Run the VR Probe</a> — one big code names the cut.';
+    d.innerHTML = html;
+  }
+  renderDiag();
+  if (navigator.xr && navigator.xr.isSessionSupported) {
+    navigator.xr.isSessionSupported("immersive-vr").then(function(ok){
+      immersive = ok ? "supported" : "NO"; renderDiag();
+    }).catch(function(){ immersive = "NO"; renderDiag(); });
+  } else { immersive = "n/a"; renderDiag(); }
+  var aframePoll = setInterval(function(){
+    if (window.__aframeSource !== "loading") { renderDiag(); clearInterval(aframePoll); }
+  }, 500);
+  var scene = document.getElementById('scene');
+  scene.addEventListener('loaded', function(){
+    d.innerHTML += "<br>scene: loaded";
+  });
+  setTimeout(function(){
+    if (!scene.hasLoaded) d.innerHTML += "<br>scene: NOT loaded yet — check connection and reload.";
+  }, 8000);
+})();
+</script>
+</body>
+</html>

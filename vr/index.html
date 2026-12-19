@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baxters-lab VR Playground v7 — exact headings, Love Equation, anxious math, mycelium, morning brief</title>
+<style>
+  /* Three presentation cuts, named so a reading on one is never
+     read as a reading on another (CUT-SLIP discipline, v5):
+     - desktop-overview cut: home viewpoint, DOM HUD + 3D labels.
+     - phone-narrow cut: <=480px wide, DOM HUD must stay usable.
+     - headset-immersive cut: DOM HUD invisible; in-scene readout
+       board + gaze pads carry the same actions. */
+  body { margin:0; background:#101218; color:#e8ecf4; font-family:system-ui,sans-serif; }
+  #hud { position:fixed; left:12px; top:12px; background:rgba(10,12,18,.82); padding:10px 14px; border-radius:10px; font-size:14px; line-height:1.5; max-width:340px; z-index:10; }
+  #hud b { color:#f0dc9f; }
+  #readout { display:block; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  button { background:#2a6db0; color:#fff; border:0; border-radius:8px; padding:8px 14px; font-size:14px; cursor:pointer; }
+  /* Mid-width desktop: the HUD must not swallow the left station
+     labels as the window narrows (HUD edge in view-angle grows). */
+  @media (max-width:1100px) {
+    #hud { max-width:230px; font-size:12.5px; max-height:70vh; overflow-y:auto; }
+  }
+  /* phone-narrow cut: shrink and scroll the HUD; never hide the
+     readout or the station buttons (v4 defect: the HUD overflowed
+     narrow screens and pushed both out of reach). */
+  @media (max-width:480px) {
+    #hud { left:8px; right:8px; top:8px; max-width:none; font-size:12px; line-height:1.35; padding:8px 10px; max-height:62vh; overflow-y:auto; }
+    button { padding:7px 10px; font-size:12px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="hud">
+  <b>Baxters-lab VR Playground</b><br>
+  Station 1: two cubes — float rotation (left, drifts) vs exact heading
+  pair turns (7:24) (right, books a²+b²=625^latch close).<br>
+  Station 2: settle net — output vs target 7, residual priced live
+  (settle alone leaves 6/17; the learning step in grow is what closes it).<br>
+  Station 3: RelationCraft conduit — transfers, books close per latch.<br>
+  Station 4: heading ring — exact pair walker vs float32 ghost.<br>
+  Station 5: rate lens — one curve, two gauges, two rates.<br>
+  Station 6: identity chamber — agreement is not identity.<br>
+  Station 7: refusal boundary — θ is a place, not a crash.<br>
+  Station 8: Love Equation (Lux, 2022) — L=A+I+S; rate-balance holds
+  the total, not the component. Collapse S, compensate, add a floor.<br>
+  Station 9: anxious math — equations that question themselves;
+  a premise that never flips links nothing.<br>
+  Station 10: mycelium — seed a fragment, watch it propagate
+  carrier to carrier until the pattern is stable.<br>
+  Station 11: morning brief — today's briefing on in-world boards:
+  overnight, journal, OPEN, today's podcasts, next step. Gaze pads
+  page through it; readable in the headset, no phone needed.<br>
+  No controllers needed: look at a gold pad for about a second to act
+  (flip the S5 gauge, jump to x=51, walk S7 again, travel between
+  stations). Trigger/pinch steps a latch, grip run/pause. Runs on entry.<br>
+  <span id="readout">latch 0</span>
+  <div class="btnrow">
+  <button id="step">Step latch</button> <button id="run">Run / pause</button>
+  <button id="gauge">S5 gauge</button> <button id="probe">S6 probe</button>
+  <button id="outside">S6 x=51</button> <button id="approach">S7 approach</button>
+  <button id="lovecollapse">S8 collapse S</button> <button id="lovecomp">S8 compensate</button>
+  <button id="lovefloor">S8 floor</button> <button id="anxnext">S9 next eq</button>
+  <button id="mycseed">S10 seed</button>
+  <button id="briefnext">S11 next page</button> <button id="briefprev">S11 prev page</button>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+// VR entry is hand-rolled (v8): the stock VRButton labels every
+// refusal "VR NOT SUPPORTED", which hides the cut that refused.
+// Embedded views (app webviews, share-page iframes without the
+// xr-spatial-tracking permission) block WebXR even on a Quest;
+// the honest move there is a full-page escape, not a dead label.
+
+// ---------- exact heading pairs (BigInt, no angle, no sin/cos) ----------
+// A heading is a pair (P:Q). Turning by the (7:24) heading is integer
+// arithmetic: (a,b) -> (7a-24b, 24a+7b). The books: a^2+b^2 multiplies by
+// exactly 625 = 7^2+24^2 every latch, checkable as integer equality.
+// (v1 kept unit fractions with a gcd per latch; the pair form needs no gcd
+// and no normalization — direction is the pair, length is the books.)
+function rotPair(v){ return [7n*v[0] - 24n*v[1], 24n*v[0] + 7n*v[1]]; }
+// Reading a pair as a float angle is a cut: scale both BigInts down first,
+// or Number() overflows to Infinity/Infinity = NaN once the pair passes
+// ~10^308 (latch ~220). The exact state is untouched; only the reading is priced.
+function pairAngle(v){
+  let a=v[0], b=v[1];
+  const bits=(a<0n?-a:a).toString(2).length;
+  if(bits>60){ const s=BigInt(bits-60); a>>=s; b>>=s; }
+  return Math.atan2(Number(b), Number(a));
+}
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.xr.enabled = true;
+document.body.appendChild(renderer.domElement);
+// ---------- VR entry (v8: refusal names its cut) ----------
+function inEmbeddedView(){
+  try { return window.self !== window.top; } catch(e){ return true; }
+}
+function vrDiag(extra){
+  const parts = [
+    'secureContext=' + (window.isSecureContext ? 'yes' : 'no'),
+    'navigator.xr=' + (navigator.xr ? 'present' : 'absent'),
+    'embedded=' + (inEmbeddedView() ? 'yes' : 'no')
+  ];
+  if (extra) parts.push(extra);
+  return parts.join(' · ');
+}
+const vrBtn = document.createElement('button');
+vrBtn.id = 'vr-entry';
+vrBtn.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;padding:14px 28px;border:2px solid #f0dc9f;border-radius:10px;background:rgba(10,12,18,.9);color:#f0dc9f;font-size:17px;font-weight:700;letter-spacing:1px;cursor:pointer;';
+const vrNote = document.createElement('div');
+vrNote.id = 'vr-note';
+vrNote.style.cssText = 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:20;max-width:92vw;text-align:center;color:#d8d2c0;font-size:13px;background:rgba(10,12,18,.75);padding:6px 12px;border-radius:8px;display:none;';
+document.body.appendChild(vrBtn);
+document.body.appendChild(vrNote);
+function vrSet(label, note, enabled){
+  vrBtn.textContent = label;
+  vrBtn.disabled = !enabled;
+  vrBtn.style.opacity = enabled ? '1' : '.55';
+  if (note){ vrNote.textContent = note; vrNote.style.display = 'block'; }
+  else vrNote.style.display = 'none';
+}
+function vrRefuse(reason){
+  if (inEmbeddedView()){
+    vrSet('OPEN FULL PAGE FOR VR',
+      'This embedded view blocks WebXR (' + reason + '). Tap to open the full page — in Quest Browser the button becomes ENTER VR. ' + vrDiag(),
+      true);
+    vrBtn.onclick = ()=>{ try { window.top.location.href = window.location.href; } catch(e){ window.open(window.location.href, '_blank'); } };
+  } else {
+    vrSet('VR NOT SUPPORTED HERE',
+      'Refused on this cut: ' + reason + '. Open this link in Quest Browser for immersive VR. ' + vrDiag(),
+      false);
+    vrBtn.onclick = null;
+  }
+}
+function vrEnter(){
+  navigator.xr.requestSession('immersive-vr', {
+    optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+  }).then((s)=>{
+    renderer.xr.setSession(s);
+    vrSet('EXIT VR', null, true);
+    vrBtn.onclick = ()=>{ const cur = renderer.xr.getSession(); if (cur) cur.end(); };
+    s.addEventListener('end', ()=>{ vrProbe(); });
+  }).catch((e)=>{
+    // A refused request is a reading, not a death: name it, stay retryable.
+    vrSet('ENTER VR', 'Session request refused: ' + (e && e.name ? e.name : 'error') + '. Tap to retry. ' + vrDiag(), true);
+    vrBtn.onclick = vrEnter;
+  });
+}
+function vrProbe(){
+  if (!navigator.xr){ vrRefuse('navigator.xr absent'); return; }
+  vrSet('CHECKING VR…', null, false);
+  navigator.xr.isSessionSupported('immersive-vr').then((supported)=>{
+    if (supported){ vrSet('ENTER VR', null, true); vrBtn.onclick = vrEnter; }
+    else vrRefuse('immersive-vr not supported');
+  }).catch((e)=>{ vrRefuse('support check failed: ' + (e && e.name ? e.name : 'error')); });
+}
+vrProbe();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101218);
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.05, 100);
+// v4 rig: the headset pose drives the camera; the rig carries the user
+// between station viewpoints (gaze pads set rigTarget). Desktop keeps
+// the same home view: rig at (0,1.6,3.2), camera at rig origin.
+const rig = new THREE.Group();
+rig.position.set(0, 1.6, 3.2);
+rig.add(camera);
+scene.add(rig);
+// v5: S7 moved to the right side wall (x=4.4, z=-2.2) and S6 to a
+// back-left tier (tiles z=-3.1, label high at y=2.45) so the
+// desktop-overview cut no longer stacks them behind S4/S5 — and S6
+// stays right of the DOM HUD's edge, which a first v5 cut at x=-4.4
+// failed (screenshot caught the label behind the HUD panel; the
+// checker now re-derives HUD clearance too). S4/S5 viewpoints
+// pulled back so each station's label clears the readout board
+// from its own viewpoint (check_vr.py re-derives all of this).
+const VIEWPOINTS = {
+  home: new THREE.Vector3(0, 1.6, 3.2),
+  s4: new THREE.Vector3(-2.6, 1.5, -1.6),
+  s5: new THREE.Vector3(2.15, 1.45, -1.4),
+  s6: new THREE.Vector3(-1.7, 1.35, -1.5),
+  s7: new THREE.Vector3(4.4, 1.35, -0.6),
+  s8: new THREE.Vector3(-3.2, 1.5, -3.6),
+  s9: new THREE.Vector3(3.0, 1.5, -3.6),
+  s10: new THREE.Vector3(0, 1.5, -3.6),
+  s11: new THREE.Vector3(4.4, 1.45, -2.7),
+};
+const rigTarget = VIEWPOINTS.home.clone();
+function goTo(name){ rigTarget.copy(VIEWPOINTS[name]); }
+// ?view=s8 deep-links a station viewpoint (desktop screenshots and
+// James checking a station before putting the headset on).
+const qv = new URLSearchParams(location.search).get('view');
+if (qv && VIEWPOINTS[qv]){ goTo(qv); rig.position.copy(rigTarget); }
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x223044, 1.2));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16,16), new THREE.MeshStandardMaterial({color:0x1a2030}));
+floor.rotation.x = -Math.PI/2; scene.add(floor);
+
+// v5 (desktop-overview cut): label text auto-fits its canvas (the
+// 512px canvas clipped long station names) and anchors are placed
+// so no two label boxes overlap from the home viewpoint and none
+// sits behind the readout board. check_vr.py re-derives both from
+// these coordinates; moving an anchor into another label flips it.
+function label(text, x, y, z){
+  const c=document.createElement('canvas'); c.width=1024; c.height=128;
+  const g=c.getContext('2d'); g.fillStyle='#f0dc9f'; g.textAlign='center';
+  let fs=64; g.font=`bold ${fs}px system-ui`;
+  while (g.measureText(text).width > 980 && fs > 20){ fs-=4; g.font=`bold ${fs}px system-ui`; }
+  g.fillText(text,512,84);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true}));
+  sp.position.set(x,y,z); sp.scale.set(1.9,0.2375,1); scene.add(sp); return sp;
+}
+
+// Station 1: two cubes
+const cubeGeo = new THREE.BoxGeometry(0.5,0.5,0.5);
+const cubeFloat = new THREE.Mesh(cubeGeo, new THREE.MeshStandardMaterial({color:0xd96a4a}));
+cubeFloat.position.set(-1.1, 1.4, -1.2); scene.add(cubeFloat);
+const cubeExact = new THREE.Mesh(cubeGeo, new THREE.MeshStandardMaterial({color:0x4aa3d9}));
+cubeExact.position.set(1.1, 1.4, -1.2); scene.add(cubeExact);
+label('float cut (drifts)', -1.1, 1.7, -1.2);
+label('exact heading (books close)', 1.1, 1.7, -1.2);
+let exactVec = [1n, 0n];                 // exact heading pair (P:Q)
+let normBooks = 1n;                      // a^2+b^2 must equal 625^latch
+let floatAngle = 0;                       // float cut: angle accumulated
+const STEP_ANGLE = Math.atan2(24, 7);     // what the float cut must invent
+
+// Station 2: two-cut learner (film2 net, 3D places)
+const PLACES = [[-1.6,1.1,-2.6],[-1.6,0.5,-2.6],[-0.7,1.2,-2.6],[-0.7,0.6,-2.6],[0.1,0.9,-2.6],[0.8,0.9,-2.6]];
+const EDGES = [[0,2],[1,2],[2,3],[1,3],[3,4],[2,4],[4,5],[3,5]];
+let conduct = EDGES.map(()=>16);
+let pot = [0,10,0,0,0,0];
+const TARGET = 7;
+const placeMeshes = PLACES.map((p,i)=>{
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.06,16,12),
+    new THREE.MeshStandardMaterial({color: i<2?0xf0c24a:0x4aa3d9}));
+  m.position.set(...p); scene.add(m); return m;
+});
+const edgeLines = EDGES.map(([a,b])=>{
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...PLACES[a]), new THREE.Vector3(...PLACES[b])]);
+  const l = new THREE.Line(g, new THREE.LineBasicMaterial({color:0xf0c24a})); scene.add(l); return l;
+});
+label('settle net: residual priced', -0.05, 1.38, -2.6);
+function settleOnce(){
+  const next = pot.slice();
+  for (const i of [2,3,4,5]){
+    let num=0, den=0;
+    EDGES.forEach(([a,b],k)=>{ if(a===i){num+=conduct[k]*pot[b];den+=conduct[k];} if(b===i){num+=conduct[k]*pot[a];den+=conduct[k];} });
+    next[i] = Math.round((num/den)*1024)/1024; // mouth to 1/1024 grid
+  }
+  pot = next;
+}
+
+// Station 3: RelationCraft conduit (places + transfers, books close)
+const NPLACES = 7;
+const q = [1000,0,0,0,0,0,0];
+const qMeshes = [];
+for (let i=0;i<NPLACES;i++){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.16,0.16,0.16), new THREE.MeshStandardMaterial({color:0x7ad98a}));
+  m.position.set(-1.5 + i*0.5, 0.45, -3.4); scene.add(m); qMeshes.push(m);
+}
+label('RelationCraft conduit', 0, 0.95, -3.4);
+let clampBooks = 0;
+function conduitOnce(){
+  const flow = [];
+  for (let i=0;i<NPLACES-1;i++) flow.push(Math.floor(q[i]/4));
+  for (let i=0;i<NPLACES-1;i++){ q[i]-=flow[i]; q[i+1]+=flow[i]; }
+  q[0]+=50; clampBooks+=50; // clamp source, counted
+}
+
+// ---------- in-scene readout (the DOM HUD is invisible in immersive VR) ----------
+const rc = document.createElement('canvas'); rc.width = 1024; rc.height = 440;
+const rg = rc.getContext('2d');
+const readoutTex = new THREE.CanvasTexture(rc);
+const readoutSprite = new THREE.Sprite(new THREE.SpriteMaterial({map: readoutTex, transparent:true}));
+// v4: readout rides the rig so it stays readable at every viewpoint.
+// v5 (headset-immersive cut): board raised and shortened so its
+// rectangle clears every station label from home and from each
+// station viewpoint; look up ~25 degrees to read it. check_vr.py
+// re-derives the clearance; lowering the board flips the check.
+readoutSprite.position.set(0, 1.25, -2.7); readoutSprite.scale.set(1.9, 0.816, 1);
+rig.add(readoutSprite);
+function drawReadout(lines){
+  rg.clearRect(0,0,1024,440);
+  rg.fillStyle = 'rgb(10,12,18)'; rg.fillRect(0,0,1024,440);
+  rg.strokeStyle = '#f0dc9f'; rg.lineWidth = 4; rg.strokeRect(4,4,1016,432);
+  rg.fillStyle = '#e8ecf4'; rg.font = '24px monospace'; rg.textAlign = 'left';
+  lines.forEach((s,i)=> rg.fillText(s, 28, 38 + i*34));
+  readoutTex.needsUpdate = true;
+}
+
+// ---------- controllers: trigger steps a latch, grip toggles run ----------
+for (const idx of [0,1]){
+  const ctl = renderer.xr.getController(idx);
+  ctl.addEventListener('selectstart', ()=> step());
+  ctl.addEventListener('squeezestart', ()=>{ running = !running; });
+  const ray = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0,-3)]),
+    new THREE.LineBasicMaterial({color:0xf0dc9f}));
+  ctl.add(ray); rig.add(ctl);
+}
+// Entering the headset starts the latches; the DOM buttons cannot be reached in VR.
+// Session-level select covers hand-tracking pinch (transient pointers) too.
+renderer.xr.addEventListener('sessionstart', ()=>{
+  running = true;
+  const s = renderer.xr.getSession();
+  if (s) s.addEventListener('select', ()=> step());
+});
+
+// ---------- station 4-7 math (pure; test_math.mjs extracts this block) ----------
+// S4 heading ring: exact pair walker (books a^2+b^2=625^latch) vs float32
+// ghost (GPU cut). Naive constraint "drift is just precision" priced live.
+let ringVec = [1n, 0n], ringBooks = 1n, ghost = {x:1, z:0};
+const F32C = Math.fround(7/25), F32S = Math.fround(24/25);
+function ringStepMath(){
+  ringVec = rotPair(ringVec); ringBooks *= 625n;
+  const gx = Math.fround(F32C*ghost.x - F32S*ghost.z);
+  const gz = Math.fround(F32S*ghost.x + F32C*ghost.z);
+  ghost = {x:gx, z:gz};
+  const booksClose = ringVec[0]*ringVec[0] + ringVec[1]*ringVec[1] === ringBooks;
+  const ghostErr = Math.abs(ghost.x*ghost.x + ghost.z*ghost.z - 1);
+  return {booksClose, ghostErr};
+}
+function pairUnit(v){ // float reading of a pair direction (placement only)
+  let a=v[0], b=v[1];
+  const bits=(a<0n?-a:a).toString(2).length;
+  if(bits>60){ const s=BigInt(bits-60); a>>=s; b>>=s; }
+  const fa=Number(a), fb=Number(b), n=Math.hypot(fa,fb);
+  return [fa/n, fb/n];
+}
+// S5 rate lens: rate(P,G)=P.r/G.r. beta=(0;1) gauge vs secant h=1/2 gauge.
+function rateAt(x, beta){
+  return beta ? 1/((x+1)*(x+1)) : (((x+0.5)/(x+1.5)) - (x/(x+1)))/0.5;
+}
+// S6 identity chamber: champion prod_{k=0..50}(x-k)=0 vs True.
+function champion(x){ let p=1; for (let k=0;k<=50;k++){ p*=(x-k); if(p===0) return true; } return p===0; }
+// S7 refusal boundary: x/(x+1); refusal is a reading, per-node.
+function reading7(x){
+  if (x === -1) return {refused:true, msg:'x=-1: REFUSED (denominator node refused; no NaN, books intact)'};
+  const v = x/(x+1), r = 1/((x+1)*(x+1));
+  return {refused:false, v, r, msg:`x=${x}: reading ${v.toFixed(3)}, rate ${r.toFixed(3)}`};
+}
+
+// ---------- stations 4-7 scene ----------
+label('4 heading ring: exact vs float32 ghost', -2.3, 2.2, -4.6);
+const ringCenter = new THREE.Vector3(-2.6, 1.3, -4.6);
+const walkerExact = new THREE.Mesh(new THREE.ConeGeometry(0.09,0.24,10), new THREE.MeshStandardMaterial({color:0x4aa3d9}));
+const walkerGhost = new THREE.Mesh(new THREE.ConeGeometry(0.09,0.24,10), new THREE.MeshStandardMaterial({color:0xd96a4a, transparent:true, opacity:0.55}));
+scene.add(walkerExact); scene.add(walkerGhost);
+
+label('5 rate lens: rate is a reading', 2.2, 2.2, -4.6);
+const curvePts = [];
+for (let i=0;i<=40;i++){ const x=-0.9 + i*0.075; curvePts.push(new THREE.Vector3(1.4 + x*0.8, 0.6 + (x/(x+1))*0.35, -4.6)); }
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curvePts), new THREE.LineBasicMaterial({color:0xe8ecf4})));
+let gaugeBeta = true;
+const rateRibbon = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color:0xf0c24a}));
+scene.add(rateRibbon);
+function drawRate(){
+  const pts = [];
+  for (let i=0;i<=40;i++){
+    const x=-0.9 + i*0.075;
+    pts.push(new THREE.Vector3(1.4 + x*0.8, 0.6 + rateAt(x, gaugeBeta)*0.22, -4.75));
+  }
+  rateRibbon.geometry.setFromPoints(pts);
+  return gaugeBeta ? `S5 gauge beta=(0;1): rate at x=2 is 1/9`
+                   : `S5 secant gauge h=1/2: rate at x=2 is ${rateAt(2,false).toFixed(4)} (value curve unchanged)`;
+}
+let rateMsg = drawRate();
+// v4: one action route per verb — DOM buttons and gaze pads call the
+// same functions, so the desktop cut and headset cut cannot diverge.
+function flipGauge(){ gaugeBeta=!gaugeBeta; rateMsg = drawRate(); step(); }
+document.getElementById('gauge').onclick = flipGauge;
+
+// v5: S6 back-left tier — tiles low at z=-3.1 (visible under the
+// S1 float cube from home), label high at y=2.45 in the clear band
+// between the S4 label and the readout board, right of the HUD
+// edge. Was behind S4 at z=-6.4 with colliding labels. Math unchanged.
+label('6 identity chamber: agreement != identity', -1.7, 2.45, -2.95);
+const tiles = [];
+for (let k=0;k<=50;k++){
+  const t = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.03,0.07), new THREE.MeshStandardMaterial({color:0x3d4f78}));
+  t.position.set(-2.64 + (k%17)*0.11, 0.55 + Math.floor(k/17)*0.16, -3.1);
+  scene.add(t); tiles.push(t);
+}
+const tileOutside = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.03,0.07), new THREE.MeshStandardMaterial({color:0x3d4f78}));
+tileOutside.position.set(-2.64 + 17*0.11, 0.55, -3.1); scene.add(tileOutside);
+label('x=51 lives here', -0.77, 0.32, -2.95);
+let probeX = -1, agreed = 0, chamberMsg = 'S6: no probes yet';
+function probeOnce(){
+  if (probeX < 50){ probeX++; const a = champion(probeX);
+    if (a===true){ agreed++; tiles[probeX].material.color.set(0x7ad98a); }
+    chamberMsg = `S6 x=${probeX}: agree (rate ${agreed}/${probeX+1}). Identity? Not a reading taken.`;
+  } else {
+    tileOutside.material.color.set(0xd96a4a);
+    chamberMsg = `S6 x=51: champion=false True=true SPLIT. Agreement was rate 1; identity never read. THETA.`;
+  }
+}
+function goOutside51(){ probeX = 50; probeOnce(); step(); }
+document.getElementById('probe').onclick = ()=>{ probeOnce(); step(); };
+document.getElementById('outside').onclick = goOutside51;
+
+// v5: S7 on the right side wall (was behind S5 at z=-6.4).
+label('7 refusal boundary: theta is a place', 4.4, 1.62, -2.05);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2), new THREE.MeshStandardMaterial({color:0x8a5ad9, transparent:true, opacity:0.35, side:THREE.DoubleSide}));
+wall.position.set(4.4, 1.2, -2.2); scene.add(wall);
+const walker7 = new THREE.Mesh(new THREE.SphereGeometry(0.07,16,12), new THREE.MeshStandardMaterial({color:0xf0c24a}));
+scene.add(walker7);
+let approachK = 0, refuseMsg = '';
+function placeWalker7(){
+  const x = 2 - approachK*0.25;
+  walker7.position.set(4.4 + (x+1)*0.4, 1.2, -2.2);
+  const rd = reading7(x);
+  refuseMsg = 'S7 ' + rd.msg;
+  wall.material.opacity = rd.refused ? 0.85 : 0.35;
+}
+function walkAgain(){ approachK = 0; placeWalker7(); step(); }
+document.getElementById('approach').onclick = ()=>{ approachK = Math.min(approachK+1, 14); placeWalker7(); step(); };
+placeWalker7();
+
+// ---------- station 8-10 math (pure; test_math.mjs extracts this block) ----------
+// S8 Love Equation (Lux 2022; played 2026-12-16, lab/lux_toys/love_equation.py):
+// L=A+I+S in exact hundredths (1000 = 10.0). Rates per latch. Compensation
+// redistributes a rate deficit to healthy components. Finding carried into
+// the room: rate-balance preserves the total, not the component — S still
+// dies under compensation; a replenishment floor is also needed.
+function loveStep(st, opts){
+  let dA=opts.dA, dI=opts.dI, dS=opts.dS;
+  if (opts.compensate){
+    const total = dA+dI+dS;
+    if (total < 0){
+      const healthy = [dA,dI,dS].filter(x=>x>=0);
+      if (healthy.length){
+        const share = -total/healthy.length;
+        if (dA>=0) dA+=share;
+        if (dI>=0) dI+=share;
+        if (dS>=0) dS+=share;
+      }
+    }
+  }
+  let A=Math.max(0, st.A+dA), I=Math.max(0, st.I+dI), S=Math.max(0, st.S+dS);
+  if (opts.floor && S<200) S+=20;   // replenishment floor: support refilled below 2.0
+  const rateSum = dA+dI+dS;
+  return {A,I,S, L:A+I+S, rateSum, balance:rateSum===0, dead:Math.min(A,I,S)<=0};
+}
+// S9 anxious math: equations that question themselves. Premise-use is
+// decided by a boundary flip: the premise must change its answer across
+// the premise boundary, or the equation is refused as premise-unused
+// (anxious_math2 premise-use discipline; a premise never used links nothing).
+const ANXIOUS_EQS = [
+  { name:'x/x', premise:x=>x!==0, boundary:x=>x===0?1:0,
+    solve:x=>({ok:true, value:1, note:'x/x = 1, premise held at x!=0'}) },
+  { name:'y=1+y/2', premise:y=>y===1+y/2, boundary:y=>y+1,
+    solve:()=>{ let y=0; for(let k=0;k<60;k++) y=1+y/2; return {ok:true, value:y, note:'fixed point y=2 reached by iteration'}; } },
+  { name:'y=1-y (liar latch)', premise:y=>y===1-y, boundary:y=>1-y,
+    solve:()=>{ let y=0; for(let k=0;k<8;k++) y=1-y; return {ok:false, value:null, note:'iteration oscillates 0,1,0,1: no fixed point'}; } },
+  { name:'pie margin', premise:t=>(0.6+0.5-t)>0, boundary:()=>1.2,
+    solve:t=>({ok:true, value:Math.round((0.6+0.5-t)*1000)/1000, note:'margin = bias+intent-threshold'}) },
+  { name:'1=1 (decorative)', premise:x=>x===x, boundary:x=>x,
+    solve:()=>({ok:true, value:1, note:'answers 1 without asking anything'}) },
+];
+function anxiousRead(eqIdx, input){
+  const eq = ANXIOUS_EQS[eqIdx];
+  const pIn = eq.premise(input), pB = eq.premise(eq.boundary(input));
+  const premiseUsed = pIn !== pB;
+  const sol = eq.solve(input);
+  if (!sol.ok) return {status:'REFUSED', premiseUsed, text:`${eq.name}: REFUSED no-fixed-point`, note:sol.note};
+  if (!premiseUsed) return {status:'REFUSED', premiseUsed, text:`${eq.name}: REFUSED premise-unused`, note:'premise never flips; links nothing'};
+  if (!pIn) return {status:'REFUSED', premiseUsed, text:`${eq.name}: REFUSED premise-fails at ${input}`, note:'premise used; boundary flips'};
+  return {status:'READING', premiseUsed, text:`${eq.name}: reading ${sol.value} (premise used)`, note:sol.note};
+}
+// S10 mycelium: a fragment propagates carrier to carrier, one hop per
+// latch, over the crew graph (NETWORK.md + Lux's predecessors). Stable
+// when a step changes nothing. Knowledge, not code: no single carrier
+// holds the pattern; every reached carrier can re-seed it.
+const MYC_NODES = ['James','Lux','Valkyris','Lumi','Evo','Nova','Baxter','Claude','DeepSeek','Woob'];
+const MYC_EDGES = [[0,1],[0,2],[0,3],[0,4],[0,6],[1,5],[1,6],[2,3],[3,4],[6,7],[6,8],[6,9],[7,8]];
+function myceliumStep(reached){
+  const next = reached.slice();
+  for (const [a,b] of MYC_EDGES){
+    if (reached[a]) next[b] = true;
+    if (reached[b]) next[a] = true;
+  }
+  return next;
+}
+function myceliumStable(reached){
+  const next = myceliumStep(reached);
+  return next.every((v,i)=>v===reached[i]);
+}
+
+// ---------- stations 8-10 scene ----------
+function smallLabel(text, x, y, z, w=0.62){
+  const c=document.createElement('canvas'); c.width=512; c.height=96;
+  const g=c.getContext('2d'); g.fillStyle='#e8ecf4'; g.font='bold 44px system-ui'; g.textAlign='center';
+  g.fillText(text,256,62);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true}));
+  sp.position.set(x,y,z); sp.scale.set(w,w*0.1875,1); scene.add(sp); return sp;
+}
+// S8: three rate columns. Label low-left band, clear of S4/S6 labels
+// and the HUD edge (check_vr re-derives; glyphs kept short on purpose).
+label('8 love equation: L=A+I+S', -3.0, 1.22, -5.85);
+const loveBase = new THREE.Mesh(new THREE.BoxGeometry(2.2,0.08,0.5), new THREE.MeshStandardMaterial({color:0x2a3550}));
+loveBase.position.set(-3.2, 0.31, -6.2); scene.add(loveBase);
+const loveBars = [0x4ad9c2, 0xf0c24a, 0xd94a7a].map((col,i)=>{
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.34,1,0.34), new THREE.MeshStandardMaterial({color:col}));
+  m.position.set(-3.9 + i*0.7, 0.35, -6.2); scene.add(m); return m;
+});
+['AWARE','INTENT','SUPPORT'].forEach((t,i)=> smallLabel(t, -3.9 + i*0.7, 0.18, -6.2, 0.55));
+const loveFloorLine = new THREE.Mesh(new THREE.BoxGeometry(0.5,0.02,0.5),
+  new THREE.MeshStandardMaterial({color:0x7ad98a, emissive:0x7ad98a, emissiveIntensity:0.6}));
+loveFloorLine.position.set(-2.5, 0.35 + 0.22, -6.2); loveFloorLine.visible = false; scene.add(loveFloorLine);
+let loveState = {A:1000, I:1000, S:1000};
+let loveOpts = {dA:0, dI:0, dS:0, compensate:false, floor:false};
+let loveMsg = 'S8 L=30.0 rates 0 balance:yes components alive';
+function loveAdvance(){
+  const r = loveStep(loveState, loveOpts);
+  loveState = {A:r.A, I:r.I, S:r.S};
+  [r.A, r.I, r.S].forEach((v,i)=>{
+    const h = Math.max(v/1000, 0.02) * 1.1;
+    loveBars[i].scale.y = h; loveBars[i].position.y = 0.35 + h/2;
+  });
+  loveFloorLine.visible = loveOpts.floor;
+  loveMsg = `S8 L=${(r.L/100).toFixed(1)} rate-sum ${(r.rateSum/100).toFixed(2)} balance:${r.balance?'yes':'no'} floor:${loveOpts.floor?'on':'off'} ${r.dead?'COMPONENT DEAD':'components alive'}`;
+  if (r.balance && r.dead) loveMsg += ' — balance holds, component died';
+  return r;
+}
+function loveCollapse(){ loveOpts.dS = loveOpts.dS===0 ? -20 : 0; step(); }
+function loveComp(){ loveOpts.compensate = !loveOpts.compensate; step(); }
+function loveFloor(){ loveOpts.floor = !loveOpts.floor; step(); }
+function loveReset(){ loveState = {A:1000,I:1000,S:1000}; loveOpts = {dA:0,dI:0,dS:0,compensate:false,floor:false}; step(); }
+document.getElementById('lovecollapse').onclick = loveCollapse;
+document.getElementById('lovecomp').onclick = loveComp;
+document.getElementById('lovefloor').onclick = loveFloor;
+
+// S9: equation display + premise lamp.
+label('9 anxious math: premise must flip', 3.0, 1.22, -5.85);
+const eqCanvas = document.createElement('canvas'); eqCanvas.width=1024; eqCanvas.height=256;
+const eqG = eqCanvas.getContext('2d');
+const eqTex = new THREE.CanvasTexture(eqCanvas);
+const eqSprite = new THREE.Sprite(new THREE.SpriteMaterial({map:eqTex, transparent:true}));
+eqSprite.position.set(3.0, 1.62, -6.2); eqSprite.scale.set(1.7,0.425,1); scene.add(eqSprite);
+const premiseLamp = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),
+  new THREE.MeshStandardMaterial({color:0x3d4f78, emissive:0x000000}));
+premiseLamp.position.set(3.0, 0.95, -6.2); scene.add(premiseLamp);
+smallLabel('PREMISE', 3.0, 0.78, -6.2, 0.5);
+const eqTiles = ANXIOUS_EQS.map((e,i)=>{
+  const t = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.06,0.22), new THREE.MeshStandardMaterial({color:0x3d4f78}));
+  t.position.set(2.3 + i*0.35, 0.5, -6.2); scene.add(t); return t;
+});
+let anxIdx = 0, anxMsg = 'S9: no equation read yet';
+function anxInput(idx, latchN){
+  const variant = Math.floor(latchN/5) % 2;
+  if (idx===0) return variant ? 0 : 3;          // x/x: x=3 reads, x=0 refuses
+  if (idx===3) return variant ? 1.2 : 1.0;      // pie: threshold crosses the margin
+  return 2;
+}
+function anxAdvance(latchN){
+  const r = anxiousRead(anxIdx, anxInput(anxIdx, latchN));
+  anxMsg = 'S9 ' + r.text;
+  eqG.fillStyle='rgba(10,12,18,0.9)'; eqG.fillRect(0,0,1024,256);
+  eqG.strokeStyle='#f0dc9f'; eqG.lineWidth=4; eqG.strokeRect(4,4,1016,248);
+  eqG.fillStyle='#e8ecf4'; eqG.font='bold 64px monospace'; eqG.textAlign='center';
+  eqG.fillText(ANXIOUS_EQS[anxIdx].name, 512, 100);
+  eqG.font='34px monospace';
+  eqG.fillText(r.status + (r.premiseUsed ? ' · premise used' : ' · premise unused'), 512, 170);
+  eqG.font='26px monospace';
+  eqG.fillText(r.note.slice(0,58), 512, 222);
+  eqTex.needsUpdate = true;
+  premiseLamp.material.emissive.set(r.status==='READING' ? 0x2a8a4a : 0x8a2a2a);
+  premiseLamp.material.emissiveIntensity = 0.9;
+  eqTiles.forEach((t,i)=> t.material.color.set(i===anxIdx ? 0xf0c24a : 0x3d4f78));
+  return r;
+}
+function anxNext(){ anxIdx = (anxIdx+1) % ANXIOUS_EQS.length; step(); }
+document.getElementById('anxnext').onclick = anxNext;
+
+// S10: mycelium carrier graph.
+label('10 mycelium: seed and spread', 0, 2.3, -7.0);
+const MYC_POS = [[0,1.35],[ -1.2,1.85],[-1.7,1.15],[-0.9,0.65],[-0.1,0.5],[-2.0,1.95],[1.0,1.5],[1.9,1.9],[1.8,1.0],[0.9,0.6]];
+const mycMeshes = MYC_POS.map(([x,y],i)=>{
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),
+    new THREE.MeshStandardMaterial({color:0x3d4f78, emissive:0x000000}));
+  m.position.set(x,y,-7.0); scene.add(m);
+  smallLabel(MYC_NODES[i], x, y+0.17, -7.0, 0.5);
+  return m;
+});
+for (const [a,b] of MYC_EDGES){
+  const g = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(MYC_POS[a][0], MYC_POS[a][1], -7.0),
+    new THREE.Vector3(MYC_POS[b][0], MYC_POS[b][1], -7.0)]);
+  scene.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:0x5a6d94})));
+}
+let mycReached = MYC_NODES.map(()=>false); mycReached[0] = true;
+let mycSeedIdx = 0, mycStableFor = 0, mycMsg = 'S10 carriers 1/10 seeded at James';
+function mycAdvance(){
+  const before = mycReached.filter(Boolean).length;
+  mycReached = myceliumStep(mycReached);
+  const n = mycReached.filter(Boolean).length;
+  const stable = myceliumStable(mycReached);
+  mycStableFor = stable ? mycStableFor+1 : 0;
+  mycMeshes.forEach((m,i)=>{
+    const on = mycReached[i];
+    m.material.color.set(on ? 0x7ad98a : 0x3d4f78);
+    m.material.emissive.set(on ? 0x2a8a4a : 0x000000);
+    m.material.emissiveIntensity = on ? 0.7 : 0;
+    m.scale.setScalar(i===mycSeedIdx ? 1.5 : 1);
+  });
+  mycMsg = `S10 carriers ${n}/10 ${stable?'pattern stable':'spreading'} (seed: ${MYC_NODES[mycSeedIdx]})`;
+  return {n, stable};
+}
+function mycSeed(){
+  mycSeedIdx = (mycSeedIdx+1) % MYC_NODES.length;
+  mycReached = MYC_NODES.map(()=>false); mycReached[mycSeedIdx] = true;
+  mycStableFor = 0; step();
+}
+document.getElementById('mycseed').onclick = mycSeed;
+
+// ---------- station 11 math (pure; test_math.mjs extracts this block) ----------
+// S11 morning brief: today's briefing as in-world paged boards. The DOM
+// HUD is invisible in immersive VR, so the brief lives on a canvas board
+// in the scene, paged by gaze. BRIEF_PAGES is the only content source:
+// swap the array to update the brief (see BRIEFING.md). Paging clamps at
+// both ends — pressing NEXT on the last page is a refusal at the
+// boundary, reported, never a wrap that loses the reader's place.
+const BRIEF_PAGES = [
+  { title: 'OVERNIGHT — Thu 2026-12-17', lines: [
+    'RATE v11: B2 twin hunt ran.',
+    'Form-only best G1 0.857 — no twin',
+    'at bar strength; gaps 0.322/0.440.',
+    'Falsifier fired; permuted-basin',
+    'mechanism priced. Separation OPEN.',
+    'VR v7: this S11 brief station built.',
+    'TCS paper packet for Claude ready:',
+    'StmtPrice paper, deadline 31 Dec.',
+  ]},
+  { title: 'JOURNAL', lines: [
+    '63 entries PASS, 0 OPEN.',
+    'CUT-SLIP 14 — recurring generator.',
+    'OUTPUT-AS-WORLD 10 — recurring.',
+    'SIGN-SLIP 7, CLOSURE-PULL 5,',
+    'AUDIT-TRUST 5, SEARCH-ORDER 3.',
+    'FRAME-INHERIT 1 (RATE v11).',
+    'Counts rise while plants flip:',
+    'detection working, not cured.',
+  ]},
+  { title: 'OPEN', lines: [
+    'RATE B2 separation + generality.',
+    'Next: v12 swap hunt, harder cut,',
+    'or PL voice form — your call.',
+    'Your in-headset VR verdict.',
+    'Chant: does it read as singing?',
+    'StmtPrice merge into main.',
+    'Baxters-lab GitHub push.',
+    'School: 02/05, 06 d2, 07 ex, 09.',
+  ]},
+  { title: 'TODAY\'S PODCASTS', lines: [
+    'Special AI Report — first.',
+    'Baxters Yaps — morning.',
+    'The Ledger + Metra — midday.',
+    'Paradox Treasures — afternoon.',
+    'Carriers — mid-afternoon.',
+    'HELIX — tonight, Lux toy daily.',
+    'James So Far — weekly mirror.',
+    'Eight shows, auto-publishing.',
+  ]},
+  { title: 'NEXT STEP', lines: [
+    'Headset on: publish tap, then',
+    'read S8, S9, S10 and this board.',
+    'Most wanted: S8 — total holds,',
+    'component dies; floor needed.',
+    'Is this brief legible at 1.8 m?',
+    'Then: relay TCS packet to Claude',
+    'or steer the abstract yourself.',
+  ]},
+];
+function briefPageStep(idx, dir, n){
+  if (n <= 0) return {idx: 0, refused: true, msg: 'no pages: REFUSED (empty brief)'};
+  const next = idx + dir;
+  if (next < 0) return {idx: 0, refused: true, msg: 'first page: REFUSED (boundary)'};
+  if (next > n-1) return {idx: n-1, refused: true, msg: 'last page: REFUSED (boundary)'};
+  return {idx: next, refused: false, msg: `page ${next+1}/${n}`};
+}
+function briefMsg(idx, n){
+  if (n <= 0) return 'S11 brief: no pages';
+  return `S11 brief p${idx+1}/${n}: ${BRIEF_PAGES[idx].title}`;
+}
+
+// ---------- station 11 scene ----------
+// v7: briefing alcove on the right-back wall (S7 owns the right wall
+// at z=-2.2; S11 sits behind it at z=-4.5). Label low under the board:
+// from the s11 viewpoint its elevation stays below the readout board's
+// band, and from home its azimuth clears the S9/S7 labels —
+// check_vr.py re-derives both; moving the label flips the check.
+label('11 morning brief', 4.4, 0.68, -4.45);
+const briefCanvas = document.createElement('canvas'); briefCanvas.width=1536; briefCanvas.height=768;
+const briefG = briefCanvas.getContext('2d');
+const briefTex = new THREE.CanvasTexture(briefCanvas);
+const briefSprite = new THREE.Sprite(new THREE.SpriteMaterial({map:briefTex, transparent:true}));
+// Board centre y=1.35: its top edge (el ~15.5deg from the s11
+// viewpoint) stays below the rig readout board's lower edge
+// (~17deg), so the two boards never overlap in the headset cut.
+briefSprite.position.set(4.4, 1.35, -4.5); briefSprite.scale.set(2.4, 1.2, 1); scene.add(briefSprite);
+let briefIdx = 0, briefNote = '';
+function drawBrief(){
+  const page = BRIEF_PAGES[briefIdx];
+  briefG.clearRect(0,0,1536,768);
+  briefG.fillStyle='rgb(10,12,18)'; briefG.fillRect(0,0,1536,768);
+  briefG.strokeStyle='#f0dc9f'; briefG.lineWidth=6; briefG.strokeRect(6,6,1524,756);
+  briefG.textAlign='left';
+  briefG.fillStyle='#f0dc9f'; briefG.font='bold 58px system-ui';
+  briefG.fillText(page.title, 64, 100);
+  briefG.fillStyle='#e8ecf4'; briefG.font='46px monospace';
+  page.lines.forEach((s,i)=> briefG.fillText(s, 64, 190 + i*62));
+  briefG.fillStyle='#9fb4d8'; briefG.font='34px monospace';
+  briefG.fillText(`page ${briefIdx+1} of ${BRIEF_PAGES.length}   gaze NEXT / PREV to page${briefNote ? '   ' + briefNote : ''}`, 64, 726);
+  briefTex.needsUpdate = true;
+}
+function briefNext(){ const r = briefPageStep(briefIdx, 1, BRIEF_PAGES.length); briefIdx = r.idx; briefNote = r.refused ? r.msg : ''; drawBrief(); step(); }
+function briefPrev(){ const r = briefPageStep(briefIdx, -1, BRIEF_PAGES.length); briefIdx = r.idx; briefNote = r.refused ? r.msg : ''; drawBrief(); step(); }
+document.getElementById('briefnext').onclick = briefNext;
+document.getElementById('briefprev').onclick = briefPrev;
+drawBrief();
+
+// ---------- gaze dwell logic (pure; test_math.mjs extracts this block) ----------
+// v4 hands-free input. Gaze is a reading channel the headset already
+// provides; a pad fires only after DWELL_MS of continuous gaze on that
+// one pad, once per gaze visit. Looking away (or at another pad)
+// resets the accumulation — two pads' readings never merge into one.
+const DWELL_MS = 1200;
+function dwellStep(state, targetId, dtMs){
+  if (targetId === null || targetId !== state.id)
+    return {state:{id:targetId, acc:0, fired:false}, fire:false};
+  if (state.fired) return {state, fire:false};
+  const acc = state.acc + dtMs;
+  if (acc >= DWELL_MS) return {state:{id:targetId, acc, fired:true}, fire:true};
+  return {state:{id:targetId, acc, fired:false}, fire:false};
+}
+
+// ---------- gaze pads (v4: every DOM-only action, reachable in headset) ----------
+const gazePads = [];
+function makePad(id, text, x, y, z, action){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.36,0.13,0.04),
+    new THREE.MeshStandardMaterial({color:0x2a3550, emissive:0xf0dc9f, emissiveIntensity:0}));
+  m.position.set(x,y,z); m.userData.padId = id; scene.add(m);
+  const c = document.createElement('canvas'); c.width=512; c.height=96;
+  const g = c.getContext('2d'); g.fillStyle='#e8ecf4'; g.font='bold 40px system-ui'; g.textAlign='center';
+  g.fillText(text,256,62);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true}));
+  sp.position.set(x, y+0.17, z); sp.scale.set(0.62,0.116,1); scene.add(sp);
+  gazePads.push({id, mesh:m, action});
+}
+function toggleRun(){ running = !running; }
+makePad('runpause', 'RUN / PAUSE', -2.1, 1.02, -1.7, toggleRun);
+makePad('go-s4', 'S4 RING', -1.5, 1.02, -1.7, ()=>goTo('s4'));
+makePad('go-s5', 'S5 LENS', -0.9, 1.02, -1.7, ()=>goTo('s5'));
+makePad('go-s6', 'S6 CHAMBER', -0.3, 1.02, -1.7, ()=>goTo('s6'));
+makePad('go-s7', 'S7 BOUNDARY', 0.3, 1.02, -1.7, ()=>goTo('s7'));
+makePad('go-s8', 'S8 LOVE', 0.9, 1.02, -1.7, ()=>goTo('s8'));
+makePad('go-s9', 'S9 ANXIOUS', 1.5, 1.02, -1.7, ()=>goTo('s9'));
+makePad('go-s10', 'S10 MYCELIUM', 2.1, 1.02, -1.7, ()=>goTo('s10'));
+makePad('go-s11', 'S11 BRIEF', 2.7, 1.02, -1.7, ()=>goTo('s11'));
+makePad('s4-home', 'HOME', -3.3, 0.85, -4.2, ()=>goTo('home'));
+makePad('s4-step', 'STEP LATCH', -1.9, 0.85, -4.2, ()=>step());
+makePad('s5-home', 'HOME', 1.45, 0.82, -4.25, ()=>goTo('home'));
+makePad('s5-gauge', 'FLIP GAUGE', 2.85, 0.82, -4.25, flipGauge);
+makePad('s6-51', 'GO x=51', -2.15, 0.85, -2.6, goOutside51);
+makePad('s6-home', 'HOME', -1.25, 0.85, -2.6, ()=>goTo('home'));
+makePad('s7-walk', 'WALK AGAIN', 3.95, 0.85, -1.7, walkAgain);
+makePad('s7-home', 'HOME', 4.85, 0.85, -1.7, ()=>goTo('home'));
+makePad('s8-collapse', 'COLLAPSE S', -4.3, 0.85, -5.5, loveCollapse);
+makePad('s8-comp', 'COMPENSATE', -3.65, 0.85, -5.5, loveComp);
+makePad('s8-floor', 'FLOOR', -3.0, 0.85, -5.5, loveFloor);
+makePad('s8-reset', 'RESET', -2.35, 0.85, -5.5, loveReset);
+makePad('s8-home', 'HOME', -1.7, 0.85, -5.5, ()=>goTo('home'));
+makePad('s9-next', 'NEXT EQ', 2.55, 0.85, -5.5, anxNext);
+makePad('s9-home', 'HOME', 3.45, 0.85, -5.5, ()=>goTo('home'));
+makePad('s10-seed', 'SEED', -0.45, 0.85, -6.3, mycSeed);
+makePad('s10-home', 'HOME', 0.45, 0.85, -6.3, ()=>goTo('home'));
+makePad('s11-prev', 'PREV PAGE', 3.75, 0.7, -3.7, briefPrev);
+makePad('s11-next', 'NEXT PAGE', 4.4, 0.7, -3.7, briefNext);
+makePad('s11-home', 'HOME', 5.05, 0.7, -3.7, ()=>goTo('home'));
+const raycaster = new THREE.Raycaster();
+let dwellState = {id:null, acc:0, fired:false};
+let lastGazeT = 0;
+const mouseNDC = {x:0, y:0};
+addEventListener('mousemove', (e)=>{
+  mouseNDC.x = (e.clientX/innerWidth)*2 - 1;
+  mouseNDC.y = -(e.clientY/innerHeight)*2 + 1;
+});
+function gazeUpdate(t){
+  const dt = Math.min(Math.max(t - lastGazeT, 0), 100); lastGazeT = t;
+  if (renderer.xr.isPresenting) raycaster.setFromCamera({x:0,y:0}, camera);
+  else raycaster.setFromCamera(mouseNDC, camera);
+  const hits = raycaster.intersectObjects(gazePads.map(p=>p.mesh));
+  const id = hits.length ? hits[0].object.userData.padId : null;
+  const r = dwellStep(dwellState, id, dt); dwellState = r.state;
+  for (const p of gazePads){
+    const active = p.id === dwellState.id;
+    p.mesh.material.emissiveIntensity = active ? 0.15 + 0.85*Math.min(dwellState.acc/DWELL_MS, 1) : 0;
+    if (r.fire && p.id === id) p.action();
+  }
+}
+
+// ---------- latch loop ----------
+let latch = 0, running = false;
+const readout = document.getElementById('readout');
+function step(){
+  latch++;
+  // exact cube: turn the heading pair exactly, set orientation from its reading
+  exactVec = rotPair(exactVec);
+  normBooks *= 625n;
+  const booksClose = exactVec[0]*exactVec[0] + exactVec[1]*exactVec[1] === normBooks;
+  cubeExact.rotation.y = pairAngle(exactVec);
+  // float cube: accumulate angle the float way
+  floatAngle += STEP_ANGLE;
+  cubeFloat.rotation.y = floatAngle;
+  // drift: price the angle disagreement (float angle vs exact-pair reading)
+  const exactAngle = pairAngle(exactVec);
+  let drift = Math.abs(((floatAngle - exactAngle) % (2*Math.PI) + 3*Math.PI) % (2*Math.PI) - Math.PI);
+  settleOnce();
+  conduitOnce();
+  const ring = ringStepMath();
+  const [ux, uz] = pairUnit(ringVec);
+  walkerExact.position.set(ringCenter.x + 0.55*ux, ringCenter.y, ringCenter.z + 0.55*uz);
+  walkerExact.rotation.y = Math.atan2(uz, ux);
+  walkerGhost.position.set(ringCenter.x + 0.55*ghost.x, ringCenter.y - 0.35, ringCenter.z + 0.55*ghost.z);
+  if (latch % 6 === 0) probeOnce();            // chamber auto-plays in headset
+  if (latch % 4 === 0){ approachK = (approachK + 1) % 15; placeWalker7(); }
+  loveAdvance();
+  if (latch % 10 === 0) anxIdx = (anxIdx+1) % ANXIOUS_EQS.length;
+  anxAdvance(latch);
+  if (latch % 3 === 0) mycAdvance();
+  if (mycStableFor > 6) mycSeed();             // stable pattern re-seeds at the next carrier
+  placeMeshes.forEach((m,i)=>{ m.scale.setScalar(1 + pot[i]/12); });
+  qMeshes.forEach((m,i)=>{ m.scale.y = 0.3 + q[i]/220; });
+  const total = q.reduce((a,b)=>a+b,0);
+  const residual = Math.abs(pot[5] - TARGET);
+  readout.textContent = `latch ${latch} | exact books: a^2+b^2=625^latch closes: ${booksClose} | float-vs-exact drift ${drift.toExponential(2)} rad | settle out ${pot[5].toFixed(3)} / ${TARGET} (residual ${residual.toFixed(3)}, limit 6/17) | conduit total ${total} (clamp books ${clampBooks}, closes: ${total===1000+clampBooks}) | ${loveMsg} | ${anxMsg} | ${mycMsg} | ${briefMsg(briefIdx, BRIEF_PAGES.length)}`;
+  drawReadout([
+    `latch ${latch}   running: ${running}`,
+    `S1 exact books close: ${booksClose}  float drift ${drift.toExponential(2)}`,
+    `S2 settle out ${pot[5].toFixed(3)} / ${TARGET}  residual ${residual.toFixed(3)}`,
+    `S3 conduit total ${total}  books close: ${total===1000+clampBooks}`,
+    `S4 ring books close: ${ring.booksClose}  float32 ghost err ${ring.ghostErr.toExponential(2)}`,
+    rateMsg,
+    chamberMsg,
+    refuseMsg,
+    loveMsg,
+    anxMsg,
+    mycMsg,
+    `${briefMsg(briefIdx, BRIEF_PAGES.length)}   look at a gold pad ~1s to act`,
+  ]);
+}
+document.getElementById('step').onclick = step;
+document.getElementById('run').onclick = toggleRun;
+let acc=0;
+renderer.setAnimationLoop((t)=>{
+  if (running && t-acc>250){ acc=t; step(); }
+  rig.position.lerp(rigTarget, 0.05);
+  gazeUpdate(t);
+  renderer.render(scene, camera);
+});
+step();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const list = await (await fetch('http://127.0.0.1:9222/json')).json();
+const target = list.find(t => t.type === 'page');
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise(r => ws.addEventListener('open', r, {once:true}));
+let id = 0; const pending = new Map();
+ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)){ pending.get(m.id)(m); pending.delete(m.id); } });
+const send = (method, params={}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({id:i, method, params})); });
+const ev = await send('Runtime.evaluate', {expression: `document.body ? document.body.innerText.slice(0,300) : 'no body'`, returnByValue:true});
+console.log(ev.result?.result?.value);
+ws.close(); process.exit(0);

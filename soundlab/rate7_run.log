@@ -1,0 +1,22 @@
+sentinel FFT-vs-Goertzel corr=1.0000 (need >=0.99)
+=== factored FLOW evolution (place by place, G1+G2) ===
+  place 0: place_flow=0.832 f0=110.0 place=(686.41, 83.74, 0.49, 0.29, 0.41)
+  place 1: place_flow=0.843 f0=110.0 place=(1078.46, 99.8, 0.83, 0.15, 0.24)
+  place 2: place_flow=0.843 f0=110.0 place=(2420.34, 129.3, 0.42, 0.1, 0.43)
+  place 3: place_flow=0.818 f0=110.0 place=(3188.87, 200.08, 0.41, 0.08, 0.3)
+  place 4: place_flow=0.835 f0=110.0 place=(499.29, 151.75, 0.39, 0.0, 0.0)
+FLOW: flow=0.834 G1wave=0.743 G2wave=0.935 f0=110.0 places=[(686, 84, 0.49, 0.29, 0.41), (1078, 100, 0.83, 0.15, 0.24), (2420, 129, 0.42, 0.1, 0.43), (3189, 200, 0.41, 0.08, 0.3), (499, 152, 0.39, 0.0, 0.0)]
+=== shape-fit baseline (G1 final spectrum only) ===
+shape seed 7: flow=0.097 G1=0.358 G2=0.297 f0=219.7
+shape seed 21: flow=0.177 G1=0.314 G2=0.043 f0=182.6
+shape seed 42: flow=0.418 G1=0.666 G2=0.414 f0=110.0
+SHAPE best: flow=0.418 G1wave=0.666 G2wave=0.414 f0=110.0 places=[(547, 220, 1.18, 0.15, 0.66), (2242, 221, 1.47, 0.22, 0.46), (987, 230, 1.5, 0.26, 0.44), (3473, 42, 0.81, 0.3, 0.34), (833, 247, 1.05, 0.06, 0.1)]
+plant (a) permuted G1wave=0.8515 (need <0.999)
+plant (b) linear permuted G1wave=1.000000 (need >=0.999999)
+plant (c) rate-blind flow=0.622 (need <=0.90)
+plant (d) mix-blind flow=0.861 (need <=0.95)
+B1 flow G1>=0.9 & G2>=0.9: FAIL (0.743, 0.935)
+B2 shape twin breaks: FAIL (G1 0.666, G2 gap 0.521, flow gap 0.416)
+B3 plants flip: PASS
+executed: {'propagate': 56156, 'refused_theta': 237, 'flow_reads': 17287}
+tracks written

@@ -1,0 +1,43 @@
+anchor re-read: flow=0.854 G1=0.843 G2=0.864 (log: 0.854/0.843/0.864)
+
+per-place min scores (evolved):
+  place 0: G1=0.855 G2=0.862 min=0.855
+  place 1: G1=0.857 G2=0.857 min=0.857
+  place 2: G1=0.859 G2=0.857 min=0.857
+  place 3: G1=0.851 G2=0.841 min=0.841
+  place 4: G1=0.844 G2=0.855 min=0.844
+
+oracle full-place swaps (target place k in, rest evolved):
+  swap place 0: flow=0.895 G1wave=0.878 G2wave=0.922 place0 min=0.924
+  swap place 1: flow=0.849 G1wave=0.851 G2wave=0.846 place1 min=0.842
+  swap place 2: flow=0.845 G1wave=0.813 G2wave=0.849 place2 min=0.846
+  swap place 3: flow=0.853 G1wave=0.834 G2wave=0.860 place3 min=0.837
+  swap place 4: flow=0.854 G1wave=0.833 G2wave=0.867 place4 min=0.833
+
+place-0 F sweep (others evolved; min score + final waves):
+  F=680: place0 min=0.782 (G1=0.782 G2=0.887) final G1=0.753 G2=0.869
+  F=690: place0 min=0.814 (G1=0.814 G2=0.928) final G1=0.790 G2=0.912
+  F=700: place0 min=0.840 (G1=0.840 G2=0.910) final G1=0.823 G2=0.905
+  F=710: place0 min=0.856 (G1=0.856 G2=0.857) final G1=0.844 G2=0.859
+  F=720: place0 min=0.801 (G1=0.853 G2=0.801) final G1=0.849 G2=0.803
+  F=730: place0 min=0.749 (G1=0.839 G2=0.749) final G1=0.841 G2=0.749
+  F=740: place0 min=0.705 (G1=0.813 G2=0.705) final G1=0.822 G2=0.701
+  F=750: place0 min=0.667 (G1=0.781 G2=0.667) final G1=0.785 G2=0.657
+  F=760: place0 min=0.633 (G1=0.749 G2=0.633) final G1=0.747 G2=0.620
+  best F by place0 min: (0.8559071272735996, 710)
+
+place-0 coordinate probe (one param at a time toward target):
+  F->target: place0 min=0.749 final G1=0.841 G2=0.749
+  B->target: place0 min=0.873 final G1=0.873 G2=0.863
+  g->target: place0 min=0.855 final G1=0.843 G2=0.864
+  beta->target: place0 min=0.855 final G1=0.843 G2=0.864
+  gamma->target: place0 min=0.838 final G1=0.824 G2=0.832
+
+coordinate-ascent probe on place-0 min score (deterministic, flow-only):
+  scale=0.04: place0 min=0.885 p0=(709.102, 79.06, 1.0, 0.214, 0.354)
+  scale=0.02: place0 min=0.891 p0=(709.102, 79.06, 1.0, 0.214, 0.368)
+  scale=0.01: place0 min=0.893 p0=(709.102, 79.854, 1.0, 0.214, 0.375)
+  scale=0.005: place0 min=0.893 p0=(709.102, 79.854, 1.0, 0.214, 0.375)
+  scale=0.002: place0 min=0.893 p0=(709.102, 79.854, 1.0, 0.214, 0.375)
+  after place0 ascent: final flow=0.868 G1=0.873 G2=0.880 (downstream still evolved-for-old-place0)
+executed: {'propagate': 318, 'refused_theta': 0, 'flow_reads': 22}

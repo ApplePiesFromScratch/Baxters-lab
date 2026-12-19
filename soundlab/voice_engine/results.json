@@ -1,0 +1,145 @@
+{
+ "B1-a": {
+  "pass": true,
+  "detail": "F1=730 (tgt 730, 0.0%) F2=1090 (tgt 1090, 0.0%) F3=2699.0"
+ },
+ "B1-i": {
+  "pass": true,
+  "detail": "F1=270 (tgt 270, 0.0%) F2=2290 (tgt 2290, 0.0%) F3=3619.0"
+ },
+ "B1-u": {
+  "pass": true,
+  "detail": "F1=300 (tgt 300, 0.0%) F2=870 (tgt 870, 0.0%) F3=2381.0"
+ },
+ "B1-plant-stretch": {
+  "pass": true,
+  "detail": "stretched F1=609 ratio=0.834 (expect ~0.83); resonator cheat ratio=1.000 by construction"
+ },
+ "B5a-uniform": {
+  "pass": true,
+  "detail": "F1=495 F2/F1=3.00 F3/F1=4.99 (c/4L=500)"
+ },
+ "B2a-bandwidth": {
+  "pass": true,
+  "detail": "F2 BW loaded-late=624Hz loadfree=97Hz ratio=6.44 (bar 1.25)"
+ },
+ "B2b-dispersion-drop": {
+  "pass": true,
+  "detail": "F2 centre early=1400 late=1303 drop=6.92% (bar >=0.5%)"
+ },
+ "B2c-f0-sag": {
+  "pass": true,
+  "detail": "F0 late/early loaded=0.941 (bar <=0.97) loadfree=1.000 (bar 0.99-1.01)"
+ },
+ "B2-plant-h0": {
+  "pass": true,
+  "detail": "max abs diff h=0 vs load-free = 0.0"
+ },
+ "B3-threshold": {
+  "pass": true,
+  "detail": "A*_vent=2 A*_novent=0.25 ratio=8.0 D_vent(1)=0.000"
+ },
+ "B3-plant-loadfree": {
+  "pass": true,
+  "detail": "load-free max D=0.000 over amps"
+ },
+ "B5b-sealed-lips": {
+  "pass": true,
+  "detail": "rms sealed/open=0.0000 (bar <0.01); mean h sealed=18.48 open=0.14 ratio=135.94 (bar >=3)"
+ },
+ "B4-level-vs-motion": {
+  "pass": true,
+  "detail": "r_level=0.212@10ms r_motion=0.020@180ms r_shuffled=0.023 (bars +0.10)"
+ },
+ "vowels": {
+  "a": {
+   "params": [
+    1.201,
+    0.757,
+    17.495,
+    5.56,
+    0.404,
+    8.469,
+    4.718,
+    3.457
+   ],
+   "F": [
+    730.0,
+    1090.0,
+    2699.0
+   ]
+  },
+  "i": {
+   "params": [
+    0.623,
+    13.335,
+    29.612,
+    6.998,
+    0.121,
+    3.145,
+    3.341,
+    5.601
+   ],
+   "F": [
+    270.0,
+    2290.0,
+    3619.0
+   ]
+  },
+  "u": {
+   "params": [
+    5.636,
+    5.489,
+    22.55,
+    6.052,
+    0.882,
+    7.574,
+    0.322,
+    8.184
+   ],
+   "F": [
+    300.0,
+    870.0,
+    2381.0
+   ]
+  }
+ },
+ "sweep": {
+  "amps": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "vent": [
+   4.968533159017059e-05,
+   4.351538516684067e-05,
+   0.00011183065216270035,
+   0.5929894594749512,
+   0.5877103061542515,
+   0.547017599033279,
+   0.5738269521655721
+  ],
+  "novent": [
+   0.5734057351036386,
+   0.5908284259796308,
+   0.6137465254381002,
+   0.5406223245854972,
+   0.5639081276794073,
+   0.5975289778994507,
+   0.5832856783423583
+  ],
+  "loadfree": [
+   2.2497429493463145e-07,
+   2.2497429493463145e-07,
+   2.2497429493463145e-07,
+   2.2497429493463145e-07,
+   2.2497429493463145e-07,
+   2.2497429493463145e-07,
+   2.2497429493463145e-07
+  ]
+ }
+}

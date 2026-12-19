@@ -1,0 +1,111 @@
+sentinel FFT-vs-Goertzel corr=1.0000 (need >=0.99)
+=== factored FLOW evolution (min(G1,G2) place score, 4 starts, ascent) ===
+  place 0 start seed=7: min=0.690 G1=0.690 G2=0.702 f0=110.0 place=(744.44, 163.26, 1.0, 0.0, 0.19)
+  place 0 start seed=21: min=0.559 G1=0.559 G2=0.620 f0=110.0 place=(717.12, 236.89, 1.0, 0.18, 0.17)
+  place 0 start seed=42: min=0.648 G1=0.648 G2=0.720 f0=110.0 place=(751.57, 171.13, 1.0, 0.03, 0.21)
+  place 0 start seed=99: min=0.648 G1=0.648 G2=0.682 f0=110.0 place=(803.82, 177.72, 1.0, 0.03, 0.09)
+  place 0 KEPT+ASCENT: min=0.838 G1=0.838 G2=0.838 f0=110.0 place=(744.44, 82.71, 1.0, 0.2, 0.22)
+  place 1 start seed=7: min=0.848 G1=0.848 G2=0.853 f0=110.0 place=(1097.82, 89.36, 1.0, 0.16, 0.17)
+  place 1 start seed=21: min=0.848 G1=0.848 G2=0.848 f0=110.0 place=(1096.15, 90.84, 1.0, 0.15, 0.18)
+  place 1 start seed=42: min=0.847 G1=0.847 G2=0.854 f0=110.0 place=(1097.36, 87.48, 1.0, 0.16, 0.17)
+  place 1 start seed=99: min=0.848 G1=0.848 G2=0.851 f0=110.0 place=(1095.92, 89.03, 1.0, 0.15, 0.17)
+  place 1 KEPT+ASCENT: min=0.848 G1=0.848 G2=0.849 f0=110.0 place=(1095.92, 89.03, 1.0, 0.15, 0.18)
+  place 2 start seed=7: min=0.833 G1=0.833 G2=0.833 f0=110.0 place=(2455.41, 120.22, 1.0, 0.19, 0.34)
+  place 2 start seed=21: min=0.833 G1=0.833 G2=0.838 f0=110.0 place=(2457.2, 121.29, 1.0, 0.22, 0.35)
+  place 2 start seed=42: min=0.833 G1=0.833 G2=0.834 f0=110.0 place=(2452.56, 119.78, 1.0, 0.09, 0.35)
+  place 2 start seed=99: min=0.833 G1=0.833 G2=0.834 f0=110.0 place=(2452.92, 120.53, 1.0, 0.17, 0.35)
+  place 2 KEPT+ASCENT: min=0.833 G1=0.833 G2=0.838 f0=110.0 place=(2457.2, 121.29, 1.0, 0.22, 0.35)
+  place 3 start seed=7: min=0.781 G1=0.781 G2=0.781 f0=110.0 place=(3131.41, 180.8, 1.0, 0.17, 0.31)
+  place 3 start seed=21: min=0.781 G1=0.781 G2=0.781 f0=110.0 place=(3134.11, 181.92, 1.0, 0.26, 0.29)
+  place 3 start seed=42: min=0.780 G1=0.780 G2=0.780 f0=110.0 place=(3137.72, 189.64, 1.0, 0.14, 0.34)
+  place 3 start seed=99: min=0.780 G1=0.782 G2=0.780 f0=110.0 place=(3141.56, 186.13, 1.0, 0.27, 0.24)
+  place 3 KEPT+ASCENT: min=0.781 G1=0.781 G2=0.781 f0=110.0 place=(3134.11, 181.92, 1.0, 0.26, 0.29)
+  place 4 start seed=7: min=0.827 G1=0.827 G2=0.828 f0=110.0 place=(484.57, 167.97, 1.0, 0.06, 0.26)
+  place 4 start seed=21: min=0.827 G1=0.828 G2=0.827 f0=110.0 place=(484.02, 166.13, 1.0, 0.19, 0.34)
+  place 4 start seed=42: min=0.827 G1=0.828 G2=0.827 f0=110.0 place=(484.79, 167.34, 1.0, 0.26, 0.12)
+  place 4 start seed=99: min=0.827 G1=0.827 G2=0.828 f0=110.0 place=(484.09, 166.91, 1.0, 0.17, 0.36)
+  place 4 KEPT+ASCENT: min=0.827 G1=0.828 G2=0.827 f0=110.0 place=(484.02, 166.13, 1.0, 0.19, 0.34)
+  refine r0 place 0: min=0.952 G1=0.952 G2=0.956 f0=110.0 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  refine r0 place 1: min=0.954 G1=0.954 G2=0.954 f0=110.0 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  refine r0 place 2: min=0.951 G1=0.953 G2=0.951 f0=110.0 place=(2432.91, 121.57, 1.0, 0.24, 0.41)
+  refine r0 place 3: min=0.942 G1=0.953 G2=0.942 f0=110.0 place=(3190.38, 196.32, 1.0, 0.31, 0.17)
+  refine r0 place 4: min=0.949 G1=0.949 G2=0.949 f0=110.0 place=(497.05, 147.44, 1.0, 0.18, 0.44)
+  refine r1 place 0: min=0.952 G1=0.952 G2=0.956 f0=110.0 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  reseed r1 place 0: no improvement (best reseed min=0.640 <= 0.952)
+  refine r1 place 1: min=0.954 G1=0.954 G2=0.954 f0=110.0 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  reseed r1 place 1: no improvement (best reseed min=0.953 <= 0.954)
+  refine r1 place 2: min=0.951 G1=0.953 G2=0.951 f0=110.0 place=(2435.14, 122.12, 1.0, 0.24, 0.41)
+  reseed r1 place 2: no improvement (best reseed min=0.951 <= 0.951)
+  refine r1 place 3: min=0.942 G1=0.954 G2=0.942 f0=110.0 place=(3200.82, 203.46, 1.0, 0.33, 0.13)
+  reseed r1 place 3: KEPT+ASCENT min=0.943 G1=0.958 G2=0.943 f0=110.0 place=(3211.77, 206.85, 1.0, 0.02, 0.08)
+  refine r1 place 4: min=0.950 G1=0.950 G2=0.950 f0=110.0 place=(496.85, 149.17, 1.0, 0.21, 0.45)
+  reseed r1 place 4: no improvement (best reseed min=0.949 <= 0.950)
+  refine r2 place 0: min=0.952 G1=0.952 G2=0.956 f0=110.0 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  reseed r2 place 0: no improvement (best reseed min=0.855 <= 0.952)
+  refine r2 place 1: min=0.954 G1=0.954 G2=0.954 f0=110.0 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  reseed r2 place 1: no improvement (best reseed min=0.951 <= 0.954)
+  refine r2 place 2: min=0.952 G1=0.952 G2=0.952 f0=110.0 place=(2429.51, 121.8, 1.0, 0.22, 0.41)
+  reseed r2 place 2: no improvement (best reseed min=0.951 <= 0.952)
+  refine r2 place 3: min=0.944 G1=0.956 G2=0.944 f0=110.0 place=(3211.77, 206.85, 1.0, 0.02, 0.08)
+  reseed r2 place 3: no improvement (best reseed min=0.943 <= 0.944)
+  refine r2 place 4: min=0.949 G1=0.949 G2=0.949 f0=110.0 place=(497.1, 148.96, 1.0, 0.21, 0.46)
+  reseed r2 place 4: KEPT+ASCENT min=0.950 G1=0.950 G2=0.950 f0=110.0 place=(497.3, 148.55, 1.0, 0.22, 0.24)
+  refine r3 place 0: min=0.952 G1=0.952 G2=0.956 f0=110.0 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  reseed r3 place 0: no improvement (best reseed min=0.615 <= 0.952)
+  refine r3 place 1: min=0.954 G1=0.954 G2=0.954 f0=110.0 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  reseed r3 place 1: no improvement (best reseed min=0.952 <= 0.954)
+  refine r3 place 2: min=0.952 G1=0.952 G2=0.952 f0=110.0 place=(2429.51, 121.8, 1.0, 0.22, 0.41)
+  reseed r3 place 2: no improvement (best reseed min=0.951 <= 0.952)
+  refine r3 place 3: min=0.944 G1=0.957 G2=0.944 f0=110.0 place=(3210.78, 205.67, 1.0, 0.03, 0.09)
+  reseed r3 place 3: no improvement (best reseed min=0.943 <= 0.944)
+  refine r3 place 4: min=0.950 G1=0.950 G2=0.950 f0=110.0 place=(497.94, 149.58, 1.0, 0.2, 0.24)
+  reseed r3 place 4: no improvement (best reseed min=0.950 <= 0.950)
+  chain ascent 0 place 0: min=0.952 G1=0.952 G2=0.956 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  chain ascent 0 place 1: min=0.954 G1=0.954 G2=0.954 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  chain ascent 0 place 2: min=0.952 G1=0.952 G2=0.952 place=(2429.51, 121.8, 1.0, 0.22, 0.41)
+  chain ascent 0 place 3: min=0.944 G1=0.957 G2=0.944 place=(3210.78, 205.67, 1.0, 0.03, 0.09)
+  chain ascent 0 place 4: min=0.950 G1=0.950 G2=0.950 place=(497.94, 149.58, 1.0, 0.2, 0.24)
+  chain ascent 1 place 0: min=0.952 G1=0.952 G2=0.956 place=(749.78, 74.84, 1.0, 0.16, 0.25)
+  chain ascent 1 place 1: min=0.954 G1=0.954 G2=0.954 place=(1092.1, 93.89, 1.0, 0.15, 0.19)
+  chain ascent 1 place 2: min=0.952 G1=0.952 G2=0.952 place=(2429.51, 121.8, 1.0, 0.22, 0.41)
+  chain ascent 1 place 3: min=0.944 G1=0.957 G2=0.944 place=(3210.78, 205.67, 1.0, 0.03, 0.09)
+  chain ascent 1 place 4: min=0.950 G1=0.950 G2=0.950 place=(497.94, 149.58, 1.0, 0.2, 0.24)
+FLOW: flow=0.952 G1wave=0.952 G2wave=0.951 f0=110.0 places=[(750, 75, 1.0, 0.16, 0.25), (1092, 94, 1.0, 0.15, 0.19), (2430, 122, 1.0, 0.22, 0.41), (3211, 206, 1.0, 0.03, 0.09), (498, 150, 1.0, 0.2, 0.24)]
+FLOW full precision: f0=110.00202895825866 places=[(749.7814946562365, 74.83916589059481, 1.0, 0.15991971107263198, 0.2508707040630645), (1092.099413569938, 93.88723032917534, 1.0, 0.15232496710696594, 0.19293598740751175), (2429.506100260774, 121.79618953081952, 1.0, 0.22308605851528784, 0.41419308196689175), (3210.7805197116145, 205.67150532168768, 1.0, 0.03398595619229908, 0.08934028067926184), (497.9381845180409, 149.58061967066453, 1.0, 0.2004510107542399, 0.244251230535247)]
+=== shape-fit baseline (G1 final spectrum only) ===
+shape seed 7: flow=0.433 G1=0.744 G2=0.472 f0=110.0
+  coord-refine start G1=0.744
+  coord-refine scale=0.08: G1=0.798 f0=110.0
+  coord-refine scale=0.04: G1=0.798 f0=110.0
+  coord-refine scale=0.02: G1=0.812 f0=110.0
+  coord-refine scale=0.01: G1=0.812 f0=110.0
+  coord-refine scale=0.005: G1=0.812 f0=110.0
+shape seed 7 after coord refine: G1=0.812
+shape seed 21: flow=0.202 G1=0.614 G2=0.291 f0=110.0
+  coord-refine start G1=0.614
+  coord-refine scale=0.08: G1=0.631 f0=110.0
+  coord-refine scale=0.04: G1=0.633 f0=110.0
+  coord-refine scale=0.02: G1=0.633 f0=110.0
+  coord-refine scale=0.01: G1=0.633 f0=110.0
+  coord-refine scale=0.005: G1=0.633 f0=110.0
+shape seed 21 after coord refine: G1=0.633
+shape seed 42: flow=0.384 G1=0.726 G2=0.501 f0=110.0
+  coord-refine start G1=0.726
+  coord-refine scale=0.08: G1=0.780 f0=110.0
+  coord-refine scale=0.04: G1=0.784 f0=110.0
+  coord-refine scale=0.02: G1=0.784 f0=110.0
+  coord-refine scale=0.01: G1=0.784 f0=110.0
+  coord-refine scale=0.005: G1=0.784 f0=110.0
+shape seed 42 after coord refine: G1=0.784
+SHAPE best (after coord refine): flow=0.455 G1wave=0.812 G2wave=0.570 f0=110.0 places=[(1073, 106, 1.0, 0.09, 0.16), (2554, 282, 1.0, 0.35, 0.7), (779, 62, 1.0, 0.0, 0.58), (2876, 122, 1.0, 0.32, 0.54), (519, 62, 1.0, 0.07, 0.0)]
+SHAPE full precision: f0=109.99942261027859 places=[(1072.6897199477896, 105.64694794695905, 1.0, 0.09184648060230638, 0.15561090047537102), (2553.744146486019, 282.0362257016299, 1.0, 0.3489821340402739, 0.7), (778.9698223345735, 62.426154825553446, 1.0, 0.0038567642054410933, 0.5768563234556312), (2876.3786932242297, 122.34024500793026, 1.0, 0.31533287598006815, 0.5404103305961729), (519.3459528007799, 61.564982403459126, 1.0, 0.0749895537791561, 0.0)]
+plant (a) permuted G1wave=0.8515 (need <0.999)
+plant (b) linear permuted G1wave=1.000000 (need >=0.999999)
+plant (c) rate-blind flow=0.622 (need <=0.90)
+plant (d) mix-blind flow=0.861 (need <=0.95)
+plant (e) g-gauge max reading diff=5.551e-16 (need <=1e-6)
+B1 flow G1>=0.9 & G2>=0.9: PASS (0.952, 0.951)
+B2 shape twin breaks: FAIL (G1 0.812, G2 gap 0.381, flow gap 0.497)
+B3 plants flip (a-e): PASS
+executed: {'propagate': 352530, 'refused_theta': 1057, 'flow_reads': 48216}
+tracks written

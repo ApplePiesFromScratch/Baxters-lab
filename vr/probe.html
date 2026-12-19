@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Probe — Baxter</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#0d0f16;color:#eee;
+    display:flex;flex-direction:column;align-items:center;padding:24px 16px;gap:16px}
+  h1{font-size:28px;margin:0;color:#f0dc9f;text-align:center}
+  #verdict{font-size:64px;font-weight:800;color:#7fd4ff;text-align:center;line-height:1.1}
+  #meaning{font-size:22px;text-align:center;max-width:640px;line-height:1.45}
+  #checks{font-size:18px;line-height:1.7;background:#161a28;border-radius:12px;
+    padding:16px 22px;max-width:640px;width:100%}
+  #checks b{color:#f0dc9f}
+  button{font-size:22px;padding:16px 28px;border-radius:12px;border:2px solid #f0dc9f;
+    background:#1c2030;color:#f0dc9f;cursor:pointer}
+  #enter{display:none;background:#c9a227;color:#14161f;font-weight:700}
+  a{color:#7fd4ff;font-size:20px}
+  #reading{font-size:14px;color:#9aa3b8;word-break:break-all;max-width:640px;text-align:center}
+</style>
+</head>
+<body>
+<h1>Baxter's VR Probe</h1>
+<div id="verdict">…</div>
+<div id="meaning">Running checks…</div>
+<div id="checks"></div>
+<button id="enter">TEST ENTER VR</button>
+<button id="copy">Copy reading</button>
+<a id="launch" href="#" style="display:none">Open on Meta Quest (Web Launch)</a>
+<div id="reading"></div>
+
+<script>
+(function(){
+  "use strict";
+  // Pure verdict logic — tested headlessly with planted states.
+  function verdictFor(s){
+    if (s.embedded) return {code:"P1", meaning:"EMBEDDED VIEW. This page is inside another app's frame, and frames block the VR permission. Open it top-level: Quest Browser address bar, or the Web Launch link from your phone."};
+    if (!s.secure) return {code:"P2", meaning:"NOT A SECURE CONTEXT. WebXR needs HTTPS. This address cannot enter VR."};
+    if (!s.xr) return {code:"P3", meaning:"NO WebXR HERE. This browser does not expose VR. On the headset, use Quest Browser itself, not an in-app view."};
+    if (s.supported === false) return {code:"P4", meaning:"WebXR PRESENT, IMMERSIVE BLOCKED. The browser sees VR hardware but refuses immersive sessions on this page — the permission-policy cut (xr-spatial-tracking) or a browser setting. Top-level Quest Browser should clear it; if this shows there, the hosting headers are the suspect."};
+    if (s.supported === true) return {code:"P5", meaning:"READY. Immersive VR is supported on this page. Tap TEST ENTER VR."};
+    return {code:"P0", meaning:"Still checking immersive support…"};
+  }
+  window.__verdictFor = verdictFor;
+
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+  var policy = "unknown";
+  try {
+    var fp = document.featurePolicy || document.permissionsPolicy;
+    if (fp && fp.allowsFeature) policy = fp.allowsFeature("xr-spatial-tracking") ? "allowed" : "BLOCKED";
+  } catch(e){ policy = "error"; }
+  var ua = navigator.userAgent || "";
+  var state = {
+    embedded: embedded,
+    secure: !!window.isSecureContext,
+    xr: !!navigator.xr,
+    supported: null,
+    policy: policy,
+    questBrowser: /OculusBrowser/i.test(ua)
+  };
+
+  var verdictEl = document.getElementById("verdict");
+  var meaningEl = document.getElementById("meaning");
+  var checksEl = document.getElementById("checks");
+  var enterBtn = document.getElementById("enter");
+  var readingEl = document.getElementById("reading");
+
+  function render(){
+    var v = verdictFor(state);
+    verdictEl.textContent = v.code;
+    meaningEl.textContent = v.meaning;
+    checksEl.innerHTML =
+      "<b>secure context:</b> " + (state.secure ? "yes" : "NO") + "<br>" +
+      "<b>embedded view:</b> " + (state.embedded ? "YES (blocks VR)" : "no") + "<br>" +
+      "<b>WebXR present:</b> " + (state.xr ? "yes" : "NO") + "<br>" +
+      "<b>immersive-vr supported:</b> " + (state.supported === null ? "checking…" : (state.supported ? "YES" : "NO")) + "<br>" +
+      "<b>xr-spatial-tracking policy:</b> " + state.policy + "<br>" +
+      "<b>Quest Browser:</b> " + (state.questBrowser ? "yes" : "no (phone/other browser)") + "<br>" +
+      "<b>address:</b> " + window.location.href;
+    enterBtn.style.display = (v.code === "P5") ? "block" : "none";
+    readingEl.textContent = "PROBE " + v.code + " secure=" + state.secure + " embedded=" + state.embedded +
+      " xr=" + state.xr + " immersive=" + state.supported + " policy=" + state.policy +
+      " questBrowser=" + state.questBrowser + " url=" + window.location.href;
+    window.__probeState = state;
+    window.__probeVerdict = v;
+  }
+
+  // Web Launch: on a phone, send this page to the headset's Quest Browser.
+  var launch = document.getElementById("launch");
+  if (!state.questBrowser) {
+    launch.href = "https://www.oculus.com/open_url/?url=" + encodeURIComponent(window.location.href);
+    launch.style.display = "block";
+  }
+
+  render();
+  if (navigator.xr && navigator.xr.isSessionSupported) {
+    navigator.xr.isSessionSupported("immersive-vr").then(function(ok){
+      state.supported = !!ok; render();
+    }).catch(function(err){
+      state.supported = false; state.supportError = String(err && err.name || err); render();
+    });
+  } else {
+    state.supported = false; render();
+  }
+
+  enterBtn.addEventListener("click", function(){
+    navigator.xr.requestSession("immersive-vr", {optionalFeatures:["local-floor"]}).then(function(session){
+      verdictEl.textContent = "P6";
+      meaningEl.textContent = "IN VR SESSION. The permission wall is cleared on this route — the hangout will work from here. Exit VR and tell Baxter P6.";
+      readingEl.textContent = "PROBE P6 session started url=" + window.location.href;
+      session.end();
+    }).catch(function(err){
+      verdictEl.textContent = "P7";
+      meaningEl.textContent = "SESSION REFUSED: " + (err && err.name ? err.name : err) +
+        ". NotAllowedError/SecurityError = permission cut. NotSupportedError = hardware/browser cut. Screenshot this screen for Baxter.";
+      readingEl.textContent = "PROBE P7 error=" + (err && err.name) + " url=" + window.location.href;
+    });
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    if (navigator.clipboard) navigator.clipboard.writeText(readingEl.textContent);
+    this.textContent = "Copied — or screenshot the big code";
+  });
+})();
+</script>
+</body>
+</html>

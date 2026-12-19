@@ -1,0 +1,47 @@
+  s: centroid=8543 peak=8581
+  sh: centroid=8355 peak=2272
+  f: centroid=5125 peak=2218
+PASS C1-order | centroids s=8543 sh=8355 f=5125
+PASS C1-stretch | s peak 8581 -> 3553 (fall 58.6%)
+PASS C1-cheat-plant | cheat peak=8721 fixed by construction (no geometry to stretch)
+  z: centroid=8556 (voiced fricative rendered)
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 441, using nperseg = 441
+  warnings.warn('nperseg = {0:d} is greater than input length '
+PASS C2-p-silence | closure/burst = -117.6 dB, VOT=5.681818181818176
+PASS C2-t-silence | closure/burst = -58.4 dB, VOT=6.8636363636363775
+PASS C2-k-silence | closure/burst = -44.2 dB, VOT=17.181818181818187
+PASS C2-vot-order | VOT k=17.2 t=6.9 p=5.7 ms
+PASS C2-burst-cue | burst centroid t=12466 k=8477 p=11005
+  ba rendered, VOT=5.750000000000005
+  da rendered, VOT=5.693181818181819
+  ga rendered, VOT=5.545454545454548
+PASS C3-m-murmur | murmur peak=151 Hz, oral suppression=22.5 dB
+  m notch=1895 Hz
+PASS C3-n-murmur | murmur peak=205 Hz, oral suppression=20.0 dB
+  n notch=1863 Hz
+FAIL C3-notch-order | notch m=1895 < n=1863 Hz (side-cavity length)
+PASS C4-context | F2 at onset+30ms (/i/): after /s/ 2086 vs after /m/ 2004 (diff 82 Hz)
+PASS C4-undershoot | F2 excursion slow=1364 fast=936 ratio=0.69
+PASS C4-plant | instant-jump plant: context diff=0 Hz, excursion ratio=1.00
+  fb=True P0ac decay ratio=1.030 Pback (0.0010606003549705036, 0.10716038750700052)
+  fb=False P0ac decay ratio=1.509 Pback (-0.0010331391443721112, 0.13533980262643)
+FAIL C5-decay | feedback-on P0ac ratio=1.030
+PASS C5-contribution | off=1.509 on=1.030 diff=0.479
+PASS C5-pressure | Pback rises both: on 0.0011->0.1072, off -0.0010->0.1353
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 2646, using nperseg = 2646
+  warnings.warn('nperseg = {0:d} is greater than input length '
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 3087, using nperseg = 3087
+  warnings.warn('nperseg = {0:d} is greater than input length '
+FAIL C6-sa | F1=733.3333333333334 F2=2816.666666666667 manner=frication (want frication)
+FAIL C6-sha | F1=733.3333333333334 F2=2766.666666666667 manner=unclassified(fr=0.25,clo=-15,pk=329,supp=6) (want frication)
+FAIL C6-fa | F1=733.3333333333334 F2=2816.666666666667 manner=murmur (want frication)
+/usr/lib/python3/dist-packages/scipy/signal/_spectral_py.py:2017: UserWarning: nperseg = 4096 is greater than input length  = 2645, using nperseg = 2645
+  warnings.warn('nperseg = {0:d} is greater than input length '
+FAIL C6-pa | F1=733.6105860113422 F2=2717.693761814745 manner=closure (want closure)
+FAIL C6-ta | F1=733.6105860113422 F2=2767.7126654064273 manner=frication (want closure)
+FAIL C6-ka | F1=733.6105860113422 F2=2717.693761814745 manner=murmur (want closure)
+FAIL C6-ma | F1=733.3333333333334 F2=2716.666666666667 manner=murmur (want murmur)
+FAIL C6-na | F1=516.6666666666667 F2=2833.3333333333335 manner=murmur (want murmur)
+word /sama/ rendered
+SOME BARS FAILED
+EXIT=0

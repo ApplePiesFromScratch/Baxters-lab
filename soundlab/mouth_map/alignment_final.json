@@ -1,0 +1,44 @@
+{
+ "RMS": {
+  "best_lag_ms": 10,
+  "r": 0.157,
+  "r0": 0.157,
+  "r_at_+300": 0.048
+ },
+ "centroid": {
+  "best_lag_ms": 250,
+  "r": 0.117,
+  "r0": 0.057,
+  "r_at_+300": 0.104
+ },
+ "F0": {
+  "best_lag_ms": 190,
+  "r": 0.147
+ },
+ "viseme_at_+250ms": {
+  "bilabial_initial": {
+   "n": 9,
+   "aperture_ratio_mean": 0.275,
+   "median": 0.287,
+   "width_norm_mean": 0.388
+  },
+  "open_vowel_a": {
+   "n": 20,
+   "aperture_ratio_mean": 0.331,
+   "median": 0.336,
+   "width_norm_mean": 0.403
+  },
+  "close_vowel_i": {
+   "n": 20,
+   "aperture_ratio_mean": 0.307,
+   "median": 0.3,
+   "width_norm_mean": 0.399
+  },
+  "all": {
+   "n": 72,
+   "aperture_ratio_mean": 0.319,
+   "median": 0.315,
+   "width_norm_mean": 0.398
+  }
+ }
+}

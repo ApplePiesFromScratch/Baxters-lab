@@ -1,0 +1,78 @@
+{
+ "sr": 44100,
+ "f0": 110.0,
+ "seed": 20261217,
+ "frames": 447606,
+ "segments": [
+  {
+   "label": "voiced_a",
+   "source": "P",
+   "vowel": "a",
+   "start": 0,
+   "end": 30869
+  },
+  {
+   "label": "voiced_i",
+   "source": "P",
+   "vowel": "i",
+   "start": 41894,
+   "end": 72763
+  },
+  {
+   "label": "voiced_u",
+   "source": "P",
+   "vowel": "u",
+   "start": 83788,
+   "end": 114657
+  },
+  {
+   "label": "whispered_a",
+   "source": "N",
+   "vowel": "a",
+   "start": 125682,
+   "end": 156551
+  },
+  {
+   "label": "whispered_i",
+   "source": "N",
+   "vowel": "i",
+   "start": 167576,
+   "end": 198445
+  },
+  {
+   "label": "whispered_u",
+   "source": "N",
+   "vowel": "u",
+   "start": 209470,
+   "end": 240339
+  },
+  {
+   "label": "whispered_trio",
+   "source": "N",
+   "vowel": "aiu",
+   "start": 251364,
+   "end": 310899
+  },
+  {
+   "label": "plant_flat",
+   "source": "N",
+   "vowel": null,
+   "start": 321924,
+   "end": 352793
+  },
+  {
+   "label": "plant_detune_a",
+   "source": "N",
+   "vowel": "a",
+   "start": 363818,
+   "end": 394687
+  },
+  {
+   "label": "plant_wrongvowel",
+   "source": "N",
+   "vowel": null,
+   "start": 405712,
+   "end": 436581
+  }
+ ]
+}
