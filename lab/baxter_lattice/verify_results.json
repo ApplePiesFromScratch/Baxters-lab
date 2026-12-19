@@ -1,0 +1,249 @@
+{
+ "B2": {
+  "dmin2": "1",
+  "kissing_exact": 6,
+  "box_coverage_ok": true,
+  "kissing_float": 6,
+  "shells_le4": {
+   "1": 6,
+   "5/4": 4,
+   "7/4": 4,
+   "11/4": 8,
+   "3": 6,
+   "13/4": 4,
+   "4": 8
+  },
+  "PASS": true
+ },
+ "B1": {
+  "density_exact": 0.6045997880780726,
+  "closed_form": "pi/(3*sqrt(3))",
+  "qmc_mean": 0.6045899987220764,
+  "qmc_replicate_sd": 1.9026916565536133e-05,
+  "qmc_abs_err": 9.789355996159266e-06,
+  "voxel128": 0.6045961380004883,
+  "voxel256": 0.604596734046936,
+  "richardson": 0.6045969327290853,
+  "PASS": true
+ },
+ "B3": {
+  "chosen_composite": [
+   0,
+   1792,
+   12.0,
+   2523,
+   98,
+   4.0
+  ],
+  "slab": {
+   "verdict": "VENTED",
+   "vents": 1792,
+   "ledger": 250.40871016658343,
+   "peak_demand": 12.0,
+   "peak_load_prevent": 6.020030602309083,
+   "settle_latch": 2523,
+   "settled": true,
+   "period2": false,
+   "final_max_r": 2.5109206386571175,
+   "final_min_r": 2.5109203372546607,
+   "final_spread": 3.0140245677046096e-07
+  },
+  "spike": {
+   "verdict": "CLEAN",
+   "vents": 0,
+   "ledger": 0.0,
+   "peak_demand": 4.0,
+   "peak_load_prevent": 3.2,
+   "settle_latch": 98,
+   "settled": true,
+   "period2": false,
+   "final_max_r": 0.007812505020891734,
+   "final_min_r": 0.007812498326369687,
+   "final_spread": 6.694522046955809e-09
+  },
+  "growth": {
+   "verdict": "BOUNDED",
+   "vents_total": 169984,
+   "ledger": 4826.156207954189,
+   "peak_demand": 10.0,
+   "peak_load_prevent": 5.028409090909091,
+   "vent_rate_last100": 512.0,
+   "vent_rate_prev100": 512.0,
+   "final_max_r": 5.0,
+   "final_min_r": 5.0
+  },
+  "beats": [
+   "SC"
+  ],
+  "ties": [
+   "BCC"
+  ],
+  "classical_composites": {
+   "SC": [
+    0,
+    1920,
+    12.0,
+    2610,
+    97,
+    4.0
+   ],
+   "BCC": [
+    0,
+    1792,
+    12.0,
+    2523,
+    98,
+    4.0
+   ],
+   "FCC": [
+    0,
+    1664,
+    12.0,
+    2087,
+    82,
+    4.0
+   ],
+   "HCP": [
+    0,
+    1664,
+    12.0,
+    2087,
+    91,
+    4.0
+   ]
+  },
+  "fraction_twin_max_err": 2.220446049250313e-16,
+  "fraction_twin_denom_bits_per_latch": [
+   7,
+   30,
+   97,
+   300,
+   910,
+   2740,
+   8231,
+   24702,
+   74116,
+   222357
+  ],
+  "sensitivity": {
+   "1.0": {
+    "chosen": [
+     2,
+     256,
+     12.0,
+     10000,
+     10000,
+     4.0
+    ],
+    "SC": [
+     0,
+     2944,
+     12.0,
+     4728,
+     408,
+     4.0
+    ],
+    "BCC": [
+     0,
+     2048,
+     12.0,
+     2961,
+     417,
+     4.0
+    ],
+    "FCC": [
+     0,
+     2048,
+     12.0,
+     2961,
+     109,
+     4.0
+    ],
+    "HCP": [
+     0,
+     2048,
+     12.0,
+     2961,
+     120,
+     4.0
+    ]
+   },
+   "3.0": {
+    "chosen": [
+     0,
+     1792,
+     12.0,
+     2523,
+     88,
+     4.0
+    ],
+    "SC": [
+     0,
+     1536,
+     12.0,
+     1991,
+     78,
+     4.0
+    ],
+    "BCC": [
+     0,
+     896,
+     11.769230769,
+     1489,
+     64,
+     4.0
+    ],
+    "FCC": [
+     0,
+     256,
+     11.571428571,
+     1165,
+     51,
+     4.0
+    ],
+    "HCP": [
+     0,
+     1152,
+     11.842105263,
+     1645,
+     62,
+     4.0
+    ]
+   }
+  },
+  "PASS": "True"
+ },
+ "graph_isomorphism": {
+  "map": "(i,j,n)->(-i,-i-j,n)",
+  "verified": true
+ },
+ "B4": {
+  "plant_a_sc_density": 0.5235987755982988,
+  "plant_a_PASS": true,
+  "plant_b_aa_composite": [
+   2,
+   256,
+   12.0,
+   10000,
+   10000,
+   4.0
+  ],
+  "plant_b_aa_slab": "UNSETTLED",
+  "plant_b_PASS": true,
+  "plant_c_theta2": {
+   "verdict": "VENTED",
+   "vents": 1,
+   "ledger": 1.2000000000000002,
+   "peak_demand": 4.0,
+   "peak_load_prevent": 3.2,
+   "settle_latch": 94,
+   "settled": true,
+   "period2": false,
+   "final_max_r": 0.005468755001682273,
+   "final_min_r": 0.005468748332772857,
+   "final_spread": 6.6689094160160556e-09
+  },
+  "plant_c_PASS": true,
+  "PASS": true
+ }
+}

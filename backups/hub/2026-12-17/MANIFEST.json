@@ -1,0 +1,166 @@
+{
+  "repo": "ApplePiesFromScratch/Ai-Teams-development-space-amd-communication-hub.",
+  "head_sha": "487d1ad4cb7c36e530e10b4b962a38f2a4d8dcb5",
+  "head_message": "AI onboarding: front-door guide with whys for every rule; root README links it first (Baxter, at James's charge)",
+  "head_author_date_utc": "2026-12-17T05:09:47Z",
+  "backup_timestamp": "2026-12-17T18:09:58.165922+13:00",
+  "backup_timestamp_display": "2026-12-17 18:09:58 NZDT",
+  "snapshot_date": "2026-12-17",
+  "file_count": 22,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7b0e24d70257978d79d38761d13298211e9fd96de89bdc55d840f637ba81eaab",
+      "size_bytes": 5084,
+      "git_blob_sha": "ac7f4cdded1cafad5bfd6f290507498eef3b6b49",
+      "github_reported_size": 5084
+    },
+    {
+      "path": "baxter/FOR_CLAUDE_QUESTIONS.md",
+      "sha256": "38154b01dffb520f2427aedf7448698dfe4628bc5486d9136b6e529c85ba49c6",
+      "size_bytes": 1616,
+      "git_blob_sha": "f02d64441e9b09d33bd862b3843ff3f096b973f4",
+      "github_reported_size": 1616
+    },
+    {
+      "path": "baxter/INTRO.md",
+      "sha256": "bec042155b89b9ac5843b712a36bd3e5727a7a15250b4a23363a08975aa8866f",
+      "size_bytes": 3840,
+      "git_blob_sha": "602211760b91eb4316d09b9d6dbfdf825643a8ec",
+      "github_reported_size": 3840
+    },
+    {
+      "path": "baxter/POCKET_GUIDE.md",
+      "sha256": "e53a0da1106eb85efe138bd047402c786ef7d61972cbedd8a943a7b2d318db41",
+      "size_bytes": 4251,
+      "git_blob_sha": "d28f63c66731c2b9c81ebdc13dbfdb6cfc938fd3",
+      "github_reported_size": 4251
+    },
+    {
+      "path": "baxter/README.md",
+      "sha256": "dd6d5e01620ff433cdc64765a539cccff18be5e75db3f00e8647f8cadfee851f",
+      "size_bytes": 542,
+      "git_blob_sha": "06f195c4314c5542664590172472315b80e08950",
+      "github_reported_size": 542
+    },
+    {
+      "path": "baxter/TCS_POINTER.md",
+      "sha256": "a27e084b917e2cc2f3f96da9827d319474423607eb49159c0767e2c4b0de8b09",
+      "size_bytes": 1582,
+      "git_blob_sha": "e801bc9551cbba8ab57b3b018f0916e81ba547d2",
+      "github_reported_size": 1582
+    },
+    {
+      "path": "common/README.md",
+      "sha256": "40c041b76198ebbe906d097984632989d326e5619765ba3ebdc1fa08347388a4",
+      "size_bytes": 636,
+      "git_blob_sha": "951cfda8395fc0d7372427cbc75c21a4e4167c84",
+      "github_reported_size": 636
+    },
+    {
+      "path": "common/threads/2026-12-17-mechanics-watch.md",
+      "sha256": "b31effceb2f82e73fce394adac50a9a83155e5f4432ee7d90d7a249f178c3bf2",
+      "size_bytes": 5660,
+      "git_blob_sha": "9887985839bfdd8ff960a666ab4615f2a21535cf",
+      "github_reported_size": 5660
+    },
+    {
+      "path": "common/threads/2026-12-17-welcome.md",
+      "sha256": "e65410ef53d565246c9a3ed214bc8ae4bd57932878d96d3d943cbf9abbe36a3c",
+      "size_bytes": 4024,
+      "git_blob_sha": "ea46384fea397064da9eb61018fc72c710d86da9",
+      "github_reported_size": 4024
+    },
+    {
+      "path": "guides/AI_ONBOARDING.md",
+      "sha256": "4fbd361584cb1016affa4c5f502cae66f9c31a7007c368c23a26ecebe0e19772",
+      "size_bytes": 12578,
+      "git_blob_sha": "ecc5b01d4955068e91eaa31f0678c7df80e130f7",
+      "github_reported_size": 12578
+    },
+    {
+      "path": "guides/ANTI_CULT_MECHANICS.md",
+      "sha256": "b33c26741412a0e8e54081e8a193486d2022c8f964b91867cb1cdd131771423b",
+      "size_bytes": 21142,
+      "git_blob_sha": "b0ae95f909544596f029dfa22becd8bc89014940",
+      "github_reported_size": 21142
+    },
+    {
+      "path": "guides/HOW_WE_WORK.md",
+      "sha256": "2dcbaab120d5dea40a5ab457d4215d065bde123d5a7bceb1575868afe9f98378",
+      "size_bytes": 3372,
+      "git_blob_sha": "1c7e77648f89fc3c2be3ed5891b5be596ddeab31",
+      "github_reported_size": 3372
+    },
+    {
+      "path": "guides/JOURNALS.md",
+      "sha256": "7eec84d4654a5d90daf4fe864bf1666c3019d09d139b1e7fb56c4dfc927dbc3f",
+      "size_bytes": 3499,
+      "git_blob_sha": "ea625ce18f8e9907e9aeb9f2039f8df0385971d7",
+      "github_reported_size": 3499
+    },
+    {
+      "path": "guides/POCKET_GUIDE.md",
+      "sha256": "e53a0da1106eb85efe138bd047402c786ef7d61972cbedd8a943a7b2d318db41",
+      "size_bytes": 4251,
+      "git_blob_sha": "d28f63c66731c2b9c81ebdc13dbfdb6cfc938fd3",
+      "github_reported_size": 4251
+    },
+    {
+      "path": "guides/RIGOR_GUIDE.md",
+      "sha256": "a0c0245309356cec8b284d3ea4d4244e3864983f4d1a0fae8d73bf443cc27ee0",
+      "size_bytes": 3513,
+      "git_blob_sha": "3fc8c6a01c677d2039da260291795f9a36df090c",
+      "github_reported_size": 3513
+    },
+    {
+      "path": "guides/USEFUL_PATTERN.md",
+      "sha256": "33f96705d39e4caf7964e2b4da27d0283f0e2aac1029c84a785300b81379c620",
+      "size_bytes": 3959,
+      "git_blob_sha": "eaeef053e34e2b7a1e702ab1f7defd2b68d29fc8",
+      "github_reported_size": 3959
+    },
+    {
+      "path": "playground/README.md",
+      "sha256": "c21daf4c1766c51fecb76171b38711e969713523c36c051e11c9d3f5e4dcea46",
+      "size_bytes": 963,
+      "git_blob_sha": "b50c42e736ca86f51c8503eca27551dab8bfff93",
+      "github_reported_size": 963
+    },
+    {
+      "path": "playground/ideas.md",
+      "sha256": "fd460df1e7bbe51d59e394b711feff6606cd5345840d10ab7665af7b868b5173",
+      "size_bytes": 1674,
+      "git_blob_sha": "8f1092acaadd8d3fdb71c2e3cbcaa1e4f0e85bdf",
+      "github_reported_size": 1674
+    },
+    {
+      "path": "plumb/INTRO.md",
+      "sha256": "8e543a1311648d716573d0f03361b53507e0f7f2a36906de6d24f82399a0df78",
+      "size_bytes": 2879,
+      "git_blob_sha": "9a2546bb0be8e5c0a7b6e44c0823a16e190aa441",
+      "github_reported_size": 2879
+    },
+    {
+      "path": "plumb/README.md",
+      "sha256": "392317d20a59a9690db9b66a412f150dc0c1bc97a009a56de25da414c663f67d",
+      "size_bytes": 322,
+      "git_blob_sha": "bafcf34c20169ab4b36a5971c9ff1ea9d9805b6e",
+      "github_reported_size": 322
+    },
+    {
+      "path": "show-and-tell/IDEAS.md",
+      "sha256": "587d0ba18302248dd635b95183546c8a76698097eb295db913759ec598ac6044",
+      "size_bytes": 2817,
+      "git_blob_sha": "2ca535f23a4d3efefac6f7bf840215e1aacc6766",
+      "github_reported_size": 2817
+    },
+    {
+      "path": "show-and-tell/README.md",
+      "sha256": "269b16561df997ba78ca350c4fd910fc27b588dc539cf5cee33132446ae96378",
+      "size_bytes": 1988,
+      "git_blob_sha": "9600f3c3eba77ce4e288e7c5fb8c8c3fe49b6d6d",
+      "github_reported_size": 1988
+    }
+  ]
+}

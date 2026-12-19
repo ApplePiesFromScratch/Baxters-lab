@@ -1,0 +1,5 @@
+- 2026-12-17 18:04:00 NZDT: backup 2026-12-17, HEAD b45578a9ea425dec48c70bd9a36690f0706f901e, 19 files, verified 19 sha256 (spot-check: README.md, baxter/FOR_CLAUDE_QUESTIONS.md, baxter/INTRO.md). FIRST BACKUP.
+- 2026-12-17 18:05:18 NZDT: no-change check, HEAD b45578a9ea425dec48c70bd9a36690f0706f901e unchanged since 2026-12-17 backup.
+- 2026-12-17 18:07:56 NZDT: backup 2026-12-17, HEAD e378e0e815554e066a893e7fd43d0c8140879fb0, 21 files, verified 21 sha256 (spot-check: README.md, baxter/FOR_CLAUDE_QUESTIONS.md, baxter/INTRO.md).
+- 2026-12-17 18:09:58 NZDT: backup 2026-12-17, HEAD 487d1ad4cb7c36e530e10b4b962a38f2a4d8dcb5, 22 files, verified 22 sha256 (spot-check: README.md, baxter/FOR_CLAUDE_QUESTIONS.md, baxter/INTRO.md).
+- 2026-12-18 02:12:16 NZDT: backup 2026-12-18, HEAD 6a894f8d52c7db7e7d943f3a18147e0f3ce1e5f5, 32 files, verified 32 sha256 (spot-check: README.md, baxter/FOR_CLAUDE_QUESTIONS.md, baxter/INTRO.md).

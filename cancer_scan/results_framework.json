@@ -1,0 +1,147 @@
+{
+ "claims_total": 415,
+ "claims_extracted": 86,
+ "sampled": 12,
+ "entries": [
+  {
+   "id": "F-CL2-involutive-not",
+   "claim": "Demanding an involutive NOT with no fixed point forces V={0,1} uniquely (unscoped billing in carriers/CATALOG.md:19 etc.)",
+   "surface_cut": "construction-scoped reading (CL2's own dials) agrees",
+   "ops": "apply the two demands (involutive, fixed-point-free) to candidate V/NOT pairs",
+   "verdict": "CANCER",
+   "witness": "{\"V\": [0, 1, 2, 3], \"NOT\": {\"0\": 1, \"1\": 0, \"2\": 3, \"3\": 2}, \"involutive\": true, \"fixed_point_free\": true, \"reading\": \"involutive + fixed-point-free holds on |V|=4, so the unscoped 'forces V={0,1} uniquely' billing diverges from the construction-scoped reading\"}",
+   "tier": "FORCED-on-cut (witness recomputed here; prior priced case 2026-12-17)",
+   "note": "construction-scoped uniqueness billed in unscoped forcing language; corrected sentence waits for James/Claude (repo frozen)"
+  },
+  {
+   "id": "F-MODAL-530",
+   "claim": "modal frames = 530 = 2+16+512",
+   "surface_cut": "arithmetic",
+   "ops": "exact integer addition",
+   "verdict": "HEALTHY",
+   "witness": "2+16+512=530 exact; prior work: the 585 figure in 10 framework files is a frozen count no procedure returns \u2014 priced separately, not this entry",
+   "tier": "FORCED-on-cut",
+   "note": "count identity with procedure named"
+  },
+  {
+   "id": "F-sample-00-cs.py",
+   "claim": "a* = 1 + a a*, idempotency, and a denesting identity ",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-01-cs.py",
+   "claim": "x.C = 0 invariant; token count conserved across all ",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-02-evidence.py",
+   "claim": "Bel <= Pl; vacuous BPA yields [0,1]; classical ",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-03-interpretations.py",
+   "claim": "off-diagonals exactly zero for the same-basis qubit ",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-04-manyvalued.py",
+   "claim": "At n=2 the cycle IS classical negation and all  15 laws return;",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-05-mathematical.py",
+   "claim": "quadratic variation = t, W^2-t a martingale, isometry \u2014 ",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-06-mathematical.py",
+   "claim": "Symmetric second partials meet antisymmetric wedges and  cancel identically: d^2=0 is bookkeeping, not physics.",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-07-modal.py",
+   "claim": "Necessity as provability: Lob's axiom holds on exactly the  transitive conversely-well-founded frames, and T FAILS \u2014 a  system strong enough to encode itself cannot prove its own  soundness.",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-08-process.py",
+   "claim": "frame counts n=1..3 are 530/69/34/8/353/23",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-09-propositional.py",
+   "claim": "NOT(1/2)=1/2 \u2014 the Liar's stable home",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-10-propositional.py",
+   "claim": "LNC and LEM hold at every point of [0,1], exactly",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  },
+  {
+   "id": "F-sample-11-propositional.py",
+   "claim": "The unique continuous t-norm that keeps BOTH LNC and LEM on",
+   "surface_cut": "claim text as written in carrier check docstring",
+   "ops": "carrier check operations (not enumerable from claim text within scan budget)",
+   "verdict": "OPEN",
+   "witness": "no incompatibility exhibited; operation set incomplete -> OPEN, not health",
+   "tier": "OPEN",
+   "note": "closing route: enumerate the carrier's operations from its check code and hunt"
+  }
+ ]
+}

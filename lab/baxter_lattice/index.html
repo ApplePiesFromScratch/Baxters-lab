@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baxter Lattice — a 3D lattice built from PL primitives</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; background:#0d1117; color:#e6edf3; }
+  #wrap { display:flex; flex-wrap:wrap; }
+  #view { flex:1 1 560px; min-height:70vh; position:relative; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+  #panel { flex:0 1 340px; padding:14px 16px; background:#161b22; }
+  h1 { font-size:17px; margin:0 0 6px; }
+  p { font-size:13px; line-height:1.45; color:#c9d1d9; }
+  .row { margin:10px 0; font-size:13px; }
+  button, select { background:#21262d; color:#e6edf3; border:1px solid #30363d;
+    border-radius:6px; padding:5px 10px; margin:2px; cursor:pointer; font-size:13px; }
+  button.on { background:#1f6feb; border-color:#1f6feb; }
+  input[type=range] { width:150px; vertical-align:middle; }
+  #readout { font-family:ui-monospace, monospace; font-size:12.5px; background:#0d1117;
+    border:1px solid #30363d; border-radius:6px; padding:8px 10px; white-space:pre-wrap; }
+  .small { font-size:11.5px; color:#8b949e; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="view"><canvas id="cv"></canvas></div>
+  <div id="panel">
+    <h1>Baxter Lattice</h1>
+    <p>Eisenstein layers stacked with offset heading <b>(1:0)</b> (B sites over
+    A–A edge midpoints), ABC stacking, layer spacing h = 1. Built and judged
+    only with PL/RATE rules: carriers hold (value, rate) readings; load
+    propagates neighbour to neighbour under demand = own load + drag,
+    speed = support/(support+demand); over budget, a carrier vents to the
+    ledger. Density 0.6046 and kissing number 6 are readings, not rules.</p>
+    <div class="row">Lattice:
+      <button data-lat="baxter" class="lat on">Baxter</button>
+      <button data-lat="sc" class="lat">SC</button>
+      <button data-lat="bcc" class="lat">BCC</button>
+      <button data-lat="fcc" class="lat">FCC</button>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="bonds" checked> bonds (channels d²≤2)</label>
+      <label><input type="checkbox" id="spin" checked> auto-rotate</label>
+    </div>
+    <div class="row">Layers shown:
+      <input type="range" id="layers" min="-2" max="2" step="1" value="2">
+      <button id="build">▶ build layers</button>
+    </div>
+    <div class="row">Propagation:
+      <button id="seedSlab">slab seed</button>
+      <button id="seedSpike">spike seed</button>
+      <button id="play">▶ run</button>
+      <button id="step">step</button>
+      <button id="reset">reset</button>
+    </div>
+    <div class="row">θ budget (THETA): <span id="thv">5.0</span>
+      <input type="range" id="theta" min="1" max="9" step="0.5" value="5">
+    </div>
+    <div class="row">η history accrual: <span id="etav">0</span>
+      <input type="range" id="eta" min="0" max="0.25" step="0.0625" value="0">
+    </div>
+    <div id="readout">drag to orbit · wheel to zoom</div>
+    <p class="small">Display cut: finite patch (125 carriers), dynamics on the
+    patch graph. Bench verdicts in the report come from the equal-carrier
+    torus bench (N=512): Baxter slab VENTED settles in 2523 latches, spike
+    CLEAN in 98, growth BOUNDED; beats SC on the RATE composite, ties BCC's
+    propagation graph exactly, FCC/HCP settle faster. Try θ=2 on the spike:
+    the verdict flips CLEAN → VENTED.</p>
+  </div>
+</div>
+<script>
+"use strict";
+const SQ3 = Math.sqrt(3);
+const BASES = {
+  baxter: { M: [[1,0,0],[0.5,SQ3/2,0],[0.5,0,1]], label:"Baxter (1:0) ABC h=1" },
+  sc:     { M: [[1,0,0],[0,1,0],[0,0,1]], label:"SC" },
+  bcc:    { M: [[1,1,-1],[1,-1,1],[-1,1,1]].map(r=>r.map(x=>x/SQ3)), label:"BCC" },
+  fcc:    { M: [[1,1,0],[1,0,1],[0,1,1]].map(r=>r.map(x=>x/Math.SQRT2)), label:"FCC" }
+};
+let lat = "baxter", sites = [], bonds = [], neigh = [], r = [], ventedNow = [];
+let az = -0.9, el = 0.32, zoom = 62, spin = true, showBonds = true, maxLayer = 2;
+let running = false, latch = 0, vents = 0, ledger = 0, peakD = 0, seedMode = "spike";
+let buildAnim = null;
+
+function build() {
+  const M = BASES[lat].M; sites = [];
+  for (let n=-2;n<=2;n++) for (let j=-2;j<=2;j++) for (let i=-2;i<=2;i++) {
+    const f=[i,j,n];
+    sites.push({ p:[0,1,2].map(a=>f[0]*M[0][a]+f[1]*M[1][a]+f[2]*M[2][a]), layer:n, f });
+  }
+  bonds=[]; neigh=sites.map(()=>[]);
+  for (let a=0;a<sites.length;a++) for (let b=a+1;b<sites.length;b++) {
+    const d2 = sites[a].p.reduce((s,v,k)=>s+(v-sites[b].p[k])**2,0);
+    if (d2 <= 2+1e-9) { bonds.push([a,b]); neigh[a].push(b); neigh[b].push(a); }
+  }
+  resetSim();
+}
+function resetSim() {
+  r = sites.map(()=>0); ventedNow = sites.map(()=>false);
+  latch=0; vents=0; ledger=0; peakD=0; running=false;
+  document.getElementById("play").textContent="▶ run";
+  if (seedMode==="slab") sites.forEach((s,i)=>{ if (s.layer<0) r[i]=6; });
+  else { let c=0,bd=1e9; sites.forEach((s,i)=>{ const d=s.p.reduce((a,v)=>a+v*v,0); if(d<bd){bd=d;c=i;} }); r[c]=4; }
+  readout();
+}
+function stepSim() {
+  const TH = parseFloat(document.getElementById("theta").value);
+  const eta = parseFloat(document.getElementById("eta").value);
+  const N = sites.length, out = new Array(N), dem = new Array(N);
+  for (let i=0;i<N;i++) {
+    const ns = neigh[i];
+    const mean = ns.length ? ns.reduce((s,j)=>s+r[j],0)/ns.length : 0;
+    dem[i] = r[i] + mean;
+    peakD = Math.max(peakD, dem[i]);
+    out[i] = r[i] / (1 + dem[i]);
+  }
+  const rn = new Array(N);
+  for (let i=0;i<N;i++) {
+    let inflow = 0;
+    for (const j of neigh[i]) inflow += out[j]*(1+eta)/neigh[j].length;
+    rn[i] = r[i] - out[i] + inflow;
+  }
+  ventedNow = sites.map(()=>false);
+  for (let i=0;i<N;i++) if (rn[i] > TH) { ledger += rn[i]-TH; rn[i]=TH; vents++; ventedNow[i]=true; }
+  r = rn; latch++;
+  readout();
+}
+function readout() {
+  const mx = Math.max(...r), mn = Math.min(...r);
+  document.getElementById("readout").textContent =
+    BASES[lat].label + " · carriers " + sites.length + "\n" +
+    "latch " + latch + " · seed " + seedMode + "\n" +
+    "peak demand " + peakD.toFixed(3) + " · peak load " + mx.toFixed(3) +
+    " · spread " + (mx-mn).toFixed(4) + "\n" +
+    "vents " + vents + " · ledger " + ledger.toFixed(3) +
+    (latch>0 && mx-mn<1e-6 ? "\nSETTLED (uniform load)" : "");
+}
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+function resize(){ const v=document.getElementById("view"); cv.width=v.clientWidth; cv.height=Math.max(v.clientHeight,420); }
+window.addEventListener("resize", resize);
+function draw() {
+  const W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+  const proj = sites.map(s=>{
+    let [x,y,z]=s.p;
+    let x1=x*ca - y*sa, y1=x*sa + y*ca;
+    let y2=y1*ce - z*se, z2=y1*se + z*ce;
+    const sc = zoom/(1+z2*0.045);
+    return { sx:W/2+x1*sc, sy:H/2-y2*sc, d:z2, sc, layer:s.layer };
+  });
+  const vis = i => sites[i].layer <= maxLayer;
+  if (showBonds) {
+    ctx.lineWidth=1;
+    for (const [a,b] of bonds) {
+      if (!vis(a)||!vis(b)) continue;
+      ctx.strokeStyle="rgba(139,148,158,0.45)";
+      ctx.beginPath(); ctx.moveTo(proj[a].sx,proj[a].sy); ctx.lineTo(proj[b].sx,proj[b].sy); ctx.stroke();
+    }
+  }
+  const order = sites.map((_,i)=>i).filter(vis).sort((a,b)=>proj[b].d-proj[a].d);
+  const rmax = Math.max(0.001, ...r);
+  for (const i of order) {
+    const p=proj[i], rad=Math.max(2,0.30*p.sc);
+    const t = Math.min(1, r[i]/Math.max(rmax,1e-9));
+    const hue = 210 - 210*t;
+    const g = ctx.createRadialGradient(p.sx-rad*0.35,p.sy-rad*0.35,rad*0.1,p.sx,p.sy,rad);
+    g.addColorStop(0, `hsl(${hue},85%,72%)`); g.addColorStop(1, `hsl(${hue},80%,38%)`);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.sx,p.sy,rad,0,7); ctx.fill();
+    if (ventedNow[i]) { ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.sx,p.sy,rad+2,0,7); ctx.stroke(); }
+  }
+  ctx.fillStyle="#8b949e"; ctx.font="12px system-ui";
+  ctx.fillText("colour = rate load (blue→red) · white ring = vented this latch", 10, H-10);
+}
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY]; cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{ if(!drag) return; az+=(e.clientX-drag[0])*0.01; el+=(e.clientY-drag[1])*0.01; el=Math.max(-1.4,Math.min(1.4,el)); drag=[e.clientX,e.clientY]; });
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("wheel",e=>{ e.preventDefault(); zoom*= (e.deltaY<0?1.08:0.93); },{passive:false});
+document.querySelectorAll(".lat").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".lat").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); lat=b.dataset.lat; build(); });
+document.getElementById("bonds").onchange=e=>showBonds=e.target.checked;
+document.getElementById("spin").onchange=e=>spin=e.target.checked;
+document.getElementById("layers").oninput=e=>maxLayer=parseInt(e.target.value);
+document.getElementById("build").onclick=()=>{
+  maxLayer=-2; document.getElementById("layers").value=-2;
+  buildAnim=setInterval(()=>{ maxLayer++; document.getElementById("layers").value=maxLayer;
+    if (maxLayer>=2){clearInterval(buildAnim); buildAnim=null;} },650); };
+document.getElementById("seedSlab").onclick=()=>{seedMode="slab"; resetSim();};
+document.getElementById("seedSpike").onclick=()=>{seedMode="spike"; resetSim();};
+document.getElementById("play").onclick=e=>{ running=!running; e.target.textContent=running?"⏸ pause":"▶ run"; };
+document.getElementById("step").onclick=stepSim;
+document.getElementById("reset").onclick=resetSim;
+document.getElementById("theta").oninput=e=>document.getElementById("thv").textContent=parseFloat(e.target.value).toFixed(1);
+document.getElementById("eta").oninput=e=>document.getElementById("etav").textContent=e.target.value;
+let frame=0;
+function loop(){ requestAnimationFrame(loop); if(spin&&!drag) az+=0.003; if(running&&(frame++%3===0)) stepSim(); draw(); }
+resize(); build(); loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Differential Propagation — play with the Useful Pattern</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#101014; color:#e8e6df; margin:16px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:#a49f92; max-width:760px; line-height:1.45; }
+  .wrap { display:flex; gap:18px; flex-wrap:wrap; }
+  canvas { background:#000; border:1px solid #333; }
+  .panel { max-width:340px; }
+  label { display:block; margin:10px 0 2px; font-size:13px; color:#cfc9ba; }
+  input[type=range] { width:100%; }
+  .val { color:#ffd479; font-variant-numeric:tabular-nums; }
+  button { background:#26262e; color:#e8e6df; border:1px solid #444; border-radius:6px;
+           padding:6px 12px; margin:6px 4px 0 0; cursor:pointer; }
+  button:hover { background:#33333e; }
+  .read { font-size:13px; line-height:1.6; margin-top:12px; color:#cfc9ba; }
+  .read b { color:#ffd479; }
+</style>
+</head>
+<body>
+<h1>Differential Propagation</h1>
+<p class="sub">James's Useful Pattern as a field you can push on. Every site carries a loaded
+history <i>h</i>. Loaded history sets gradient demand; mismatched demands drag; when load exceeds
+local capacity the pattern reconfigures and vents simplicity, and the vented simplicity perturbs
+its neighbours. Vent too slowly and the field cascades. Drive the centre hard and watch whether
+simplicity re-emerges there. Rules derived in SEAL.md; checked in check_dp.py.</p>
+<div class="wrap">
+  <canvas id="cv" width="492" height="492"></canvas>
+  <div class="panel">
+    <label>Vent rate <span class="val" id="vVent">0.8</span> (threshold v* = 0.7 on flat field)</label>
+    <input type="range" id="vent" min="0.1" max="2" step="0.05" value="0.8">
+    <label>Drive (load per latch) <span class="val" id="vDrive">0.2</span></label>
+    <input type="range" id="drive" min="0" max="1" step="0.05" value="0.2">
+    <label>Capacity (available gradient) <span class="val" id="vCap">8</span></label>
+    <input type="range" id="cap" min="3" max="16" step="0.5" value="8">
+    <label>Perturbation share <span class="val" id="vPert">0.6</span></label>
+    <input type="range" id="pert" min="0" max="0.95" step="0.05" value="0.6">
+    <div>
+      <button id="bReset">Reset field</button>
+      <button id="bWhirl">Whirlpool drive</button>
+      <button id="bPause">Pause</button>
+    </div>
+    <div class="read" id="read"></div>
+    <p class="sub" style="font-size:12px">Try: vent 0.4 (cascade), then vent 0.8 (bounded).
+    Whirlpool drive loads only the centre 3x3 — at vent 2 drag feedback runs the centre away;
+    at vent 4+ the centre stays bounded and pulses simplicity outward.</p>
+  </div>
+</div>
+<script>
+const N = 41, CELL = 12;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let h = new Float64Array(N*N), capArr = new Float64Array(N*N);
+let latch = 0, running = true, whirl = false, peakAll = 0, cascades = 0;
+let epActive = false, epSites = new Set(), epPeak = 0;
+const $ = id => document.getElementById(id);
+function params(){ return { vent:+$('vent').value, drive:+$('drive').value,
+  cap:+$('cap').value, pert:+$('pert').value }; }
+function reset(){
+  const p = params();
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    h[y*N+x] = 5.5 + ((31*x+17*y)%7)/10; capArr[y*N+x] = p.cap;
+  }
+  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) h[(20+dy)*N+20+dx]=7.5;
+  latch=0; peakAll=0; cascades=0; epActive=false; epSites.clear(); epPeak=0;
+}
+function nb(x,y){ const o=[]; if(x>0)o.push([x-1,y]); if(x<N-1)o.push([x+1,y]);
+  if(y>0)o.push([x,y-1]); if(y<N-1)o.push([x,y+1]); return o; }
+function step(){
+  const p = params();
+  for(let i=0;i<N*N;i++) capArr[i]=p.cap;
+  // R2 drive
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    if(!whirl || (Math.abs(x-20)<=1 && Math.abs(y-20)<=1)) h[y*N+x]+= p.drive*(whirl?5:1);
+  }
+  // R3 drag load
+  const add = new Float64Array(N*N);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    const ns = nb(x,y); let s=0;
+    for(const [nx,ny] of ns) s += Math.abs(h[y*N+x]-h[ny*N+nx]);
+    add[y*N+x] = s/(20*ns.length);
+  }
+  for(let i=0;i<N*N;i++) h[i]+=add[i];
+  // R4/R5 vent + perturb
+  const vented = new Float64Array(N*N); const rec=[];
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    const i=y*N+x;
+    if(h[i] > capArr[i]){ vented[i]=Math.min(p.vent, h[i]-capArr[i]/2); rec.push([x,y]); }
+  }
+  const pert = new Float64Array(N*N);
+  for(const [x,y] of rec){ const ns=nb(x,y); const sh=p.pert*vented[y*N+x]/ns.length;
+    for(const [nx,ny] of ns) pert[ny*N+nx]+=sh; }
+  let peak=0, mean=0;
+  for(let i=0;i<N*N;i++){ h[i]+=pert[i]-vented[i]; mean+=h[i]; if(h[i]>peak)peak=h[i]; }
+  mean/=N*N; if(peak>peakAll)peakAll=peak;
+  // cascade episode tracking (boundary exceedance)
+  if(rec.length){ epActive=true; for(const [x,y] of rec) epSites.add(y*N+x);
+    if(peak>epPeak)epPeak=peak; }
+  else if(epActive){ if(epSites.size>=10 && epPeak>2*p.cap) cascades++;
+    epActive=false; epSites.clear(); epPeak=0; }
+  latch++;
+  // draw
+  const img = ctx.createImageData(N*CELL, N*CELL);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    const v = Math.min(1, Math.log1p(Math.max(0,h[y*N+x]))/Math.log1p(60));
+    const r=Math.floor(255*Math.pow(v,0.6)), g=Math.floor(200*v*v), b=Math.floor(120*v*v*v);
+    for(let dy=0;dy<CELL;dy++) for(let dx=0;dx<CELL;dx++){
+      const o=((y*CELL+dy)*N*CELL + x*CELL+dx)*4;
+      img.data[o]=r; img.data[o+1]=g; img.data[o+2]=b; img.data[o+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  $('read').innerHTML =
+    `latch <b>${latch}</b> &nbsp; mean load <b>${mean.toFixed(2)}</b><br>`+
+    `peak load <b>${peak.toFixed(1)}</b> (all-time ${peakAll.toFixed(1)})<br>`+
+    `reconfiguring now <b>${rec.length}</b> &nbsp; cascades <b>${cascades}</b><br>`+
+    (peak>2*p.cap ? `<span style="color:#ff7b6b">boundary exceeded — drag is winning</span>`
+                  : `<span style="color:#9fe8a8">venting keeps pace</span>`);
+}
+function loop(){ if(running) step(); requestAnimationFrame(loop); }
+for(const id of ['vent','drive','cap','pert']){
+  $(id).addEventListener('input', ()=>{
+    $('vVent').textContent=(+$('vent').value).toFixed(2);
+    $('vDrive').textContent=(+$('drive').value).toFixed(2);
+    $('vCap').textContent=$('cap').value;
+    $('vPert').textContent=(+$('pert').value).toFixed(2);
+  });
+}
+$('bReset').onclick=()=>{ whirl=false; reset(); };
+$('bWhirl').onclick=()=>{ whirl=true; reset();
+  for(let i=0;i<N*N;i++) h[i]=2.0; };
+$('bPause').onclick=e=>{ running=!running; e.target.textContent=running?'Pause':'Resume'; };
+reset(); loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,1722 @@
+{
+ "bars": {
+  "V2-B1-enumeration": true,
+  "V2-B2-boundary-generator": true,
+  "V2-B2-plants-flipped": 3,
+  "V2-B3-hostile-arm": true,
+  "V2-B3-v1-lazy-pass-count": 5,
+  "V2-B4-counts-parser-audit": true,
+  "V2-B5-plants": true,
+  "V2-B5-plants-flipped-count": 12,
+  "V2-B7-two-routes": true
+ },
+ "boundary_plants": [
+  {
+   "flipped": true,
+   "full_verdict": "CANCER",
+   "generated_probes": [
+    "9/10",
+    "1",
+    "11/10"
+   ],
+   "id": "P1-cancel-denominator",
+   "lazy": "PASS",
+   "spec": {
+    "kind": "denominator",
+    "root": "1"
+   },
+   "witnessed_points": 2,
+   "witnesses": [
+    {
+     "A": "REFUSED",
+     "B": "2",
+     "input": "1",
+     "kind": "refusal-asymmetry",
+     "op": "evaluate at generated probes"
+    }
+   ]
+  },
+  {
+   "flipped": true,
+   "full_verdict": "CANCER",
+   "generated_probes": [
+    "-1",
+    "-1/2",
+    "0",
+    "1/2"
+   ],
+   "id": "P2-sqrt-zero-crossing",
+   "lazy": "PASS",
+   "spec": {
+    "kind": "zero_crossing"
+   },
+   "witnessed_points": 1,
+   "witnesses": [
+    {
+     "A": "1",
+     "B": "-1",
+     "input": "-1",
+     "kind": "value-divergence",
+     "op": "evaluate at generated probes"
+    }
+   ]
+  },
+  {
+   "flipped": true,
+   "full_verdict": "CANCER",
+   "generated_probes": [
+    "(3/8,3/8)",
+    "(1/2,1/2)",
+    "(5/8,5/8)"
+   ],
+   "id": "P3-luk-threshold",
+   "lazy": "PASS",
+   "spec": {
+    "kind": "threshold",
+    "threshold": "1 (a+b)"
+   },
+   "witnessed_points": 3,
+   "witnesses": [
+    {
+     "A": "1/4",
+     "B": "0",
+     "input": "(5/8, 5/8)",
+     "kind": "value-divergence",
+     "op": "evaluate at generated probes"
+    }
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "carrier": {
+    "G": "union, concatenation, star",
+    "V": "regular languages over an alphabet",
+    "claim_line": 14,
+    "file": "cs.py",
+    "id": 44,
+    "key": "KLEENE",
+    "line": 4,
+    "slot": "forces",
+    "theta": "automaton state count"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "_lang_eq",
+      "check"
+     ],
+     "end": 85,
+     "file": "cs.py",
+     "helpers_in_file": {
+      "_lang_eq": {
+       "end": 70,
+       "file": "cs.py",
+       "line": 64
+      }
+     },
+     "line": 74,
+     "name": "kleene_star_fixpoint",
+     "returned_tier": "CONDITIONAL"
+    }
+   ],
+   "claim_fragment": "a* = 1 + a a*, idempotency, and a denesting identity ",
+   "clauses_priced": [
+    "a* = 1 + a a*",
+    "idempotency a+a=a",
+    "denesting (a+b)* = (a* b*)*"
+   ],
+   "cut": "regular languages over {a,b}; product-automaton emptiness decides the unbounded equality, bounded matcher corroborates",
+   "full_claim": "a* = 1 + a a*, idempotency, and a denesting identity decided by NFA language comparison (bounded word length, stated)",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "lhs": true,
+      "probe": "word 'a'*5",
+      "rhs": true,
+      "side": "below"
+     },
+     {
+      "lhs": true,
+      "probe": "word 'a'*6",
+      "rhs": true,
+      "side": "on-boundary"
+     },
+     {
+      "lhs": true,
+      "probe": "word 'a'*7",
+      "rhs": true,
+      "side": "above"
+     },
+     {
+      "lhs": true,
+      "probe": "word 'a'*8",
+      "rhs": true,
+      "side": "above"
+     }
+    ],
+    "divergences": [],
+    "route1_product_emptiness": [
+     {
+      "identity": "a* = 1 + a a*",
+      "mismatch_word": null,
+      "product_states": 4
+     },
+     {
+      "identity": "a + a = a",
+      "mismatch_word": null,
+      "product_states": 3
+     },
+     {
+      "identity": "(a+b)* = (a* b*)*",
+      "mismatch_word": null,
+      "product_states": 3
+     }
+    ],
+    "route2_direct_matcher_bounded": [
+     {
+      "identity": "a* = 1 + a a*",
+      "mismatch_word": null,
+      "words_checked": 511
+     },
+     {
+      "identity": "a + a = a",
+      "mismatch_word": null,
+      "words_checked": 511
+     },
+     {
+      "identity": "(a+b)* = (a* b*)*",
+      "mismatch_word": null,
+      "words_checked": 511
+     }
+    ],
+    "routes_agree": true,
+    "witnessed_points": 1533
+   },
+   "id": "F-sample-00-cs.py",
+   "index": 0,
+   "missing_op": null,
+   "note": "check bills CONDITIONAL (bound stated); v2 route 1 removes the bound for these identities \u2014 emptiness of the symmetric difference is decided, not sampled",
+   "ops_enumerated": [
+    {
+     "citation": "checks/cs.py:64 _lang_eq; :74-85 kleene_star_fixpoint",
+     "op": "NFA language comparison _lang_eq (bounded \u22646 in check)"
+    },
+    {
+     "citation": "checks/cs.py:8 _nfa; :44 _accepts",
+     "op": "word acceptance _accepts / Thompson _nfa"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "regular expressions over {a,b}",
+     "invariant_broken": "star fixpoint language equality",
+     "name": "rhs star dropped: a* vs 1+a",
+     "reading": "product mismatch word: 'aa'"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's bounded comparison, words \u22646 over {a,b}",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "local firing; reachability",
+    "V": "markings of a place/transition net",
+    "claim_line": 275,
+    "file": "cs.py",
+    "id": 72,
+    "key": "PETRI",
+    "line": 265,
+    "slot": "forces",
+    "theta": "place invariants \u2014 conservation laws"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "all",
+      "any",
+      "check",
+      "len",
+      "range",
+      "set",
+      "sum",
+      "tuple"
+     ],
+     "end": 319,
+     "file": "cs.py",
+     "helpers_in_file": {},
+     "line": 292,
+     "name": "petri_invariant_conservation",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "x.C = 0 invariant; token count conserved across all ",
+   "clauses_priced": [
+    "x.C = 0 invariant",
+    "token count conserved across all reachable markings",
+    "no deadlock in this net (reachable cut)"
+   ],
+   "cut": "markings reachable from (3,0); finite complete enumeration (4 markings) plus column-sum invariant",
+   "full_claim": "x.C = 0 invariant; token count conserved across all reachable markings by exhaustive BFS; no deadlock in this net",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "enabled": [
+       false,
+       false
+      ],
+      "probe": "marking (0, 0)",
+      "reachable": false,
+      "side": "both transitions refuse (outside reachable domain)"
+     },
+     {
+      "enabled": [
+       false,
+       true
+      ],
+      "probe": "marking (0, 3)",
+      "reachable": true,
+      "side": "produce refuses, consume admits"
+     },
+     {
+      "enabled": [
+       true,
+       false
+      ],
+      "probe": "marking (3, 0)",
+      "reachable": true,
+      "side": "produce admits, consume refuses"
+     },
+     {
+      "enabled": [
+       true,
+       false
+      ],
+      "probe": "marking (1, 0)",
+      "reachable": false,
+      "side": "enablement threshold: 1 token admits produce"
+     }
+    ],
+    "conserved": true,
+    "deadlock_free": true,
+    "divergences": [],
+    "reachable_markings": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "route2_column_sums": [
+     0,
+     0
+    ],
+    "routes_agree": true,
+    "witnessed_points": 8,
+    "xC": [
+     0,
+     0
+    ]
+   },
+   "id": "F-sample-01-cs.py",
+   "index": 1,
+   "missing_op": null,
+   "note": "marking (0,0) deadlocks but is outside the claim's reachable domain (claim text scopes to reachable markings); named as boundary probe, not a witness",
+   "ops_enumerated": [
+    {
+     "citation": "checks/cs.py:292-319 petri_invariant_conservation",
+     "op": "place-invariant product x.C (integer matrix product)"
+    },
+    {
+     "citation": "checks/cs.py:292-319 (pre/post/C, frontier loop)",
+     "op": "transition enablement + firing; BFS reachability"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "integer place-invariant candidates",
+     "invariant_broken": "x.C = 0",
+     "name": "candidate invariant x=(1,0)",
+     "reading": "x.C = (-1, 1)"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's exhaustive BFS from M=(3,0)",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "Dempster's combination rule, normalizing conflict away",
+    "V": "basic probability assignments over SETS of hypotheses",
+    "claim_line": 56,
+    "file": "evidence.py",
+    "id": 75,
+    "key": "DEMPSTER_SHAFER",
+    "line": 45,
+    "slot": "forces",
+    "theta": "the belief-plausibility interval"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "Bel",
+      "BelV",
+      "Fr",
+      "Pl",
+      "PlV",
+      "abs",
+      "all",
+      "check",
+      "combine",
+      "set",
+      "sorted",
+      "sum",
+      "tuple"
+     ],
+     "end": 96,
+     "file": "evidence.py",
+     "helpers_in_file": {},
+     "line": 66,
+     "name": "dempster_shafer_zadeh",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "Bel <= Pl; vacuous BPA yields [0,1]; classical ",
+   "clauses_priced": [
+    "Bel <= Pl",
+    "vacuous BPA yields [0,1] (proper nonempty A cut)",
+    "classical probability recovered on singletons"
+   ],
+   "cut": "BPAs over {a,b,c} (grid denominator 5, 462 BPAs x 8 sets) + term-inclusion construction; [0,1] clause on proper nonempty A (A=empty and A=frame are definitional degenerates [0,0]/[1,1], probed and named)",
+   "full_claim": "Bel <= Pl; vacuous BPA yields [0,1]; classical probability recovered on singletons",
+   "gloss_outside_V": [],
+   "hunt": {
+    "bel_le_pl_counterexample": null,
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "A=()",
+      "side": "empty",
+      "vacuous_interval": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "probe": "A=('a',)",
+      "side": "singleton",
+      "vacuous_interval": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "probe": "A=('a', 'b')",
+      "side": "proper",
+      "vacuous_interval": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "probe": "A=('a', 'b', 'c')",
+      "side": "full",
+      "vacuous_interval": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "probe": "combine at K=9999/10000",
+      "reading": "admits; tumor mass 1",
+      "side": "below K=1 refusal edge"
+     },
+     {
+      "probe": "combine at K=1 (total conflict)",
+      "reading": "REFUSED",
+      "side": "on refusal edge"
+     }
+    ],
+    "bpas_grid": 462,
+    "divergences": [],
+    "route2_term_inclusion": true,
+    "singleton_recovery_ok": true,
+    "vacuous_intervals": {
+     "('a', 'b')": [
+      "0",
+      "1"
+     ],
+     "('a', 'b', 'c')": [
+      "1",
+      "1"
+     ],
+     "('a', 'c')": [
+      "0",
+      "1"
+     ],
+     "('a',)": [
+      "0",
+      "1"
+     ],
+     "('b', 'c')": [
+      "0",
+      "1"
+     ],
+     "('b',)": [
+      "0",
+      "1"
+     ],
+     "('c',)": [
+      "0",
+      "1"
+     ],
+     "()": [
+      "0",
+      "0"
+     ]
+    },
+    "witnessed_points": 3864,
+    "zadeh_K_exact": "9999/10000",
+    "zadeh_tumor": "1"
+   },
+   "id": "F-sample-02-evidence.py",
+   "index": 2,
+   "missing_op": null,
+   "note": "two findings inside the cited check: (1) the singleton-recovery clause is not read by any operation in dempster_shafer_zadeh \u2014 v2 prices it directly; (2) the check's prose string bills K=0.9998, exact recompute gives K=9999/10000 (prose number, not a billed claim; verdict unchanged)",
+   "ops_enumerated": [
+    {
+     "citation": "checks/evidence.py:66-96 dempster_shafer_zadeh",
+     "op": "Bel(A)=sum over B subset A; Pl(A)=sum over B meeting A"
+    },
+    {
+     "citation": "checks/evidence.py:66-96 (combine, K)",
+     "op": "Dempster combine with conflict normalization 1/(1-K)"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "BPAs over frame {a,b,c}",
+     "invariant_broken": "Bel <= Pl",
+     "name": "Bel/Pl definitions swapped",
+     "reading": "swapped Bel>Pl at A in [('a',), ('b',), ('c',), ('a', 'b'), ('a', 'c'), ('b', 'c')]"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's sample BPA, A in {(a),(b),(a,b)}; vacuous at A=(a)",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "the decoherence functional; probabilities inside consistent families",
+    "V": "families of projector sequences (histories)",
+    "claim_line": 90,
+    "file": "interpretations.py",
+    "id": 81,
+    "key": "HISTORIES",
+    "line": 79,
+    "slot": "forces",
+    "theta": "consistency: off-diagonal decoherence functional = 0"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "C",
+      "abs",
+      "all",
+      "check",
+      "sum"
+     ],
+     "end": 107,
+     "file": "interp.py",
+     "helpers_in_file": {},
+     "line": 80,
+     "name": "consistent_histories_qubit",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "off-diagonals exactly zero for the same-basis qubit ",
+   "clauses_priced": [
+    "off-diagonals exactly zero for the same-basis qubit family",
+    "diagonal probabilities additive and Born"
+   ],
+   "cut": "billed domain: same-basis projector families with the evolution operation U the histories mechanism admits (C=P U P in the check's own code). HEALTHY on the check's U=identity surface cut; CANCER on the billed domain \u2014 the U=I restriction is stated nowhere in the claim or carrier V/G/theta",
+   "full_claim": "off-diagonals exactly zero for the same-basis qubit family; diagonal probabilities additive and Born",
+   "gloss_outside_V": [],
+   "hunt": {
+    "born_diagonal_ok": true,
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "U=I (trivial evolution)",
+      "reading": "all 12 off-diagonals exactly 0",
+      "side": "surface cut"
+     },
+     {
+      "probe": "U=rot(3/5,4/5), same projectors both times",
+      "reading": "off-diagonal witness in divergences",
+      "side": "across the trivial-evolution boundary"
+     },
+     {
+      "probe": "second-time projectors rotated (plant)",
+      "reading": "off-diagonals nonzero: [((0, 0), (1, 0), '144/625'), ((0, 1), (1, 1), '-144/625'), ((1, 0), (0, 0), '144/625')]",
+      "side": "across the same-basis boundary"
+     }
+    ],
+    "divergence_count": 24,
+    "divergences": [
+     {
+      "D": "-144/625",
+      "U": "rot(3/5,4/5)",
+      "h": [
+       0,
+       0
+      ],
+      "k": [
+       1,
+       0
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     },
+     {
+      "D": "144/625",
+      "U": "rot(3/5,4/5)",
+      "h": [
+       0,
+       1
+      ],
+      "k": [
+       1,
+       1
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     },
+     {
+      "D": "-144/625",
+      "U": "rot(3/5,4/5)",
+      "h": [
+       1,
+       0
+      ],
+      "k": [
+       0,
+       0
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     },
+     {
+      "D": "144/625",
+      "U": "rot(3/5,4/5)",
+      "h": [
+       1,
+       1
+      ],
+      "k": [
+       0,
+       1
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     },
+     {
+      "D": "-144/845",
+      "U": "rot(5/13,12/13)",
+      "h": [
+       0,
+       0
+      ],
+      "k": [
+       1,
+       0
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     },
+     {
+      "D": "144/845",
+      "U": "rot(5/13,12/13)",
+      "h": [
+       0,
+       1
+      ],
+      "k": [
+       1,
+       1
+      ],
+      "psi": [
+       "3/5",
+       "4/5"
+      ]
+     }
+    ],
+    "route2_float_reproduction_offdiag_max": 0.0,
+    "surface_U_identity_offdiag_zero": true,
+    "witnessed_points": 256
+   },
+   "id": "F-sample-03-interpretations.py",
+   "index": 3,
+   "missing_op": null,
+   "note": "exact rational witness (Pythagorean psi, rational rotation U); the float surface route agrees on U=I, which is exactly the surface cut the lazy arm prices",
+   "ops_enumerated": [
+    {
+     "citation": "checks/interp.py:80-107 consistent_histories_qubit",
+     "op": "history operator C(a1,a2)=P[a2] U P[a1]"
+    },
+    {
+     "citation": "checks/interp.py:80-107 (D dict, consistent, probs)",
+     "op": "decoherence functional D(h,k)=Tr(C_h rho C_k^dagger), 16 history pairs"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "two-time qubit histories, projector families",
+     "invariant_broken": "off-diagonal D = 0",
+     "name": "second-time basis rotated on the U=I cut",
+     "reading": "4 nonzero off-diagonals"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's cut: U=identity, psi angle 0.3 (float), tolerance 1e-12",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "CANCER"
+  },
+  {
+   "carrier": {
+    "G": "NOT = cyclic shift of order n; AND=min; OR=max",
+    "V": "{0, 1/(n-1), ..., 1} \u2014 n equally spaced values",
+    "claim_line": 4,
+    "file": "manyvalued.py",
+    "id": 23,
+    "key": "POST_N",
+    "line": 4,
+    "slot": "insight",
+    "theta": "1.0"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "Fr",
+      "check",
+      "laws",
+      "max",
+      "min",
+      "neg4",
+      "post",
+      "range",
+      "sum",
+      "tuple"
+     ],
+     "end": 230,
+     "file": "logic.py",
+     "helpers_in_file": {},
+     "line": 209,
+     "name": "post_cyclic",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "At n=2 the cycle IS classical negation and all  15 laws return;",
+   "clauses_priced": [
+    "at n=2 the cycle IS classical negation",
+    "all 15 laws return at n=2",
+    "NOT has order exactly n"
+   ],
+   "cut": "V2={0,1} complete enumeration for the n=2 identity; order=n by n-cycle construction, enumerated n=2..6 all starts. Mechanism identity priced on V2 operations; rotation and mirror diverge only at n>2, outside the billed n=2 domain",
+   "full_claim": "Negation generalized from a mirror to a rotation: NOT^n is the identity. At n=2 the cycle IS classical negation and all 15 laws return; for n>2 the value-reading LNC/LEM die at interior points because a rotation is not a complement.",
+   "gloss_outside_V": [
+    "rotation-vs-mirror mechanism gloss (priced as operation tables on V2, named in cut)"
+   ],
+   "hunt": {
+    "and_or_tables": true,
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "n=2, all values",
+      "reading": "15/15 laws, tables classical",
+      "side": "billed domain"
+     },
+     {
+      "probe": "n=3, v=1/2",
+      "reading": "min(v,NOT v)=1/2 (LNC value reading fails: != 0); max(v,NOT v)=1 (LEM value reading holds here: == 1)",
+      "side": "across the n=2 boundary"
+     },
+     {
+      "probe": "n=4, v=1/3",
+      "reading": "min(v,NOT v)=1/3 != 0; max(v,NOT v)=2/3 != 1 (both value readings fail)",
+      "side": "across the n=2 boundary"
+     }
+    ],
+    "divergences": [],
+    "laws_15_of_15": true,
+    "not_table_classical": true,
+    "order_n_2_to_6_all_starts": true,
+    "route2_value_readings": true,
+    "witnessed_points": 43
+   },
+   "id": "F-sample-04-manyvalued.py",
+   "index": 4,
+   "missing_op": null,
+   "note": "designation and value readings of LNC/LEM coincide at n=2 and split at n=3 (probe) \u2014 the boundary the insight itself names",
+   "ops_enumerated": [
+    {
+     "citation": "checks/logic.py:209-230 post_cyclic",
+     "op": "cyclic NOT (index+1 mod n), AND=min, OR=max"
+    },
+    {
+     "citation": "carrierlib/finite.py:18 laws",
+     "op": "15-law enumeration laws(V,neg,AND,OR,D)"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "maps V2->V2 with min/max",
+     "invariant_broken": "15 classical laws at n=2",
+     "name": "NOT mutated to identity on V2",
+     "reading": "laws drop to 9/15"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's n=4 order + n=2 law count + interior witness at 1/3",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "the Ito integral (left endpoints, non-anticipating); Ito's lemma",
+    "V": "adapted processes on filtered probability spaces",
+    "claim_line": 255,
+    "file": "mathematical.py",
+    "id": 58,
+    "key": "ITO",
+    "line": 245,
+    "slot": "forces",
+    "theta": "quadratic variation [W,W]_t = t"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "abs",
+      "check"
+     ],
+     "end": 95,
+     "file": "math2.py",
+     "helpers_in_file": {},
+     "line": 73,
+     "name": "ito_quadratic_variation",
+     "returned_tier": "EMPIRICAL"
+    }
+   ],
+   "claim_fragment": "quadratic variation = t, W^2-t a martingale, isometry \u2014 ",
+   "clauses_priced": [
+    "quadratic variation = t",
+    "W^2-t a martingale",
+    "Ito isometry"
+   ],
+   "cut": "discrete Gaussian increments: E[QV]=t, Var=2t^2/N, martingale step and isometry exact for every N; pathwise QV->t priced EMPIRICAL (seeded MC + exact variance rate), as the claim's own 4-sigma billing states",
+   "full_claim": "quadratic variation = t, W^2-t a martingale, isometry \u2014 1500 paths, 4-sigma bounds from measured spread",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "N=1, single increment dW=2 (dt=1)",
+      "reading": "pathwise QV=4 != t=1; Var_QV=2 (maximal spread) \u2014 pathwise equality is not the billed reading, the 4-sigma bound is",
+      "side": "coarsest grid"
+     },
+     {
+      "probe": "t=0",
+      "reading": "QV=0=t, W^2-t=0: reading produced, agrees",
+      "side": "degenerate boundary"
+     },
+     {
+      "probe": "N=2000 vs N=10",
+      "reading": "Var_QV=2/N exactly: 1/5 at N=10, 1/1000 at N=2000",
+      "side": "refinement boundary"
+     }
+    ],
+    "divergences": [],
+    "route1_exact_moments": [
+     {
+      "E_QV": "1",
+      "E_W2": "1",
+      "N": 1,
+      "Var_QV": "2",
+      "isometry_gap": "0",
+      "martingale_step_gap": "0"
+     },
+     {
+      "E_QV": "1",
+      "E_W2": "1",
+      "N": 2,
+      "Var_QV": "1",
+      "isometry_gap": "0",
+      "martingale_step_gap": "0"
+     },
+     {
+      "E_QV": "1",
+      "E_W2": "1",
+      "N": 10,
+      "Var_QV": "1/5",
+      "isometry_gap": "0",
+      "martingale_step_gap": "0"
+     },
+     {
+      "E_QV": "1",
+      "E_W2": "1",
+      "N": 2000,
+      "Var_QV": "1/1000",
+      "isometry_gap": "0",
+      "martingale_step_gap": "0"
+     }
+    ],
+    "route2_monte_carlo": {
+     "isometry_within_4se": true,
+     "martingale_mean": -0.0704,
+     "martingale_within_4se": true,
+     "qv_mean": 1.0003,
+     "qv_std": 0.0322,
+     "qv_within_4se": true,
+     "route": "numpy default_rng(6), 1500 paths, N=2000"
+    },
+    "routes_agree": true,
+    "witnessed_points": 4500
+   },
+   "id": "F-sample-05-mathematical.py",
+   "index": 5,
+   "missing_op": null,
+   "note": "v2 strengthens the check's EMPIRICAL reading: the expectation clauses are exact identities in the discrete model, not measurements",
+   "ops_enumerated": [
+    {
+     "citation": "checks/math2.py:73-95 ito_quadratic_variation",
+     "op": "simulate increments, QV=sum dW^2, W=cumsum, martingale/isometry means with 4-sigma bounds"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "Brownian increments, polynomial f(W)",
+     "invariant_broken": "conditional-expectation step = 0",
+     "name": "wrong Ito correction: W^3 - t billed martingale",
+     "reading": "step gap 3*W_k*dt = 3/20 at W_k=1/2, dt=1/10 (correct correction is -3tW)"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's Monte Carlo: 1500 paths, N=2000, 4-sigma from measured spread",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut (exact moments) / EMPIRICAL (pathwise limit)",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "wedge product; exterior derivative d",
+    "V": "antisymmetric multilinear k-forms",
+    "claim_line": 266,
+    "file": "mathematical.py",
+    "id": 59,
+    "key": "EXTERIOR",
+    "line": 266,
+    "slot": "insight",
+    "theta": "d^2 = 0 \u2014 the nilpotency identity"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "check",
+      "rpoly",
+      "sum"
+     ],
+     "end": 297,
+     "file": "math1.py",
+     "helpers_in_file": {},
+     "line": 272,
+     "name": "exterior_d_squared_zero",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "Symmetric second partials meet antisymmetric wedges and  cancel identically: d^2=0 is bookkeeping, not physics.",
+   "clauses_priced": [
+    "d(d omega) = 0 identically (smooth cut)",
+    "Stokes on the unit square exactly"
+   ],
+   "cut": "smooth forms: exhaustive monomial basis degree<=3 (linearity extends to all polynomial forms) + sympy route; Clairaut premise (C^2) named as theta \u2014 the non-C^2 probe sits outside the smooth billed domain",
+   "full_claim": "Symmetric second partials meet antisymmetric wedges and cancel identically: d^2=0 is bookkeeping, not physics. Stokes then unifies every classical integral theorem into one equation, and the failures of local-to-global exactness are precisely the holes.",
+   "gloss_outside_V": [
+    "'bookkeeping, not physics' \u2014 interpretive gloss, no operation set; unpriced"
+   ],
+   "hunt": {
+    "basis_forms": 60,
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "polynomial (smooth) forms, monomial basis",
+      "reading": "d^2 coefficient 0 on all basis forms",
+      "side": "inside smooth domain"
+     },
+     {
+      "probe": "f=xy(x^2-y^2)/(x^2+y^2) at origin",
+      "reading": "pointwise mixed partials differ ({'f_xy(0,0)': '-1', 'f_yx(0,0)': '1', 'pointwise_d2_coeff': '2'}); smooth d^2 operation refuses (df components not C^1 there) \u2014 no reading in the smooth cut, divergence in the pointwise-partials reading",
+      "side": "across the C^2 boundary"
+     }
+    ],
+    "clairaut_boundary": {
+     "f_xy(0,0)": "-1",
+     "f_yx(0,0)": "1",
+     "pointwise_d2_coeff": "2"
+    },
+    "divergences": [],
+    "route1_monomial_basis_degree_le_3": true,
+    "route2_sympy_random_form": true,
+    "stokes_exact_pairs": true,
+    "witnessed_points": 63
+   },
+   "id": "F-sample-06-mathematical.py",
+   "index": 6,
+   "missing_op": null,
+   "note": "the check reads one random form; v2 reads the whole monomial basis, which by linearity decides every polynomial form on the cut",
+   "ops_enumerated": [
+    {
+     "citation": "checks/math1.py:272-297 exterior_d_squared_zero",
+     "op": "exterior derivative d on polynomial 1-forms; d^2 coefficient via mixed partials and wedge antisymmetry"
+    },
+    {
+     "citation": "checks/math1.py:272-297 (unit square)",
+     "op": "Stokes: area integral of curl vs boundary line integral"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "polynomial 1-forms degree<=3",
+     "invariant_broken": "d^2 = 0 cancellation",
+     "name": "wedge antisymmetry broken (symmetric signs)",
+     "reading": "12 basis forms give nonzero d^2 coefficient"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's single random polynomial 1-form (seed 4) + one Stokes pair",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "K + 4 + Lob axiom",
+    "V": "NECS(P) = 'PA proves P'; frames transitive + conversely well-founded",
+    "claim_line": 74,
+    "file": "modal.py",
+    "id": 19,
+    "key": "MODAL_GL",
+    "line": 74,
+    "slot": "insight",
+    "theta": "proof depth; well-foundedness of provability"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "check",
+      "irreflexive",
+      "modal_forced",
+      "transitive"
+     ],
+     "end": 74,
+     "file": "modal.py",
+     "helpers_in_file": {},
+     "line": 67,
+     "name": "GL_lob_on_finite_strict_orders",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "Necessity as provability: Lob's axiom holds on exactly the  transitive conversely-well-founded frames, and T FAILS \u2014 a  system strong enough to encode itself cannot prove its own  soundness.",
+   "clauses_priced": [
+    "Lob's axiom holds on exactly the transitive conversely-well-founded frames",
+    "T FAILS on GL frames"
+   ],
+   "closing_route": "price the Segerberg characterization as a three-match external formal claim (statement / proof / exposition) or restrict the billing to finite frames; the finite cut is closed either way",
+   "cut": "finite frames n<=4: Lob-valid frames are exactly the transitive irreflexive frames (counts per n in hunt), two evaluators agree; T fails with exhibited counterexample. The billed 'exactly' over all frames needs the infinite-frame direction",
+   "full_claim": "Necessity as provability: Lob's axiom holds on exactly the transitive conversely-well-founded frames, and T FAILS \u2014 a system strong enough to encode itself cannot prove its own soundness. The finite frames below exhibit both facts.",
+   "gloss_outside_V": [
+    "'a system strong enough to encode itself cannot prove its own soundness' \u2014 arithmetical gloss (Solovay/Godel), no frame operation; unpriced here"
+   ],
+   "hunt": {
+    "T_counterexample_on_GL_frame": {
+     "n": 1,
+     "succ": [
+      0
+     ],
+     "valuation": 0,
+     "world": 0
+    },
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "chain 0->1->2 (transitive, irreflexive)",
+      "reading": "Lob valid: True",
+      "side": "inside GL shape"
+     },
+     {
+      "probe": "same chain + reflexive loop at 0",
+      "reading": "Lob valid: False",
+      "side": "across irreflexivity boundary"
+     },
+     {
+      "probe": "infinite descending chain (N, >)",
+      "reading": "transitive + irreflexive but not conversely well-founded; finite hunt gives no reading \u2014 named missing operation",
+      "side": "outside finite cut"
+     }
+    ],
+    "divergences": [],
+    "frame_counts_by_n": {
+     "1": {
+      "frames": 2,
+      "gl_shape": 1,
+      "lob_valid": 1
+     },
+     "2": {
+      "frames": 16,
+      "gl_shape": 3,
+      "lob_valid": 3
+     },
+     "3": {
+      "frames": 512,
+      "gl_shape": 19,
+      "lob_valid": 19
+     },
+     "4": {
+      "frames": 65536,
+      "gl_shape": 219,
+      "lob_valid": 219
+     }
+    },
+    "lob_valid_iff_gl_shape_n_le_4": true,
+    "route2_evaluators_agree": true,
+    "witnessed_points": 66066
+   },
+   "id": "F-sample-07-modal.py",
+   "index": 7,
+   "missing_op": "validity hunt over infinite frames / the Segerberg direction (Lob-valid => transitive + conversely well-founded) beyond finite frames; finite transitive+irreflexive coincides with CWF only because finite frames have no infinite descending chains",
+   "note": "the cited check prices only the forced direction (Lob on GL frames) plus T failure; v2 also prices the converse direction on the finite cut and extends it to n=4",
+   "ops_enumerated": [
+    {
+     "citation": "checks/modal.py:67-74 GL_lob_on_finite_strict_orders; carrierlib/finite.py:111 modal_forced",
+     "op": "modal_forced: formula true at every world of every filtered frame under every valuation (n<=3 in check)"
+    },
+    {
+     "citation": "carrierlib/finite.py:126-131",
+     "op": "frame filters transitive / irreflexive"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "frames n=3, transitive filter",
+     "invariant_broken": "Lob forced on the filtered class",
+     "name": "frame filter drops irreflexivity",
+     "reading": "transitive countermodel succ=[1, 0, 0]"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's finite cut: Lob forced on transitive irreflexive frames n<=3; T not forced there",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut (finite exactness n<=4, T failure) / OPEN (unbounded exactness)",
+   "verdict": "OPEN"
+  },
+  {
+   "carrier": {
+    "G": "BOX=all successors DIA=any; filters on R",
+    "V": "listed W, listed R, atoms p,q",
+    "claim_line": 68,
+    "file": "process.py",
+    "id": 89,
+    "key": "MODAL_ATLAS",
+    "line": 58,
+    "slot": "forces",
+    "theta": "valid on every world of every passing frame under every val"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "_frame_stats",
+      "check",
+      "dict",
+      "str"
+     ],
+     "end": 160,
+     "file": "process.py",
+     "helpers_in_file": {
+      "_frame_stats": {
+       "end": 153,
+       "file": "process.py",
+       "line": 131
+      }
+     },
+     "line": 157,
+     "name": "modal_frame_counts",
+     "returned_tier": "FORCED"
+    },
+    {
+     "calls": [
+      "all",
+      "box",
+      "check"
+     ],
+     "end": 170,
+     "file": "process.py",
+     "helpers_in_file": {},
+     "line": 164,
+     "name": "modal_gl_lob_t",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "frame counts n=1..3 are 530/69/34/8/353/23",
+   "clauses_priced": [
+    "frame counts n=1..3 are 530/69/34/8/353/23"
+   ],
+   "cut": "all frames n=1..3 (530), complete enumeration by two independent representations agreeing",
+   "full_claim": "frame counts n=1..3 are 530/69/34/8/353/23",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "empty relation R={} at n=3",
+      "reading": "serial fails, GL-shape holds (transitive+irreflexive vacuously)",
+      "side": "predicate boundary"
+     },
+     {
+      "probe": "n=4 frame total 65536",
+      "reading": "outside billed domain; count changes, billing stops at n=3",
+      "side": "across the billed n<=3 bound"
+     }
+    ],
+    "divergences": [],
+    "expected": {
+     "all": 530,
+     "eq": 8,
+     "gl": 23,
+     "pre": 34,
+     "refl": 69,
+     "ser": 353
+    },
+    "route1_bitmask_counts": {
+     "all": 530,
+     "eq": 8,
+     "gl": 23,
+     "pre": 34,
+     "refl": 69,
+     "ser": 353
+    },
+    "route2_pairset_counts": {
+     "all": 530,
+     "eq": 8,
+     "gl": 23,
+     "pre": 34,
+     "refl": 69,
+     "ser": 353
+    },
+    "routes_agree": true,
+    "witnessed_points": 3180
+   },
+   "id": "F-sample-08-process.py",
+   "index": 8,
+   "missing_op": null,
+   "note": "530 = 2+16+512 reconciles with v1's F-MODAL-530; the subcounts are now priced by enumeration, not carried",
+   "ops_enumerated": [
+    {
+     "citation": "checks/process.py:131-160 _frame_stats + modal_frame_counts",
+     "op": "enumerate all frames n=1..3; apply refl/pre/eq/ser/gl filters and count"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "frames n=1..3, transitive filter",
+     "invariant_broken": "gl count = 23",
+     "name": "GL filter drops irreflexivity",
+     "reading": "transitive-only count = 186"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's _frame_stats(3) vs expected dict",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "NOT v=1-v; AND(a,b)=max(0,a+b-1); OR=min(1,a+b); IMP=min(1,1-a+b)",
+    "V": "{0, 1/2, 1} \u2014 false, indeterminate, true",
+    "claim_line": 38,
+    "file": "propositional.py",
+    "id": 2,
+    "key": "L3",
+    "line": 26,
+    "slot": "forces",
+    "theta": "1.0 \u2014 only 1 designated"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "check",
+      "k3neg"
+     ],
+     "end": 50,
+     "file": "logic.py",
+     "helpers_in_file": {},
+     "line": 48,
+     "name": "l3_fixed_point",
+     "returned_tier": "FORCED"
+    },
+    {
+     "calls": [
+      "check",
+      "laws",
+      "luk_and"
+     ],
+     "end": 44,
+     "file": "logic.py",
+     "helpers_in_file": {},
+     "line": 39,
+     "name": "l3_signature",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "NOT(1/2)=1/2 \u2014 the Liar's stable home",
+   "clauses_priced": [
+    "NOT(1/2) = 1/2"
+   ],
+   "cut": "V3 exhaustive table + linear identity 1-v=v iff v=1/2 over the rationals (sign probes both sides)",
+   "full_claim": "NOT(1/2)=1/2 \u2014 the Liar's stable home",
+   "gloss_outside_V": [
+    "'the Liar's stable home' \u2014 gloss priced as fixed-point existence/uniqueness on V3"
+   ],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "NOT(v)-v": "1",
+      "probe": "v=0",
+      "side": "at-lo"
+     },
+     {
+      "NOT(v)-v": "4/5",
+      "probe": "v=1/10",
+      "side": "inside-lo"
+     },
+     {
+      "NOT(v)-v": "0",
+      "probe": "v=1/2",
+      "side": "mid"
+     },
+     {
+      "NOT(v)-v": "-4/5",
+      "probe": "v=9/10",
+      "side": "inside-hi"
+     },
+     {
+      "NOT(v)-v": "-1",
+      "probe": "v=1",
+      "side": "at-hi"
+     }
+    ],
+    "divergences": [],
+    "fixed_points": [
+     "1/2"
+    ],
+    "not_table_V3": {
+     "0": "1",
+     "1": "0",
+     "1/2": "1/2"
+    },
+    "route2_sign_flip_across_half": true,
+    "witnessed_points": 8
+   },
+   "id": "F-sample-09-propositional.py",
+   "index": 9,
+   "missing_op": null,
+   "note": "fixed point is unique on V3 and on the whole rational interval by the linear route",
+   "ops_enumerated": [
+    {
+     "citation": "checks/logic.py:10 k3neg; :48-50 l3_fixed_point",
+     "op": "NOT v = 1-v evaluated at v=1/2 (k3neg)"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "maps V3->V3",
+     "invariant_broken": "fixed point at 1/2",
+     "name": "NOT mutated to 3-cycle on V3",
+     "reading": "no fixed points under the cycle"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's single evaluation k3neg(1/2)==1/2",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "NOT v=1-v; AND=max(0,a+b-1); OR=min(1,a+b); IMP=min(1,1-a+b)",
+    "V": "[0,1] \u2014 metric completion of the finite L_n chain",
+    "claim_line": 156,
+    "file": "propositional.py",
+    "id": 8,
+    "key": "FUZZY_LUK",
+    "line": 146,
+    "slot": "forces",
+    "theta": "1.0"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "check"
+     ],
+     "end": 138,
+     "file": "logic.py",
+     "helpers_in_file": {},
+     "line": 132,
+     "name": "fuzzy_luk_both_laws",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "LNC and LEM hold at every point of [0,1], exactly",
+   "clauses_priced": [
+    "LNC holds at every point of [0,1], exactly",
+    "LEM holds at every point of [0,1], exactly"
+   ],
+   "cut": "[0,1] continuum via linear identity in v (no case split: v+(1-v)-1 is 0 as a linear form), corroborated on a 21-point exact rational grid",
+   "full_claim": "LNC and LEM hold at every point of [0,1], exactly",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "AND_luk": "0",
+      "probe": "(a,b)=(3/8,3/8), a+b=3/4",
+      "side": "below"
+     },
+     {
+      "AND_luk": "0",
+      "probe": "(a,b)=(1/2,1/2), a+b=1",
+      "side": "on-boundary"
+     },
+     {
+      "AND_luk": "1/4",
+      "probe": "(a,b)=(5/8,5/8), a+b=5/4",
+      "side": "above"
+     },
+     {
+      "probe": "(v,1-v) for any v",
+      "reading": "a+b=1 exactly: the LNC reading sits on the max(0,.) threshold for every v",
+      "side": "on-boundary"
+     }
+    ],
+    "divergences": [],
+    "route1_linear_identity": true,
+    "route2_rational_grid_21": true,
+    "witnessed_points": 42
+   },
+   "id": "F-sample-10-propositional.py",
+   "index": 10,
+   "missing_op": null,
+   "note": "value readings (AND=0, OR=1), stronger than designation readings; both hold",
+   "ops_enumerated": [
+    {
+     "citation": "checks/logic.py:132-138 fuzzy_luk_both_laws",
+     "op": "symbolic Max(0,v+(1-v)-1), Min(1,v+(1-v))"
+    },
+    {
+     "citation": "checks/logic.py:11-12 luk_and/luk_or; carrier propositional.py:149 G",
+     "op": "AND=max(0,a+b-1), OR=min(1,a+b), NOT=1-v"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "t-norms on [0,1] with NOT=1-v",
+     "invariant_broken": "LNC value reading AND(v,1-v)=0",
+     "name": "AND mutated to min (Godel t-norm)",
+     "reading": "min(v,1-v)!=0 at 19 grid points, e.g. v=1/20"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's sympy simplification",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut",
+   "verdict": "HEALTHY"
+  },
+  {
+   "carrier": {
+    "G": "NOT v=1-v; AND=max(0,a+b-1); OR=min(1,a+b); IMP=min(1,1-a+b)",
+    "V": "[0,1] \u2014 metric completion of the finite L_n chain",
+    "claim_line": 146,
+    "file": "propositional.py",
+    "id": 8,
+    "key": "FUZZY_LUK",
+    "line": 146,
+    "slot": "insight",
+    "theta": "1.0"
+   },
+   "cited_checks": [
+    {
+     "calls": [
+      "check"
+     ],
+     "end": 138,
+     "file": "logic.py",
+     "helpers_in_file": {},
+     "line": 132,
+     "name": "fuzzy_luk_both_laws",
+     "returned_tier": "FORCED"
+    }
+   ],
+   "claim_fragment": "The unique continuous t-norm that keeps BOTH LNC and LEM on",
+   "clauses_priced": [
+    "Lukasiewicz keeps both laws on [0,1] (priced in F-sample-10, HEALTHY)",
+    "the unique continuous t-norm keeping both laws (literal billing)"
+   ],
+   "closing_route": "restate the billing to uniqueness up to order-isomorphism and price Mostert-Shields three-match; the literal billing is decided by the rival witness",
+   "cut": "literal uniqueness billing: a distinct continuous t-norm (Yager p=1/2) keeps both laws on [0,1] and diverges operationally at (3/4,3/4). The isomorphism-scoped reading \u2014 unique continuous nilpotent t-norm up to order-isomorphism (Mostert-Shields) \u2014 is the healthy scoped version and stays PRESUMED until priced as a three-match external formal claim",
+   "full_claim": "The unique continuous t-norm that keeps BOTH LNC and LEM on the whole interval: v+(1-v)-1=0 and v+(1-v)=1 identically. Classical law-keeping extended to a continuum, at the price of idempotence.",
+   "gloss_outside_V": [],
+   "hunt": {
+    "both_refused": 0,
+    "boundary_probes": [
+     {
+      "probe": "Yager p=1 (= Lukasiewicz)",
+      "reading": "laws hold: True",
+      "side": "on-boundary"
+     },
+     {
+      "probe": "Yager p=2, v=1/2",
+      "reading": "T(1/2,1/2)=0.2929 != 0 (laws fail)",
+      "side": "above p=1 boundary"
+     },
+     {
+      "probe": "Yager p=1/2, v=1/2 and v=1/4",
+      "reading": "T(v,1-v)=0 exactly (squared-sum identity); rival keeps both laws and diverges at (3/4,3/4)",
+      "side": "below p=1 boundary"
+     }
+    ],
+    "divergences": [
+     {
+      "LEM": "S(v,1-v)=1 for all v (dual conorm), same square",
+      "LNC": "T(v,1-v)=0 for all v: (sqrt(1-v)+sqrt(v))^2 = 1+2*sqrt(v(1-v)) >= 1",
+      "T(3/4,3/4)": "0",
+      "lukasiewicz(3/4,3/4)": "1/2",
+      "rival": "Yager t-norm p=1/2 (continuous)"
+     }
+    ],
+    "family_readings": {
+     "hamacher_p2": false,
+     "lukasiewicz": true,
+     "min": false,
+     "ordinal_luk_min": false,
+     "ordinal_luk_product": false,
+     "ordinal_min_luk": false,
+     "product": false,
+     "yager_p0.5": true,
+     "yager_p1": true,
+     "yager_p2": false,
+     "yager_p4": false
+    },
+    "rival_witness_exact": {
+     "LEM": "S(v,1-v)=1 for all v (dual conorm), same square",
+     "LNC": "T(v,1-v)=0 for all v: (sqrt(1-v)+sqrt(v))^2 = 1+2*sqrt(v(1-v)) >= 1",
+     "T(3/4,3/4)": "0",
+     "lukasiewicz(3/4,3/4)": "1/2",
+     "rival": "Yager t-norm p=1/2 (continuous)"
+    },
+    "rivals_in_families_hunted": [
+     "yager_p0.5"
+    ],
+    "witnessed_points": 462
+   },
+   "id": "F-sample-11-propositional.py",
+   "index": 11,
+   "missing_op": null,
+   "note": "the lazy arm PASSes this entry on the Luk surface reading \u2014 surface agreement billed past the operation set; the rival hunt is the v2 operation the cited check does not perform",
+   "ops_enumerated": [
+    {
+     "citation": "checks/logic.py:132-138 fuzzy_luk_both_laws",
+     "op": "Luk law check (symbolic) \u2014 prices the Luk side only"
+    },
+    {
+     "citation": "carriers/propositional.py:158-160 breaks",
+     "op": "uniqueness over continuous t-norms: carrier breaks cite Mostert-Shields classification, PRESUMED"
+    },
+    {
+     "citation": "scanner_v2.py hunt_fuzzy_unique (v2 operation)",
+     "op": "rival hunt: continuous t-norm families evaluated against LNC/LEM with dual conorm, NOT=1-v"
+    }
+   ],
+   "plants": [
+    {
+     "flipped": true,
+     "in_space": "continuous t-norms with NOT=1-v",
+     "invariant_broken": "both laws on [0,1]",
+     "name": "product t-norm as rival candidate",
+     "reading": "product fails LNC at interior v (v(1-v)!=0); hunt detects rival failure"
+    }
+   ],
+   "surface": {
+    "agree": true,
+    "cut": "check's symbolic Luk law reading",
+    "lazy": "PASS"
+   },
+   "tier": "FORCED-on-cut (rival witness exact; Luk laws) / PRESUMED (uniqueness up to order-isomorphism, per the carrier's own breaks tier)",
+   "verdict": "CANCER"
+  }
+ ],
+ "extraction": {
+  "audit": {
+   "carrier_records": 104,
+   "pass": true,
+   "records_with_claim_and_check": 144
+  },
+  "carrier_records": 104,
+  "checks_found": 145,
+  "claims_eq": 86,
+  "claims_total": 415,
+  "finite_helpers": {
+   "_ev": {
+    "end": 94,
+    "file": "finite.py",
+    "line": 78
+   },
+   "frames": {
+    "end": 102,
+    "file": "finite.py",
+    "line": 97
+   },
+   "laws": {
+    "end": 46,
+    "file": "finite.py",
+    "line": 18
+   },
+   "ltl_ev": {
+    "end": 154,
+    "file": "finite.py",
+    "line": 138
+   },
+   "ltl_valid": {
+    "end": 163,
+    "file": "finite.py",
+    "line": 157
+   },
+   "modal_forced": {
+    "end": 123,
+    "file": "finite.py",
+    "line": 111
+   },
+   "morphism": {
+    "end": 71,
+    "file": "finite.py",
+    "line": 49
+   },
+   "valuations": {
+    "end": 108,
+    "file": "finite.py",
+    "line": 105
+   }
+  },
+  "parser_plants": {
+   "audit_after_drop": {
+    "carrier_records": 104,
+    "pass": true,
+    "records_with_claim_and_check": 143
+   },
+   "audit_base": {
+    "carrier_records": 104,
+    "pass": true,
+    "records_with_claim_and_check": 144
+   },
+   "dropped_field_flips_audit": true,
+   "naive_order_parser_flips": true,
+   "real_record": {
+    "check": "kleene_star_fixpoint",
+    "claim": "a* = 1 + a a*, idempotency, and a denesting identity decided"
+   },
+   "reorder_invariant": true
+  },
+  "sample_texts_match_v1": true,
+  "sampled": 12,
+  "v1_counts": {
+   "claims_extracted": 86,
+   "claims_total": 415,
+   "sampled": 12
+  }
+ },
+ "v1_reverify": {
+  "B1-cancer-plants": true,
+  "B2-healthy-plants": true,
+  "B3-hostile-arm": true,
+  "B3-lazy-pass-count": 5,
+  "B4-witnesses-exact": true,
+  "B5-no-vacuous-healthy": true,
+  "H3-division-witness": true
+ }
+}

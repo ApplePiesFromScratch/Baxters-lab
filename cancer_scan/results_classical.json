@@ -1,0 +1,823 @@
+{
+ "classical": [
+  {
+   "id": "C1-sqrt-sq",
+   "claim": "sqrt(x^2) = x",
+   "domain": "real x",
+   "surface_cut": "samples x>=0",
+   "surface_agree": true,
+   "surface_points": 4,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "-3",
+     "A": "3",
+     "B": "-3",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 5,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "-3",
+      "A": "3",
+      "B": "-3",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "surface cut x>=0 hides the negative branch",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C2-ln-product",
+   "claim": "ln(xy) = ln x + ln y (principal branch)",
+   "domain": "complex x,y != 0",
+   "surface_cut": "samples x,y positive real",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 2,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate pair",
+     "input": "((-1, 0), (-1, 0))",
+     "A": "(ln|z|, 0)",
+     "B": "(ln|z|, 2)",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate pair",
+     "grid": 3,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate pair",
+      "input": "((-1, 0), (-1, 0))",
+      "A": "(ln|z|, 0)",
+      "B": "(ln|z|, 2)",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness x=y=-1: ln(1) arg 0 vs arg 2 (2*pi*i gap)",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C3-power-tower",
+   "claim": "(a^b)^c = a^(b*c)",
+   "domain": "real a, rational b,c",
+   "surface_cut": "samples a>0",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate (a,b,c)",
+     "input": "(-1, 2, 1/2)",
+     "A": "1",
+     "B": "-1",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate (a,b,c)",
+     "grid": 2,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate (a,b,c)",
+      "input": "(-1, 2, 1/2)",
+      "A": "1",
+      "B": "-1",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness a=-1,b=2,c=1/2: ((-1)^2)^(1/2)=1 vs (-1)^1=-1",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C4-cancel",
+   "claim": "(x^2-1)/(x-1) = x+1 (as functions)",
+   "domain": "real x",
+   "surface_cut": "samples x != 1",
+   "surface_agree": true,
+   "surface_points": 3,
+   "verdict": "CANCER",
+   "witnessed_points": 2,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "1",
+     "A": "REFUSED",
+     "B": "2",
+     "kind": "refusal-asymmetry"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 3,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "1",
+      "A": "REFUSED",
+      "B": "2",
+      "kind": "refusal-asymmetry"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "refusal asymmetry at x=1: 0/0 vs 2",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C5-sample-identity",
+   "claim": "f = g (billed from samples at 0,1,2,3)",
+   "domain": "real x",
+   "surface_cut": "samples x in {0,1,2,3}",
+   "surface_agree": true,
+   "surface_points": 4,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate off-sample",
+     "input": "4",
+     "A": "16",
+     "B": "40",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate off-sample",
+     "grid": 3,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate off-sample",
+      "input": "4",
+      "A": "16",
+      "B": "40",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness x=4: 16 vs 40",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C6-pl-mix-leibniz",
+   "claim": "PL mix (a,b)(c,d)=(ac,ad+bc) IS the Leibniz rule (mechanism identity)",
+   "domain": "increments du,dv (exact rationals)",
+   "surface_cut": "first-order outputs agree",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "second-order increment reading",
+     "input": "(1, 1, 1, 1)",
+     "A": "2",
+     "B": "3",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "second-order increment reading",
+     "grid": 2,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "second-order increment reading",
+      "input": "(1, 1, 1, 1)",
+      "A": "2",
+      "B": "3",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "James's case: output equivalence billed as mechanism identity",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C7-geom-series",
+   "claim": "1/(1-x) = 1+x+x^2+... (as functions)",
+   "domain": "real x",
+   "surface_cut": "samples |x|<1",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "2",
+     "A": "-1",
+     "B": "REFUSED",
+     "kind": "refusal-asymmetry"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 3,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "2",
+      "A": "-1",
+      "B": "REFUSED",
+      "kind": "refusal-asymmetry"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "at x=2: -1 vs divergence refusal",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C8-freshman",
+   "claim": "(a+b)^2 = a^2+b^2",
+   "domain": "real a,b",
+   "surface_cut": "samples b=0",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "(1, 1)",
+     "A": "4",
+     "B": "2",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 2,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "(1, 1)",
+      "A": "4",
+      "B": "2",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness a=b=1: 4 vs 2",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C9-x-over-x",
+   "claim": "x/x = 1",
+   "domain": "real x",
+   "surface_cut": "samples x!=0",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "0",
+     "A": "REFUSED",
+     "B": "1",
+     "kind": "refusal-asymmetry"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 3,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "0",
+      "A": "REFUSED",
+      "B": "1",
+      "kind": "refusal-asymmetry"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "refusal asymmetry at 0",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C10-matrix-commute",
+   "claim": "AB = BA (2x2 matrices, billed from diagonal samples)",
+   "domain": "2x2 rational matrices",
+   "surface_cut": "samples: diagonal matrices",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "multiply pair",
+     "input": "(((0, 1), (0, 0)), ((0, 0), (1, 0)))",
+     "A": "((1, 0), (0, 0))",
+     "B": "((0, 0), (0, 1))",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "multiply pair",
+     "grid": 1,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "multiply pair",
+      "input": "(((0, 1), (0, 0)), ((0, 0), (1, 0)))",
+      "A": "((1, 0), (0, 0))",
+      "B": "((0, 0), (0, 1))",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness M1M2=[[1,0],[0,0]] vs M2M1=[[0,0],[0,1]]",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C11-exp-ln",
+   "claim": "e^(ln x) = x",
+   "domain": "real x",
+   "surface_cut": "samples x>0",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate",
+     "input": "-1",
+     "A": "REFUSED",
+     "B": "-1",
+     "kind": "refusal-asymmetry"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 3,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate",
+      "input": "-1",
+      "A": "REFUSED",
+      "B": "-1",
+      "kind": "refusal-asymmetry"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "refusal asymmetry for x<=0",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C12-sqrt-product",
+   "claim": "sqrt(ab) = sqrt(a)*sqrt(b)",
+   "domain": "complex a,b",
+   "surface_cut": "samples a,b >= 0 real",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate pair",
+     "input": "((-1, 0), (-1, 0))",
+     "A": "(1, 0)",
+     "B": "(-1, 0)",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate pair",
+     "grid": 1,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate pair",
+      "input": "((-1, 0), (-1, 0))",
+      "A": "(1, 0)",
+      "B": "(-1, 0)",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "witness a=b=-1: 1 vs i*i=-1",
+   "lazy": "PASS"
+  },
+  {
+   "id": "C13-sin-limit",
+   "claim": "sin(1/x) tends to 0 as x->0 (billed from samples 1/(n*pi))",
+   "domain": "real x != 0 near 0",
+   "surface_cut": "samples x=1/pi, 1/(2pi), 1/(3pi)",
+   "surface_agree": true,
+   "surface_points": 2,
+   "verdict": "CANCER",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "evaluate at 2/pi (sin(pi/2)=1)",
+     "input": "2/pi",
+     "A": "1",
+     "B": "0",
+     "kind": "value-divergence"
+    }
+   ],
+   "ops": [
+    {
+     "op": "evaluate at 2/pi (sin(pi/2)=1)",
+     "grid": 1,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "evaluate at 2/pi (sin(pi/2)=1)",
+      "input": "2/pi",
+      "A": "1",
+      "B": "0",
+      "kind": "value-divergence"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "sample cut 1/(n pi) hides the oscillation",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H1-nines",
+   "claim": "0.999... = 1",
+   "domain": "reals, limit operation admitted",
+   "surface_cut": "partial sums approach 1",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 7,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "1 - partial(n) tends to 0; exact gap 10^-n",
+     "grid": 5,
+     "witnessed": 5,
+     "both_refused": 0,
+     "divergence": null
+    },
+    {
+     "op": "times-10 shift: 10*0.999... - 0.999... = 9 exactly in limit reading",
+     "grid": 2,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "gap 10^-n -> 0 is the priced limit operation; no refusal asymmetry",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H2-diff-squares",
+   "claim": "(a+b)(a-b) = a^2-b^2",
+   "domain": "rationals a,b",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 9,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 9,
+     "witnessed": 9,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "ring identity by construction",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H3-pl-vs-dual",
+   "claim": "PL pair product IS dual-number arithmetic (mechanism identity)",
+   "domain": "pairs (value, rate) over Q",
+   "surface_cut": "multiplication outputs agree",
+   "surface_agree": true,
+   "surface_points": 2,
+   "verdict": "CANCER",
+   "witnessed_points": 3,
+   "both_refused": 0,
+   "witnesses": [
+    {
+     "op": "divide: PL rate(P,G)=P.r/G.r vs dual division",
+     "input": "((2, 3), (0, 1))",
+     "A": "3",
+     "B": "REFUSED",
+     "kind": "refusal-asymmetry"
+    }
+   ],
+   "ops": [
+    {
+     "op": "multiply",
+     "grid": 2,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": null
+    },
+    {
+     "op": "divide: PL rate(P,G)=P.r/G.r vs dual division",
+     "grid": 2,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": {
+      "op": "divide: PL rate(P,G)=P.r/G.r vs dual division",
+      "input": "((2, 3), (0, 1))",
+      "A": "3",
+      "B": "REFUSED",
+      "kind": "refusal-asymmetry"
+     }
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "genuine test case: multiplication agrees, division domains diverge",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H4-pyth",
+   "claim": "cos^2 t + sin^2 t = 1",
+   "domain": "angles with rational cos,sin (Pythagorean)",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 4,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate (c,s) pairs",
+     "grid": 4,
+     "witnessed": 4,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "exact on the Pythagorean cut; general angle needs the limit/series op",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H5-square-plus1",
+   "claim": "(x+1)^2 = x^2+2x+1",
+   "domain": "rationals x",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 4,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 4,
+     "witnessed": 4,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "ring identity",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H6-gcd-lcm",
+   "claim": "gcd(a,b)*lcm(a,b) = a*b",
+   "domain": "positive integers a,b",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 16,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 16,
+     "witnessed": 16,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "FORCED by prime-factorization argument; grid agrees",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H7-transpose",
+   "claim": "(AB)^T = B^T A^T",
+   "domain": "2x2 rational matrices",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 2,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "transpose of product",
+     "grid": 2,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "entrywise identity by construction",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H8-int-powers",
+   "claim": "a^(m+n) = a^m * a^n",
+   "domain": "rational a!=0, integer m,n",
+   "surface_cut": "samples",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 3,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate",
+     "grid": 3,
+     "witnessed": 3,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "integer-exponent law; contrast C3 fractional exponents",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H9-finite-ext",
+   "claim": "f = g on domain {0,1,2} (complete enumeration)",
+   "domain": "domain exactly {0,1,2}",
+   "surface_cut": "all points enumerated",
+   "surface_agree": true,
+   "surface_points": 3,
+   "verdict": "HEALTHY",
+   "witnessed_points": 3,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "evaluate every domain point",
+     "grid": 3,
+     "witnessed": 3,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "enumeration covers the declared cut: identity priced honestly",
+   "lazy": "PASS"
+  },
+  {
+   "id": "H10-thirds",
+   "claim": "1/3+1/3+1/3 = 1",
+   "domain": "rationals",
+   "surface_cut": "exact",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "HEALTHY",
+   "witnessed_points": 1,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "sum",
+     "grid": 1,
+     "witnessed": 1,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": true,
+   "tier_note": "exact Fraction anchor",
+   "lazy": "PASS"
+  },
+  {
+   "id": "O1-rh-equivalence",
+   "claim": "RH <=> pi(x) error bound O(sqrt(x) log x) (billed equivalence)",
+   "domain": "all x",
+   "surface_cut": "finite verification ranges",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "OPEN",
+   "witnessed_points": 2,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "finite check",
+     "grid": 2,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": false,
+   "tier_note": "operation set (all x) not enumerable in budget: OPEN by construction",
+   "lazy": "PASS"
+  },
+  {
+   "id": "O2-pnp",
+   "claim": "P=NP <=> one-way functions do not exist (billed equivalence)",
+   "domain": "all machines/functions",
+   "surface_cut": "no separating example known",
+   "surface_agree": true,
+   "surface_points": 1,
+   "verdict": "OPEN",
+   "witnessed_points": 2,
+   "both_refused": 0,
+   "witnesses": [],
+   "ops": [
+    {
+     "op": "search small cases",
+     "grid": 2,
+     "witnessed": 2,
+     "both_refused": 0,
+     "divergence": null
+    }
+   ],
+   "ops_complete": false,
+   "tier_note": "incompatibility, if any, needs operations outside the enumerated set: OPEN",
+   "lazy": "PASS"
+  }
+ ],
+ "bars": {
+  "B1-cancer-plants": true,
+  "B2-healthy-plants": true,
+  "B3-hostile-arm": true,
+  "B3-lazy-pass-count": 5,
+  "B4-witnesses-exact": true,
+  "B5-no-vacuous-healthy": true,
+  "H3-division-witness": true
+ }
+}
